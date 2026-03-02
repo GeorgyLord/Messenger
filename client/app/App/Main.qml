@@ -22,7 +22,7 @@ Window {
         }
         Image {
             anchors.fill: parent
-            source: "file:gradient_1440_1024.png"  // Абсолютный путь к файлу
+            source: "file:../../gradient_1440_1024.png"  // Абсолютный путь к файлу
             fillMode: Image.PreserveAspectCrop  // Как заполнять фон
         }
 
@@ -97,7 +97,7 @@ Window {
                 }
             }
             Image {
-                source: "file:bird(1).png"
+                source: "file:../../bird(1).png"
                 width: 150
                 height:150
                 x:-50
@@ -124,7 +124,7 @@ Window {
 
         Image {
             anchors.fill: parent
-            source: "file:gradient_1028_960.png"  // Абсолютный путь к файлу
+            source: "file:../../gradient_1028_960.png"  // Абсолютный путь к файлу
             fillMode: Image.PreserveAspectCrop  // Как заполнять фон
         }
 
@@ -135,7 +135,7 @@ Window {
             y:0
             Image {
                 anchors.fill: parent
-                source: "file:Buttonexit.png"  // Абсолютный путь к файлу
+                source: "file:../../Buttonexit.png"  // Абсолютный путь к файлу
                 fillMode: Image.PreserveAspectCrop
             }
         }
