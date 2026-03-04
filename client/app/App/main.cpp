@@ -1,5 +1,7 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
+#include <iostream>
+#include "coreconnector.h"
 
 int main(int argc, char *argv[])
 {
@@ -14,5 +16,7 @@ int main(int argc, char *argv[])
         Qt::QueuedConnection);
     engine.loadFromModule("App", "Main");
 
+    //std::cout<<"11111"<<std::endl;
+    CoreConnector connector;
     return app.exec();
 }

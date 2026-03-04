@@ -16,6 +16,8 @@ qt_add_qml_module(appApp
     URI App
     QML_FILES
         Main.qml
+        SOURCES
+        SOURCES coreconnector.h coreconnector.cpp
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
