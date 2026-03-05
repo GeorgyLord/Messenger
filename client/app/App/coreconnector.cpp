@@ -5,13 +5,13 @@ CoreConnector::CoreConnector(QObject *parent)
     : QObject{parent}
 {
     // ТО ЧТО ПРОИСОДИТ ВО ВРЕМЯ ИНИЦИАЛИЗАЦИИ КЛАССА
-    qDebug() << "Class 'CoreConnecter' is initialized";
+    qDebug() << "[!] Class 'CoreConnecter' is initialized";
 }
 
 
 void CoreConnector::login(const QString &username, const QString &password)
 {
-    qDebug() << "Login username:" << username;
+    qDebug() << "Login username:" << username << " password:"<<password;
 
     if (username.isEmpty() || password.isEmpty()) {
         m_lastError = "Логин и пароль не могут быть пустыми";
@@ -25,13 +25,13 @@ void CoreConnector::login(const QString &username, const QString &password)
         m_isConnected = true;
         emit loginSuccess();
         emit connectionStatusChanged();
-        qDebug() << "Login successful";
+        //qDebug() << "Login successful";
     }
     else {
         m_lastError = "Логин должен быть не менее 3 символов, а пароль не менее 8";
         emit loginFailed(m_lastError);
         emit errorOccurred(m_lastError);
-        qDebug() << "Login failed:" << m_lastError;
+        //qDebug() << "Login failed:" << m_lastError;
     }
 }
 

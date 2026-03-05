@@ -41,10 +41,14 @@ Window {
                 y: 20
             }
             Button{
+                id: loginButton
                 width: 300
                 height: 40
                 anchors.horizontalCenter: parent.horizontalCenter
                 y:230
+
+                property bool isLoading: false
+
                 background:  Rectangle{
                     color: "blue"
                     radius:5
@@ -53,6 +57,12 @@ Window {
                         text:"Войти"
                         anchors.centerIn: parent
                         font.pixelSize: 20
+                    }
+                }
+                onClicked: {
+                    if (!loginButton.isLoading) {
+                        loginButton.isLoading = true;
+                        coreConnector.login(nameInput.text, nameInput2.text);
                     }
                 }
             }
@@ -106,7 +116,19 @@ Window {
             }
         }
 
+        Connections {
+            target: coreConnector
 
+            function onLoginSuccess() {
+                loginButton.isLoading = false;
+                console.log("Успешный вход!");
+            }
+
+            function onLoginFailed(error) {
+                loginButton.isLoading = false;
+                console.log("Ошибка:", error);
+            }
+        }
 
 
 

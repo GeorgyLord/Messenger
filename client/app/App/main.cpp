@@ -1,13 +1,19 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
-#include <iostream>
+//#include <iostream>
 #include "coreconnector.h"
+#include <QQmlContext>
 
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
 
     QQmlApplicationEngine engine;
+
+    CoreConnector coreConnector;
+    // чтобы стал доступен в любом qml
+    engine.rootContext()->setContextProperty("coreConnector", &coreConnector);
+
     QObject::connect(
         &engine,
         &QQmlApplicationEngine::objectCreationFailed,
@@ -16,7 +22,5 @@ int main(int argc, char *argv[])
         Qt::QueuedConnection);
     engine.loadFromModule("App", "Main");
 
-    //std::cout<<"11111"<<std::endl;
-    CoreConnector connector;
     return app.exec();
 }
