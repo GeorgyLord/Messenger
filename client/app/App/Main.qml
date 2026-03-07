@@ -358,9 +358,11 @@ Window {
     }
 
     Window {
+        id:dialog
         width: 1280
         height: 960
         visible: true
+        property int heiword: 100
         title: qsTr("Hello World")
         Text{
             text: "PTP MESSENGER          +"
@@ -412,16 +414,71 @@ Window {
             source: "file:../../attach_file.png"  // Абсолютный путь к файлу
             fillMode: Image.PreserveAspectCrop  // Как заполнять фон
         }
+        Rectangle{
+            color: "gainsboro"
+            radius:5
+            width: 850
+            height: 40
+            x:350
+            y:740
+            TextField {
+                id: teee
+                placeholderText: "Text there"  // Текст-подсказка
+                width: 850
+                color: "slategray"
+                font.pixelSize: 20
+                height: 40
+                background: Rectangle{
+                    color: "gainsboro"
+                    radius: 5
+                }
+            }
+        }
         Button{
+            property int buttonY: 100
             x:1230
             y:745
             height: 30
             width: 30
+            property var saved_messages: []
             background:  Image {
                 height: 30
                 width: 30
                 source: "file:../../Group 1.png"  // Абсолютный путь к файлу
                 fillMode: Image.PreserveAspectCrop  // Как заполнять фон
+            }
+            onClicked: {
+                // Добавляем текст в массив
+                saved_messages.push(teee.text)
+
+                // Получаем последний добавленный текст
+                let currentText = saved_messages[saved_messages.length - 1]
+                let currentY = buttonY
+                let xforr = currentText.length
+                // Создаем Rectangle с правильными значениями
+                let helloText = Qt.createQmlObject(
+                    'import QtQuick 2.15;
+                    Rectangle {
+                        radius: 5
+                        x: ' + (1240 - xforr * 11.9) + '
+                        y: ' + currentY + '
+                        color: "#478CFC"
+                        height: 50
+                        width: ' + (15+xforr * 11.9) + '
+                        Text {
+                            color: "white"
+                            text: "' + currentText + '"
+                            x: 10
+                            y: 11
+                            font.pointSize: 15
+                        }
+                    }',
+                    dialog,
+                    "dynamicText"
+                )
+
+                // Увеличиваем Y для следующего элемента
+                buttonY += 60
             }
         }
         Rectangle{
@@ -509,6 +566,7 @@ Window {
             source: "file:../../Settings.png"  // Абсолютный путь к файлу
             fillMode: Image.PreserveAspectCrop  // Как заполнять фон
         }
+
         Rectangle{
             x:0
             y:640
