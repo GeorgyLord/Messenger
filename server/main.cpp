@@ -2,9 +2,10 @@
 #include <sys/wait.h>
 #include <signal.h>
 
+#include "data_base.h"
 #include "server.h"
 
-#define CONFIG_FILE "config.json"
+#define DEFAULT_TCP_PORT 8000
 
 void handle_sigchld(int sig)
 {
@@ -24,14 +25,27 @@ int main(int argc, char* argv[])
 
     if (sigaction(SIGCHLD, &sa, nullptr) == -1)
     {
-        std::cout << "Set sigaction error!" << std::endl;
+        cout << "Set sigaction error!" << endl;
         return 1;
     }
 
-    const char* cfg = CONFIG_FILE;
+    int port = DEFAULT_TCP_PORT;
 
-    if (argc > 1) cfg = argv[1];
+    if (argc > 1)
+    {
+        port = atoi(argv[1]);
+    }
 
-    Server(cfg).run();
+    DataBase db;
+
+    if (db.IsConnect() == false)
+    {
+        cout << "Database connection error!" << endl;
+        return 1;
+    }
+
+    Server server(port, &db);
+
+    server.run();
     return 0;
 }

@@ -1,5 +1,4 @@
-#ifndef LOGGER
-#define LOGGER
+#pragma once
 
 #include <iostream>
 #include <chrono>
@@ -13,8 +12,5 @@
 
 using namespace std;
 
-void write_log(string message);
-
+void   write_log(string message);
 string return_current_time_and_date();
-
-#endif
