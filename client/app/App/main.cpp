@@ -1,6 +1,9 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
 #include <QTextStream>
+#include <QDebug>
+#include <QFile>
+#include <QFileInfo>
 #include "client.h"
 
 int main(int argc, char *argv[])
@@ -16,20 +19,36 @@ int main(int argc, char *argv[])
         Qt::QueuedConnection);
     engine.loadFromModule("App", "Main");
 
-    QTextStream in(stdin);
-    Client client;
+    QString message = "hello World";
+    QTextStream out(stdout);
 
-    QString host = "127.0.0.1";
-    qint32 port = 8000;
+    //QFileInfo info("comand.txt");
+    //if (info.size() == 0) {
+    //  out << "err1";
+    //}
 
-    client.connectToServer(host, port);
-    QString message;
-    while (true){
-        message = in.readLine();
-        if (message.toStdString() == "exit") {
-            break;
-        }
+    //QFile file("comand.txt");
+    //if (file.open(QIODevice::ReadOnly | QIODevice::Text)) {
+    //QTextStream in(&file);
+    //message = in.readLine();
+    //}
+
+    //file.close();
+
+
+
+    if (message.isEmpty()) {
+        out << "комнда пустая.";
+    } else {
+
+        Client client;
+
+        QString host = "127.0.0.1";
+        qint32 port = 8000;
+
+        client.connectToServer(host, port);
         client.sendText(message);
+        client.disconnectFromServer();
     }
 
     return app.exec();
