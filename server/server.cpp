@@ -1,11 +1,11 @@
 #include "server.h"
 
-Server::Server(string config_file_path)
+Server::Server(int port, DataBase* pdb)
 {
-    Json_Reader json_reader;
-    string config = json_reader.get_json(config_file_path);
-    system = Ftp_System(get_config_users(config), get_config_files(config));
-    set_ports(config);
+    command_channel_port = port;
+    data_channel_port = command_channel_port + 1;
+
+    system = Controller(pdb);
 }
 
 vector<string> Server::split_to_packets(string data, int packet_size)
@@ -16,83 +16,14 @@ vector<string> Server::split_to_packets(string data, int packet_size)
     {
         packets.push_back(data.substr(i, packet_size));
     }
+
     return packets;
-}
-
-vector<User*> Server::get_config_users(string config)
-{
-    vector<User*> result;
-
-    Json_Reader json_reader;
-    vector<string> users_json_objects = json_reader.split_array(json_reader.find_value(config, USERS_KEY));
-
-    for(int i = 0 ; i < users_json_objects.size(); i++)
-    {
-        string user_name = json_reader.find_value(users_json_objects[i], USERNAME_KEY);
-        string password = json_reader.find_value(users_json_objects[i], PASSWORD_KEY);
-        string admin = json_reader.find_value(users_json_objects[i], ADMIN_KEY);
-        string size = json_reader.find_value(users_json_objects[i], SIZE_KEY);
-
-        result.push_back(new User(user_name, password, (long)(stol(size) * 1024), admin == "true" ? true : false));
-    }
-
-    return result;
-}
-
-void Server::set_ports(string config)
-{
-    Json_Reader json_reader;
-
-    command_channel_port = stoi(json_reader.find_value(config, COMMAND_CHANNEL_PORT_KEY));
-    data_channel_port = stoi(json_reader.find_value(config, DATA_CHANNEL_PORT_KEY));
-}
-
-vector<string> Server::get_config_files(string config)
-{
-    vector<string> result;
-
-    Json_Reader json_reader;
-    vector<string> file_names = json_reader.split_array(json_reader.find_value(config, FILES_KEY));
-
-    for (int i = 0; i < file_names.size(); i++)
-    {
-        result.push_back(file_names[i]);
-    }
-
-    return result;
-}
-
-void Server::print_server_info()
-{
-    vector<User*> users = system.get_all_users();
-    vector<string> files = system.get_admin_files();
-
-    cout << "Command Port: " << command_channel_port << endl;
-    cout << "Data Port: " << data_channel_port << endl;
-
-    cout << "Users:" << endl;
-    cout << "Username\tPassword\tSize\t\tIsAdmin" << endl;
-    cout << "----------------------------------------------------------------------" << endl;
- 
-    for (int i = 0; i < users.size(); i++)
-    {
-        cout << users[i]->get_user_name() << "\t\t" << users[i]->get_password() << "\t  \t"
-             << users[i]->get_size() << "\t\t" << users[i]->get_is_admin() << endl;
-    }
-
-    cout << "Admin Files:" << endl;
-    cout << "----------------------------------------------------------------------" << endl;
-
-    for (int i = 0; i < files.size(); i++)
-    {
-        cout << files[i] << endl;
-    }
 }
 
 void Server::bind_sockets()
 {
-    struct sockaddr_in command_address;
-    //struct sockaddr_in data_address;
+    struct sockaddr_in command_address, data_address;
+
     command_address.sin_family = AF_INET;
     command_address.sin_addr.s_addr = INADDR_ANY;
     command_address.sin_port = htons(command_channel_port);
@@ -103,15 +34,15 @@ void Server::bind_sockets()
         exit(EXIT_FAILURE);
     }
 
-    //data_address.sin_family = AF_INET;
-    //data_address.sin_addr.s_addr = INADDR_ANY;
-    //data_address.sin_port = htons(data_channel_port);
+    data_address.sin_family = AF_INET;
+    data_address.sin_addr.s_addr = INADDR_ANY;
+    data_address.sin_port = htons(data_channel_port);
 
-    //if (bind(data_socket, (struct sockaddr*)&data_address, sizeof(data_address)) < 0)
-    //{
-       // cout << "Binding command socket failed!" << endl;
-        //exit(EXIT_FAILURE);
-    //}
+    if (bind(data_socket, (struct sockaddr*)&data_address, sizeof(data_address)) < 0)
+    {
+        cout << "Binding command socket failed!" << endl;
+        exit(EXIT_FAILURE);
+    }
 }
 
 void Server::make_sockets_listen()
@@ -122,11 +53,11 @@ void Server::make_sockets_listen()
         exit(EXIT_FAILURE);
     }
 
-    //if (listen(data_socket, 3) < 0)
-   // {
-       // cout << "Listening data socket failed!" << endl;
-       // exit(EXIT_FAILURE);
-    //}
+    if (listen(data_socket, 3) < 0)
+    {
+        cout << "Listening data socket failed!" << endl;
+        exit(EXIT_FAILURE);
+    }
 }
 
 void Server::create_sockets()
@@ -140,12 +71,12 @@ void Server::create_sockets()
         exit(EXIT_FAILURE);
     }
 
-    //data_socket = socket(AF_INET, SOCK_STREAM, 0);
-    //if (data_socket == 0)
-    //{
-        //cout << "Data socket creation failed!" << endl;
-        //exit(EXIT_FAILURE);
-    //}
+    data_socket = socket(AF_INET, SOCK_STREAM, 0);
+    if (data_socket == 0)
+    {
+        cout << "Data socket creation failed!" << endl;
+        exit(EXIT_FAILURE);
+    }
 
     if (setsockopt(command_socket, SOL_SOCKET, SO_REUSEADDR, (char*)&opt, sizeof(opt)) < 0)
     {
@@ -153,16 +84,14 @@ void Server::create_sockets()
         exit(EXIT_FAILURE);
     }
 
-    //if (setsockopt(data_socket, SOL_SOCKET, SO_REUSEADDR, (char*)&opt, sizeof(opt)) < 0)
-    //{
-        //cout << "Setsockopt data socket error!" << endl;
-        //exit(EXIT_FAILURE);
-    //}
+    if (setsockopt(data_socket, SOL_SOCKET, SO_REUSEADDR, (char*)&opt, sizeof(opt)) < 0)
+    {
+        cout << "Setsockopt data socket error!" << endl;
+        exit(EXIT_FAILURE);
+    }
 
     bind_sockets();
-
     make_sockets_listen();
-    
 }
 
 void Server::set_sockets(int& max_socket_descriptor, fd_set& readfds)
@@ -170,9 +99,9 @@ void Server::set_sockets(int& max_socket_descriptor, fd_set& readfds)
     FD_ZERO(&readfds);
       
     FD_SET(command_socket, &readfds);
-    //FD_SET(data_socket, &readfds);
+    FD_SET(data_socket, &readfds);
 
-    //max_socket_descriptor = command_socket > data_socket ? command_socket : data_socket;
+    max_socket_descriptor = command_socket > data_socket ? command_socket : data_socket;
             
     for (int i = 0; i < clients.size(); i++)
     {
@@ -192,18 +121,16 @@ void Server::set_sockets(int& max_socket_descriptor, fd_set& readfds)
 
 void Server::accept_connections()
 {
-    struct sockaddr_in address_command;
-    //struct sockaddr_in address_data;
+    struct sockaddr_in address_command, address_data;
     int addrlen_data = sizeof(address_data);
-    //int addrlen_command = sizeof(address_command);
+    int addrlen_command = sizeof(address_command);
 
-    //int new_socket_data = accept(data_socket, (struct sockaddr*)&address_data, (socklen_t*)&addrlen_data);
-
-    //if (new_socket_data < 0)  
-    //{  
-      //  cout << "Accept error for data socket!" << endl;  
-      //  exit(EXIT_FAILURE);  
-    //}
+    int new_socket_data = 0;//accept(data_socket, (struct sockaddr*)&address_data, (socklen_t*)&addrlen_data);
+    if (new_socket_data < 0)  
+    {  
+        cout << "Accept error for data socket!" << endl;  
+        exit(EXIT_FAILURE);  
+    }
 
     int new_socket_command = accept(command_socket, (struct sockaddr*)&address_command, (socklen_t*)&addrlen_command);
     if (new_socket_command < 0)
@@ -215,15 +142,17 @@ void Server::accept_connections()
     cout << "New connection for command socket, socket fd is " << new_socket_command
          << ", ip is : " << inet_ntoa(address_command.sin_addr) <<  ", port : "
          << ntohs(address_command.sin_port) << endl;
+/*
+    cout << "New connection for data socket, socket fd is " << new_socket_data
+         << ", ip is : " << inet_ntoa(address_data.sin_addr) <<  ", port : "
+         << ntohs(address_data.sin_port) << endl;
+*/
+    string prompt(PROMPT_STR);
 
-    //cout << "New connection for data socket, socket fd is " << new_socket_data
-    //     << ", ip is : " << inet_ntoa(address_data.sin_addr) <<  ", port : "
-      //   << ntohs(address_data.sin_port) << endl;
+    prompt += to_string(new_socket_command);
+    prompt += "\n";
 
-#define PROMPT_STR "Welcome To FTP\n"
-#define PROMPT_STR_LEN (sizeof(PROMPT_STR) - 1)
-
-    if (send(new_socket_command, PROMPT_STR, PROMPT_STR_LEN, 0) != PROMPT_STR_LEN)
+    if (send(new_socket_command, prompt.c_str(), prompt.size(), 0) != prompt.size())
     {
         cout << "Send failed!" << endl;
     }
@@ -265,10 +194,10 @@ void Server::handle_clients_requests(fd_set& readfds)
             {
                 getpeername(sd , (struct sockaddr*)&address, (socklen_t*)&addrlen);  
 
-                cout << "Guest disconnected , ip " << inet_ntoa(address.sin_addr)
-                     << " , port " << ntohs(address.sin_port) << endl;
+                cout << "Guest disconnected, IP = " << inet_ntoa(address.sin_addr)
+                     << " : port " << ntohs(address.sin_port) << endl;
 
-                system.remove_online_user(sd);
+                system.remove_session(sd);
                 close(sd);
                 close(clients_command_data[sd]);
                 clients[i] = 0;
@@ -281,32 +210,38 @@ void Server::handle_clients_requests(fd_set& readfds)
     }
 }
 
-void Server::send_and_receive_data(int valread, char buffer[], int sd)
+void Server::send_and_receive_data(int valread, char* buffer, int sd)
 {
     buffer[valread] = '\0';
     string response = system.handle_command(buffer, sd);
+
     if (fork() == 0)
     {
         if (system.has_user_data(sd))
         {
             vector<string> packets = split_to_packets(system.get_user_data(sd), PACKET_SIZE);
-            send(sd ,DATA_SENDING_MESSAGE ,strlen(DATA_SENDING_MESSAGE) , 0);
+
+            send(sd, DATA_SENDING_MESSAGE, DATA_SENDING_MESSAGE_LEN, 0);
             usleep(500);
+
             string packet_size = to_string(packets.size());
-            send(sd ,packet_size.c_str() ,strlen(packet_size.c_str()) , 0);
+
+            send(sd, packet_size.c_str(), packet_size.size(), 0);
             usleep(500);
+
             for(int i = 0; i < packets.size(); i++)
             {
-                send(clients_command_data[sd], packets[i].c_str(), strlen(packets[i].c_str()), 0);
+                send(clients_command_data[sd], packets[i].c_str(), packets[i].size(), 0);
                 usleep(500);
             }
         }
         else
         {
-            send(sd, NO_DATA, strlen(NO_DATA), 0);
+            send(sd, NO_DATA, NO_DATA_LEN, 0);
             usleep(500);
         }
-        send(sd, response.c_str(), strlen(response.c_str()), 0);
+
+        send(sd, response.c_str(), response.size(), 0);
         usleep(500);
         exit(EXIT_SUCCESS);
     }
@@ -319,7 +254,7 @@ void Server::run()
     fd_set readfds;
     int max_socket_descriptor, activity;
 
-    while (true)
+    while (true) // TODO:                                                  
     {
         set_sockets(max_socket_descriptor, readfds);
 
