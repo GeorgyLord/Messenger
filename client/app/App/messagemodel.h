@@ -55,5 +55,6 @@ private:
 
     QString formatTime(const QDateTime &time) const;
     void appendMessage(const Message &message);
+};
 
 #endif // MESSAGEMODEL_H

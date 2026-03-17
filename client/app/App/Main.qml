@@ -933,9 +933,9 @@ Window {
             }
         }
     }
-    import QtQuick 2.15
-    import QtQuick.Window 2.15
-    import QtQuick.Controls
+    // import QtQuick 2.15
+    // import QtQuick.Window 2.15
+    // import QtQuick.Controls
 
     Window {
         width: 1280
@@ -1075,7 +1075,7 @@ Window {
             x:310
             y:80
             TextField {
-                id: teee
+                id: teee_copy
                 placeholderText: "Поиск"  // Текст-подсказка
                 width: 850
                 color: "slategray"
