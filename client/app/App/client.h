@@ -13,6 +13,8 @@ public:
     void connectToServer(const QString &host, qint32 port);
     void disconnectFromServer();
     void sendText(const QString &massege);
+    void waitMessage(int msec);
+    bool getState();
 
 private slots:
     void onReadyRead();

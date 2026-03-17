@@ -4,6 +4,7 @@
 #include <QDebug>
 #include <QFile>
 #include <QFileInfo>
+#include <QTimer>
 #include "client.h"
 
 int main(int argc, char *argv[])
@@ -48,7 +49,11 @@ int main(int argc, char *argv[])
 
         client.connectToServer(host, port);
         client.sendText(message);
-        client.disconnectFromServer();
+        while (true) {
+            if (client.getState() == false) {
+                return 0;
+            }
+        }
     }
 
     return app.exec();

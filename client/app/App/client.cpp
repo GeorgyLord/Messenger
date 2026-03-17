@@ -9,6 +9,13 @@ Client::Client(QObject *parent)
     connect(socket, &QTcpSocket::readyRead, this, onReadyRead);
 }
 
+void Client::waitMessage(int msec){
+    socket->waitForReadyRead(msec);
+}
+
+bool Client::getState(){
+    return is_connected;
+}
 
 void Client::connectToServer(const QString &host, qint32 port) {
     if (!is_connected) {
@@ -46,7 +53,7 @@ void Client::sendText(const QString &massege){
     } else {
         qDebug() << "ошибка соединения.";
     }
-    if (socket->waitForReadyRead(5000)){
+    if (socket->waitForReadyRead(10000)){
         qDebug() << "получен ответ от сервера.";
     } else {
         qDebug() << "сервер не ответил.";
@@ -58,5 +65,4 @@ void Client::onReadyRead(){
     QByteArray data = socket->readAll();
     QString response = QString::fromUtf8(data);
     qDebug() << "ответ от сервера:" << response;
-    socket->waitForReadyRead(5000);
 }
