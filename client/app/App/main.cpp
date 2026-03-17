@@ -2,8 +2,6 @@
 #include <QQmlApplicationEngine>
 #include <QTextStream>
 #include <QDebug>
-#include <QFile>
-#include <QFileInfo>
 #include <QTimer>
 #include "client.h"
 
@@ -20,41 +18,26 @@ int main(int argc, char *argv[])
         Qt::QueuedConnection);
     engine.loadFromModule("App", "Main");
 
-    QString message = "help";
-    QTextStream out(stdout);
+    // Создаем клиент в куче, чтобы он не уничтожился после выхода из блока
+    Client *client = new Client(&app);
 
-    //QFileInfo info("comand.txt");
-    //if (info.size() == 0) {
-    //  out << "err1";
-    //}
+    QTimer::singleShot(1000, [client]() {
+        QString message = "help";
 
-    //QFile file("comand.txt");
-    //if (file.open(QIODevice::ReadOnly | QIODevice::Text)) {
-    //QTextStream in(&file);
-    //message = in.readLine();
-    //}
+        if (message.isEmpty()) {
+            qDebug() << "команда пустая.";
+        } else {
+            QString host = "192.168.1.10";
+            qint32 port = 8000;
 
-    //file.close();
+            client->connectToServer(host, port);
 
+            // Отправляем первое сообщение
+            client->sendText(message);
 
-
-    if (message.isEmpty()) {
-        out << "комнда пустая.";
-    } else {
-
-        Client client;
-
-        QString host = "127.0.0.1";
-        qint32 port = 8000;
-
-        client.connectToServer(host, port);
-        client.sendText(message);
-        while (true) {
-            if (client.getState() == false) {
-                return 0;
-            }
+            // Можно отправить еще сообщения через некоторое время
         }
-    }
+    });
 
     return app.exec();
 }
