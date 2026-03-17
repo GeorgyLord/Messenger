@@ -58,4 +58,5 @@ void Client::onReadyRead(){
     QByteArray data = socket->readAll();
     QString response = QString::fromUtf8(data);
     qDebug() << "ответ от сервера:" << response;
+    socket->waitForReadyRead(5000);
 }
