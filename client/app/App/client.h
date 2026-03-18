@@ -4,6 +4,7 @@
 #include <QObject>
 #include <QTcpSocket>
 #include <QTextStream>
+#include <QTimer>
 
 class Client : public QObject
 {
@@ -13,16 +14,18 @@ public:
     void connectToServer(const QString &host, qint32 port);
     void disconnectFromServer();
     void sendText(const QString &massege);
+    bool getState();
 
 private slots:
     void onReadyRead();
+    void checkForDisconnect();
 
 private:
     QTcpSocket *socket = nullptr;
     QTextStream out;
     bool is_connected;
-
-signals:
+    QString currentMessage;
+    QTimer *timeoutTimer;
 };
 
 #endif // CLIENT_H

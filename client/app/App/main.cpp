@@ -1,6 +1,8 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
 #include <QTextStream>
+#include <QDebug>
+#include <QTimer>
 #include "client.h"
 
 int main(int argc, char *argv[])
@@ -16,21 +18,26 @@ int main(int argc, char *argv[])
         Qt::QueuedConnection);
     engine.loadFromModule("App", "Main");
 
-    QTextStream in(stdin);
-    Client client;
+    // Создаем клиент в куче, чтобы он не уничтожился после выхода из блока
+    Client *client = new Client(&app);
 
-    QString host = "127.0.0.1";
-    qint32 port = 8000;
+    QTimer::singleShot(1000, [client]() {
+        QString message = "help";
 
-    client.connectToServer(host, port);
-    QString message;
-    while (true){
-        message = in.readLine();
-        if (message.toStdString() == "exit") {
-            break;
+        if (message.isEmpty()) {
+            qDebug() << "команда пустая.";
+        } else {
+            QString host = "192.168.1.10";
+            qint32 port = 8000;
+
+            client->connectToServer(host, port);
+
+            // Отправляем первое сообщение
+            client->sendText(message);
+
+            // Можно отправить еще сообщения через некоторое время
         }
-        client.sendText(message);
-    }
+    });
 
     return app.exec();
 }

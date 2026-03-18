@@ -1,22 +1,32 @@
 #include "client.h"
-#include <iostream>
+#include <QDebug>
 
 Client::Client(QObject *parent)
     : QObject{parent},
     socket(new QTcpSocket(this)),
-    is_connected(false)
+    is_connected(false),
+    timeoutTimer(new QTimer(this))
 {
-    connect(socket, &QTcpSocket::readyRead, this, onReadyRead);
+    // Правильное подключение сигнала
+    connect(socket, &QTcpSocket::readyRead, this, &Client::onReadyRead);
+    connect(socket, &QTcpSocket::disconnected, this, &Client::checkForDisconnect);
+
+    timeoutTimer->setSingleShot(true);
+    timeoutTimer->setInterval(5000); // 5 секунд таймаут
 }
 
+bool Client::getState(){
+    return is_connected;
+}
 
 void Client::connectToServer(const QString &host, qint32 port) {
     if (!is_connected) {
         socket->connectToHost(host, port);
-        socket->waitForConnected(3000);
-        if (socket->state() == QAbstractSocket::ConnectedState) {
+        if (socket->waitForConnected(3000)) {
             is_connected = true;
-            std::cout << "успешное поделючение";
+            qDebug() << "соединение установлено.";
+        } else {
+            qDebug() << "не получилось установить соединение.";
         }
     }
 }
@@ -24,31 +34,48 @@ void Client::connectToServer(const QString &host, qint32 port) {
 void Client::disconnectFromServer(){
     if (is_connected) {
         socket->disconnectFromHost();
-        socket->waitForDisconnected(3000);
-        if (socket->state() == QAbstractSocket::UnconnectedState) {
-            is_connected = false;
-            std::cout << "отключенно от сервера";
-        }
+        is_connected = false;
+        qDebug() << "соединение прервано.";
     }
-
 }
 
-void Client::sendText(const QString &massege){
+void Client::sendText(const QString &message){
     if (is_connected) {
-        std::cout << "есть соединеине";
-        qint64 bytesWritten = socket->write(massege.toUtf8());
+        currentMessage = message;
+        qint64 bytesWritten = socket->write(message.toUtf8()); // Добавляем \n для сервера на C
         if (bytesWritten == -1) {
-            std::cout << "ошибка отправки сообщения";
+            qDebug() << "ошибка отправки.";
         } else {
             socket->flush();
+            qDebug() << "запрос отправлен:" << message;
+
+            // Запускаем таймер для проверки таймаута
+            timeoutTimer->start();
         }
+    } else {
+        qDebug() << "ошибка соединения.";
     }
 }
 
 void Client::onReadyRead(){
-    QByteArray data = socket->readAll();
-    QString response = QString::fromUtf8(data);
-    std::string output = response.toStdString();
-    std::cout << output;
+    // Останавливаем таймер, так как получили данные
+    timeoutTimer->stop();
 
+    // Читаем все доступные данные
+    while (socket->bytesAvailable() > 0) {
+        QByteArray data = socket->readAll();
+        QString response = QString::fromUtf8(data);
+        qDebug() << "получен ответ от сервера:" << response;
+
+        // Здесь вы можете обработать ответ
+        // Например, отправить сигнал в QML
+    }
+
+    // Если сервер должен прислать еще данные, можно снова запустить таймер
+    // timeoutTimer->start();
+}
+
+void Client::checkForDisconnect(){
+    qDebug() << "сервер разорвал соединение";
+    is_connected = false;
 }
