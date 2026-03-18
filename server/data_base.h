@@ -3,13 +3,12 @@
 #include <mysql.h>
 #include <algorithm>
 #include <string>
+#include <cstring>
 #include <sstream>
 #include <vector>
 #include <cstdlib>
 
-#define HOST_NAME  "127.0.0.1" // "localhost"
-#define DB_NAME    "messenger_db"
-#define ADMIN_NAME "sasha"
+#define DB_NAME "messenger_db"
 
 using namespace std;
 
@@ -30,6 +29,7 @@ public:
     int UserAuth(string& name, string& pass);
 //    int FindUser(const string& name, vector<UserResult>* pRes);
     int GetUserID(const string& name);
+    bool CheckUserID(const string& id);
 
     int NewSharedFile(const string& desc, const string& name, size_t size, unsigned int crc32, int userID);
     int DelSharedFile(int fileID);
@@ -41,5 +41,5 @@ public:
 
     int NewLogRecord(const string& str);
 //    int GetLogRecords(vector<LogResult>* pRes);
-    int ClearLog(); // For debug
+    int ClearLog();
 };

@@ -1,22 +1,14 @@
 #pragma once
 
-#include <string>
 #include <map>
 #include <iostream>
-#include <vector>
-#include <sstream>
 #include <dirent.h>
-#include <string.h>
-#include <sys/stat.h>
-#include <sys/types.h>
-#include <bits/stdc++.h>
-#include <netinet/in.h> 
-#include <arpa/inet.h> 
-#include <unistd.h> 
-#include <filesystem>
+#include <unistd.h>
 
-#include "old_logger.h"
 #include "data_base.h"
+#include "old_logger.h"
+
+#define PARAM_SEPARATOR '\t'
 
 //  оманды от клиента серверу
 #define CMD_REGISTER            "register"    // —озать новую учетную запись
@@ -39,11 +31,15 @@
 #define CMD_GET_HISTORY         "history"     // «апрос на получение истории переписки с конкретным пользователем
 #define CMD_DOWNLOAD            "download"    // «апрос на скачивание общего файла
 
-//  оманды от сервера клиенту
-#define CMD_RECV_MESS           "recv_mess"      // ѕрин€ть текстовое сообщение от другого пользовател€
-#define CMD_RECV_MESS_AND_FILE  "recv_mess_file" // ѕрин€ть текстовое сообщение с прикрепленным файлом от другого пользовател€
-#define CMD_UPLOAD              "upload"         // ѕередать общий файл (или его часть, блок) по запросу другого пользовател€
+//  оманды от сервера клиенту (CMD=...)
+#define CMD_RECV_MESS           "recv_mess"      // ѕрин€ть текстовое сообщение от другого пользовател€:
+                                                 // recv_mess <userID> <text>
 
+#define CMD_RECV_MESS_AND_FILE  "recv_mess_file" // ѕрин€ть текстовое сообщение с прикрепленным файлом от другого пользовател€:
+                                                 // recv_mess_file <userID> <text> <filename> <filesize> <CRC32>
+
+#define CMD_UPLOAD              "upload"         // ѕередать общий файл (или его часть, начина€ с определенного блока) по запросу другого пользовател€:
+                                                 // upload <filename> <block> <count>
 
 
 // —тарые команды (дл€ справки)
@@ -53,32 +49,30 @@
 #define HELP_COMMAND     "help"
 
 // ќтветы от сервера клиенту ('\n' в конце строки потом можно убрать, т.к. дл€ GUI клиента он не нужен)
+#define RESP_SUCCESSFUL              "200: "
 #define ACCOUNT_CREATED              "201: Created\n"
 #define ACCOUNT_DELETED              "204: No content\n"
 #define SUCCESSFUL_QUIT              "221: Successful exit\n"
 #define LIST_TRANSFER_DONE           "226: List transfer done\n"
 #define SUCCESSFUL_DOWNLOAD          "226: Successful download\n"
-#define PASSWORD_ACCEPTED            "230: User logged in, proceed. Logged out if appropriate\n"
-#define SUCCESSFUL_CHANGE            "250: Successful change\n"
+
 #define NEED_FOR_ACCOUNT             "332: Need account for login\n"
-#define CANT_OPEN_DATA_CONNECTION    "425: Can\'t open data connection\n"
+#define INVALID_USERNAME             "430: Invalid username\n"
 #define INVALID_USERNAME_OR_PASSWORD "430: Invalid username or password\n"
+#define INVALID_USER_ID              "430: Invalid user ID\n"
 #define INTERNAL_SERVER_ERROR        "500: Internal error\n"
 #define SYNTAX_ERROR                 "501: Syntax error in parameters or arguments\n"
-#define BAD_SEQUENCE_OF_COMMANDS     "503: Bad sequence of commands\n"
 #define FILE_UNAVAILABLE             "550: File unavailable\n"
 
 
 
 using namespace std;
 
-// 
 struct Session
 {
     int     user_id;
     string  user_name;
 
-    string  current_dir;
     string  data;
     bool    has_data;
 };
@@ -90,15 +84,15 @@ private:
         map<int, Session*> online_users;
         DataBase*          db;
 
-        vector<string> split(string& str, char divider);
-        string         join(vector<string>& vstr, char joiner);
+        vector<string> split(string& str, char separ);
 
         // Ќовые обработчики
         string handle_new_account(vector<string>& args, int client_sd);
         string handle_del_account(int client_sd);
         string handle_login(vector<string>& args, int client_sd);
         string handle_exit(int client_sd);
-
+        string handle_find_user(string& user_name, int client_sd);
+        string handle_status_user(string& user_id, int client_sd);
 
 
 

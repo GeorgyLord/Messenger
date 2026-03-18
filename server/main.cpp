@@ -1,11 +1,8 @@
-#include <iostream>
 #include <sys/wait.h>
 #include <signal.h>
 
 #include "data_base.h"
 #include "server.h"
-
-#define DEFAULT_TCP_PORT 8000
 
 void handle_sigchld(int sig)
 {

@@ -1,30 +1,13 @@
 #pragma once
 
-#include <string>
-#include <vector>
-#include <iostream>
-#include <sys/types.h> 
-#include <sys/socket.h> 
-#include <netinet/in.h> 
-#include <arpa/inet.h> 
-#include <unistd.h> 
-#include <sys/time.h>
-#include <string.h>
-#include <map>
-#include <time.h>
-
+#include <arpa/inet.h>
 #include "controller.h"
-#include "old_logger.h"
-#include "data_base.h"
 
-#define PACKET_SIZE 2048
+#define DEFAULT_TCP_PORT 8000
+#define PACKET_SIZE      2048
 
 #define PROMPT_STR           "Welcome to Messenger. NetID = "
-#define DATA_SENDING_MESSAGE "Datas are sending"
-#define NO_DATA              "No data"
-
-#define DATA_SENDING_MESSAGE_LEN (sizeof(DATA_SENDING_MESSAGE) - 1)
-#define NO_DATA_LEN              (sizeof(NO_DATA) - 1)
+#define DATA_SENDING_MESSAGE "DATA="
 
 using namespace std;
 
@@ -46,10 +29,9 @@ private:
         void accept_connections();
         void handle_clients_requests(fd_set& readfds);
         void send_and_receive_data(int valread, char* buffer, int sd);
+        vector<string> split_to_packets(string data, int packet_size);
 
 public:
         Server(int port, DataBase* pdb);
-
-        vector<string> split_to_packets(string data, int packet_size);
         void run();
 };

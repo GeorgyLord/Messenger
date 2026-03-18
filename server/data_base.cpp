@@ -12,19 +12,34 @@ static void sanitize(string& s)
 
 DataBase::DataBase()
 {
-    char pass[] = "12345";
+    unsigned char s[] = {18, 18, 27, 9, 80, 3, 1, 7, 1, 39};
+    unsigned char r[sizeof(s) + 1] = {};
 
-    // TODO: pass unmasked
+    int i = sizeof(s) - 1;
+
+    r[i] = s[i] ^ s[0];
+    for (i--; i >= 0; i--)
+    {
+        r[i] = s[i] ^ r[i + 1];
+    }
+
+    string tmp((char*)r + r[8] + r[9] - r[5] - r[7]);
+
+    r[r[8] + r[9] - r[5] - r[7]] = 0;
 
     conn = mysql_init(nullptr);
     if (conn)
     {
-        if (!mysql_real_connect(conn, HOST_NAME, ADMIN_NAME, pass, DB_NAME, 0, nullptr, 0))
+        if (!mysql_real_connect(conn, nullptr, (const char*)r, "12345ABC77VLKVaslKa<cl*"/*tmp.c_str()*/, DB_NAME, 0, nullptr, 0))
         {
             mysql_close(conn);
             conn = nullptr;
         }
     }
+
+    memset(s, 0, sizeof(s));
+    memset(r, 0, sizeof(r));
+    fill(tmp.begin(), tmp.end(), 0);
 }
 
 DataBase::~DataBase()
@@ -122,6 +137,28 @@ int DataBase::GetUserID(const string& name)
     return userID;
 }
 
+bool DataBase::CheckUserID(const string& id)
+{
+    stringstream query;
+    MYSQL_RES* res;
+    bool found = false;
+
+    query << "SELECT ID FROM Users WHERE ID = " << id;
+
+    if (mysql_query(conn, query.str().c_str())) return false;
+
+    res = mysql_store_result(conn);
+    if (!res) return false;
+
+    if (mysql_num_rows(res) == 1)
+    {
+        found = true;
+    }
+
+    mysql_free_result(res);
+    return found;
+}
+
 int DataBase::NewSharedFile(const string& desc, const string& name, size_t size, unsigned int crc32, int userID)
 {
     stringstream query;
@@ -160,7 +197,7 @@ int DataBase::GetMessageStatus(int messID)
 
     // TODO
 
-    return status; // 0 - ожидает подключения клиента назначения и передачи, 1 - доставлено
+    return status; // 0 - ожидает подключения клиента-получателя и передачи, 1 - доставлено
 }
 
 //int DataBase::GetHistory(int srcID, int dstID, vector<HistoryResult>* pRes)

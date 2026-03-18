@@ -3,7 +3,7 @@
 Server::Server(int port, DataBase* pdb)
 {
     command_channel_port = port;
-    data_channel_port = command_channel_port + 1;
+    data_channel_port = port + 1;
 
     system = Controller(pdb);
 }
@@ -174,7 +174,7 @@ void Server::accept_connections()
         clients.push_back(new_socket_command);
     }
 
-    //clients_command_data.insert(pair<int, int>(new_socket_command, new_socket_data));
+    clients_command_data.insert(pair<int, int>(new_socket_command, new_socket_data));
 }
 
 void Server::handle_clients_requests(fd_set& readfds)
@@ -221,12 +221,9 @@ void Server::send_and_receive_data(int valread, char* buffer, int sd)
         {
             vector<string> packets = split_to_packets(system.get_user_data(sd), PACKET_SIZE);
 
-            send(sd, DATA_SENDING_MESSAGE, DATA_SENDING_MESSAGE_LEN, 0);
-            usleep(500);
+            string header = string(DATA_SENDING_MESSAGE) + to_string(packets.size());
 
-            string packet_size = to_string(packets.size());
-
-            send(sd, packet_size.c_str(), packet_size.size(), 0);
+            send(sd, header.c_str(), header.size(), 0);
             usleep(500);
 
             for(int i = 0; i < packets.size(); i++)
@@ -234,11 +231,6 @@ void Server::send_and_receive_data(int valread, char* buffer, int sd)
                 send(clients_command_data[sd], packets[i].c_str(), packets[i].size(), 0);
                 usleep(500);
             }
-        }
-        else
-        {
-            send(sd, NO_DATA, NO_DATA_LEN, 0);
-            usleep(500);
         }
 
         send(sd, response.c_str(), response.size(), 0);
