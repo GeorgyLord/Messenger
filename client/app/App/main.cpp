@@ -31,11 +31,7 @@ int main(int argc, char *argv[])
             qint32 port = 8000;
 
             client->connectToServer(host, port);
-
-            // Отправляем первое сообщение
             client->sendText(message);
-
-            // Можно отправить еще сообщения через некоторое время
         }
     });
 

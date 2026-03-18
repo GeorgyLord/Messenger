@@ -4,15 +4,12 @@
 Client::Client(QObject *parent)
     : QObject{parent},
     socket(new QTcpSocket(this)),
-    is_connected(false),
-    timeoutTimer(new QTimer(this))
+    is_connected(false)
 {
-    // Правильное подключение сигнала
     connect(socket, &QTcpSocket::readyRead, this, &Client::onReadyRead);
-    connect(socket, &QTcpSocket::disconnected, this, &Client::checkForDisconnect);
-
-    timeoutTimer->setSingleShot(true);
-    timeoutTimer->setInterval(5000); // 5 секунд таймаут
+    connect(socket, &QTcpSocket::disconnected, this, &Client::onDisconnected);
+    connect(socket, &QTcpSocket::errorOccurred, this, &Client::onError);
+    connect(socket, &QTcpSocket::connected, this, &Client::onConnected);
 }
 
 bool Client::getState(){
@@ -22,35 +19,27 @@ bool Client::getState(){
 void Client::connectToServer(const QString &host, qint32 port) {
     if (!is_connected) {
         socket->connectToHost(host, port);
-        if (socket->waitForConnected(3000)) {
-            is_connected = true;
-            qDebug() << "соединение установлено.";
-        } else {
-            qDebug() << "не получилось установить соединение.";
-        }
+    } else {
+        qDebug() << "вы уже подключены.";
     }
 }
 
 void Client::disconnectFromServer(){
     if (is_connected) {
         socket->disconnectFromHost();
-        is_connected = false;
-        qDebug() << "соединение прервано.";
+    } else {
+        qDebug() << "вы не подключены к серверу.";
     }
 }
 
 void Client::sendText(const QString &message){
     if (is_connected) {
-        currentMessage = message;
-        qint64 bytesWritten = socket->write(message.toUtf8()); // Добавляем \n для сервера на C
+        qint64 bytesWritten = socket->write(message.toUtf8());
         if (bytesWritten == -1) {
             qDebug() << "ошибка отправки.";
         } else {
             socket->flush();
             qDebug() << "запрос отправлен:" << message;
-
-            // Запускаем таймер для проверки таймаута
-            timeoutTimer->start();
         }
     } else {
         qDebug() << "ошибка соединения.";
@@ -58,24 +47,25 @@ void Client::sendText(const QString &message){
 }
 
 void Client::onReadyRead(){
-    // Останавливаем таймер, так как получили данные
-    timeoutTimer->stop();
-
-    // Читаем все доступные данные
     while (socket->bytesAvailable() > 0) {
         QByteArray data = socket->readAll();
         QString response = QString::fromUtf8(data);
         qDebug() << "получен ответ от сервера:" << response;
 
-        // Здесь вы можете обработать ответ
-        // Например, отправить сигнал в QML
+        // здесь можно обработать ответ, например, отправить сигнал в QML
     }
-
-    // Если сервер должен прислать еще данные, можно снова запустить таймер
-    // timeoutTimer->start();
 }
 
-void Client::checkForDisconnect(){
-    qDebug() << "сервер разорвал соединение";
+void Client::onDisconnected(){
+    qDebug() << "вы отключились от сервевра.";
     is_connected = false;
+}
+
+void Client::onConnected(){
+    qDebug() << "вы успешно поключились к серверу.";
+    is_connected = true;
+}
+
+void Client::onError(){
+    qDebug() << "ошибка соединения." << socket->errorString();
 }

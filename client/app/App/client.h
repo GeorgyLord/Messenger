@@ -18,14 +18,13 @@ public:
 
 private slots:
     void onReadyRead();
-    void checkForDisconnect();
+    void onDisconnected();
+    void onConnected();
+    void onError();
 
 private:
     QTcpSocket *socket = nullptr;
-    QTextStream out;
     bool is_connected;
-    QString currentMessage;
-    QTimer *timeoutTimer;
 };
 
 #endif // CLIENT_H
