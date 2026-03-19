@@ -1,16 +1,16 @@
-#ifndef CLIENT_H
-#define CLIENT_H
+#ifndef NETWORKMANAGER_H
+#define NETWORKMANAGER_H
 
 #include <QObject>
 #include <QTcpSocket>
 #include <QTextStream>
 #include <QTimer>
 
-class Client : public QObject
+class NetworkManager : public QObject
 {
     Q_OBJECT
 public:
-    explicit Client(QObject *parent = nullptr);
+    explicit NetworkManager(QObject *parent = nullptr);
     void connectToServer(const QString &host, qint32 port);
     void disconnectFromServer();
     void sendText(const QString &massege);
@@ -27,4 +27,4 @@ private:
     bool is_connected;
 };
 
-#endif // CLIENT_H
+#endif // NETWORKMANAGER_H

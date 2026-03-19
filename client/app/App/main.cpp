@@ -3,7 +3,7 @@
 #include <QTextStream>
 #include <QDebug>
 #include <QTimer>
-#include "client.h"
+#include "networkmanager.h"
 
 int main(int argc, char *argv[])
 {
@@ -19,7 +19,7 @@ int main(int argc, char *argv[])
     engine.loadFromModule("App", "Main");
 
     // Создаем клиент в куче, чтобы он не уничтожился после выхода из блока
-    Client *client = new Client(&app);
+    NetworkManager *client = new NetworkManager(&app);
 
     QTimer::singleShot(1000, [client]() {
         QString message = "help";

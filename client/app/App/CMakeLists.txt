@@ -10,15 +10,15 @@ qt_standard_project_setup(REQUIRES 6.8)
 
 qt_add_executable(appApp
     main.cpp
-    client.cpp
-    client.h
+    networkmanager.cpp
+    networkmanager.h
 )
 
 qt_add_qml_module(appApp
     URI App
     QML_FILES
         Main.qml
-        SOURCES client.h client.cpp
+        SOURCES networkmanager.h networkmanager.cpp
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
