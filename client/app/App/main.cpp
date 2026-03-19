@@ -44,16 +44,16 @@ int main(int argc, char *argv[])
     // Создаем клиент в куче, чтобы он не уничтожился после выхода из блока
     NetworkManager *client = new NetworkManager(&app);
 
+    QString host = "192.168.1.10";
+    qint32 port = 8000;
+
+    client->connectToServer(host, port);
     QTimer::singleShot(1000, [client]() {
         QString message = "help";
 
         if (message.isEmpty()) {
             qDebug() << "команда пустая.";
         } else {
-            QString host = "192.168.1.10";
-            qint32 port = 8000;
-
-            client->connectToServer(host, port);
             client->sendText(message);
         }
     });
