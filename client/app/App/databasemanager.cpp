@@ -2,115 +2,102 @@
 #include <QSqlQuery>
 #include <QSqlError>
 #include <QDebug>
+#include <QStandardPaths>
+#include <QDir>
+#include <QFileInfo> // для вывода абсолютного пути
 
 bool DatabaseManager::initialize(const QString &dbPath)
 {
+    QString path = dbPath;
+
+    QFileInfo checkFile(path);
+    qDebug() << "[DB] Попытка инициализации БД по пути:" << checkFile.absoluteFilePath();
+
     QSqlDatabase db = QSqlDatabase::addDatabase("QSQLITE");
-    db.setDatabaseName(dbPath);
+    db.setDatabaseName(path);
+
     if (!db.open()) {
-        qDebug() << "Не удалось открыть базу данных:" << db.lastError().text();
+        qDebug() << "DatabaseManager: Не удалось открыть базу данных:" << db.lastError().text();
         return false;
     }
+    qDebug() << "DatabaseManager: База данных открыта:" << path;
     return createTables();
 }
 
 bool DatabaseManager::createTables()
 {
+    qDebug() << "[DB] Проверка/создание таблиц...";
+
     QSqlQuery query;
 
-    if (!query.exec("CREATE TABLE IF NOT EXISTS user ("
-                    "id INTEGER PRIMARY KEY AUTOINCREMENT, "
-                    "username TEXT NOT NULL UNIQUE)")) {
-        qDebug() << "Ошибка создания таблицы user:" << query.lastError().text();
+    // status: 0=Sending, 1=Sent, 2=Delivered, 3=Read
+    QString createMsgTable = R"(
+        CREATE TABLE IF NOT EXISTS local_messages (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            text TEXT,
+            sender TEXT,
+            timestamp INTEGER,
+            is_outgoing INTEGER,
+            status INTEGER
+        )
+    )";
+
+    if (!query.exec(createMsgTable)) {
+        qDebug() << "DatabaseManager: Ошибка создания таблицы local_messages:" << query.lastError().text();
         return false;
     }
-
-    if (!query.exec("CREATE TABLE IF NOT EXISTS message ("
-                    "id INTEGER PRIMARY KEY AUTOINCREMENT, "
-                    "user_id INTEGER NOT NULL, "
-                    "flag INTEGER NOT NULL, "
-                    "time INTEGER NOT NULL, "
-                    "FOREIGN KEY(user_id) REFERENCES user(id))")) {
-        qDebug() << "Ошибка создания таблицы message:" << query.lastError().text();
-        return false;
-    }
-
-    query.exec("CREATE INDEX IF NOT EXISTS idx_message_user_id ON message(user_id)");
 
     return true;
 }
 
-int DatabaseManager::addUser(const QString &username)
+int DatabaseManager::saveMessage(const QString &text, const QString &sender, bool isOutgoing, int status, qint64 time)
 {
-    QSqlQuery query;
-    query.prepare("INSERT INTO user (username) VALUES (:username)");
-    query.bindValue(":username", username);
-    if (!query.exec()) {
-        qDebug() << "Ошибка добавления пользователя:" << query.lastError().text();
-        return -1;
-    }
-    return query.lastInsertId().toInt();
-}
+    qDebug() << "[DB] Сохранение сообщения от" << sender << ":" << text;
 
-QList<User> DatabaseManager::getAllUsers()
-{
-    QList<User> users;
-    QSqlQuery query("SELECT id, username FROM user ORDER BY username");
-    while (query.next()) {
-        User u;
-        u.id = query.value(0).toInt();
-        u.username = query.value(1).toString();
-        users.append(u);
-    }
-    return users;
-}
-
-bool DatabaseManager::removeUser(int userId)
-{
-    removeMessagesForUser(userId);
     QSqlQuery query;
-    query.prepare("DELETE FROM user WHERE id = :id");
-    query.bindValue(":id", userId);
-    return query.exec();
-}
+    query.prepare("INSERT INTO local_messages (text, sender, timestamp, is_outgoing, status) "
+                  "VALUES (:text, :sender, :time, :is_outgoing, :status)");
 
-int DatabaseManager::addMessage(int userId, int flag, qint64 time)
-{
-    QSqlQuery query;
-    query.prepare("INSERT INTO message (user_id, flag, time) VALUES (:user_id, :flag, :time)");
-    query.bindValue(":user_id", userId);
-    query.bindValue(":flag", flag);
+    query.bindValue(":text", text);
+    query.bindValue(":sender", sender);
     query.bindValue(":time", time);
+    query.bindValue(":is_outgoing", isOutgoing ? 1 : 0);
+    query.bindValue(":status", status);
+
     if (!query.exec()) {
-        qDebug() << "Ошибка добавления сообщения:" << query.lastError().text();
+        qDebug() << "DatabaseManager: Ошибка сохранения сообщения:" << query.lastError().text();
         return -1;
     }
     return query.lastInsertId().toInt();
 }
 
-QList<Message> DatabaseManager::getMessagesForUser(int userId)
+QList<DBMessage> DatabaseManager::getHistory()
 {
-    QList<Message> messages;
-    QSqlQuery query;
-    query.prepare("SELECT id, user_id, flag, time FROM message WHERE user_id = :user_id");
-    query.bindValue(":user_id", userId);
-    if (query.exec()) {
-        while (query.next()) {
-            Message m;
-            m.id = query.value(0).toInt();
-            m.userId = query.value(1).toInt();
-            m.flag = query.value(2).toInt();
-            m.time = query.value(3).toLongLong();
-            messages.append(m);
-        }
+    qDebug() << "[DB] Загрузка истории сообщений...";
+
+    QList<DBMessage> list;
+    QSqlQuery query("SELECT id, text, sender, timestamp, is_outgoing, status FROM local_messages ORDER BY timestamp ASC");
+
+    while (query.next()) {
+        DBMessage m;
+        m.id = query.value(0).toInt();
+        m.text = query.value(1).toString();
+        m.sender = query.value(2).toString();
+        m.timestamp = query.value(3).toLongLong();
+        m.isOutgoing = query.value(4).toBool();
+        m.status = query.value(5).toInt();
+        list.append(m);
     }
-    return messages;
+    return list;
 }
 
-bool DatabaseManager::removeMessagesForUser(int userId)
+bool DatabaseManager::updateMessageStatus(int msgId, int newStatus)
 {
+    qDebug() << "[DB] Обновление статуса для ID" << msgId << "на статус" << newStatus;
+
     QSqlQuery query;
-    query.prepare("DELETE FROM message WHERE user_id = :user_id");
-    query.bindValue(":user_id", userId);
+    query.prepare("UPDATE local_messages SET status = :status WHERE id = :id");
+    query.bindValue(":status", newStatus);
+    query.bindValue(":id", msgId);
     return query.exec();
 }

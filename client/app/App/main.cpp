@@ -3,16 +3,27 @@
 //#include <iostream>
 #include "coreconnector.h"
 #include <QQmlContext>
+#include "databasemanager.h"
+#include "messagemodel.h"
 
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
 
+    if (!DatabaseManager::initialize()) {
+        qWarning() << "Failed to initialize database!";
+    }
+
     QQmlApplicationEngine engine;
 
+
+    // создание моделей
     CoreConnector coreConnector;
-    // чтобы стал доступен в любом qml
+    MessageModel messageModel;
+
+    // регистрация объектов в qml, чтобы стали доступен в любом qml
     engine.rootContext()->setContextProperty("coreConnector", &coreConnector);
+    engine.rootContext()->setContextProperty("messageModel", &messageModel);
 
     QObject::connect(
         &engine,

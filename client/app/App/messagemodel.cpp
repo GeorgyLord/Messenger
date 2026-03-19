@@ -1,9 +1,11 @@
-#include "MessageModel.h"
+#include "messagemodel.h"
+#include "databasemanager.h" // Подключаем менеджер БД
 #include <QDebug>
 
 MessageModel::MessageModel(QObject *parent)
     : QAbstractListModel(parent)
 {
+    loadHistory();
 }
 
 int MessageModel::rowCount(const QModelIndex &parent) const
@@ -30,10 +32,8 @@ QVariant MessageModel::data(const QModelIndex &index, int role) const
         return formatTime(message.timestamp);
     case IsOutgoingRole:
         return message.isOutgoing;
-    case IsDeliveredRole:
-        return message.isDelivered;
-    case IsReadRole:
-        return message.isRead;
+    case StatusRole:
+        return message.status;
     default:
         return QVariant();
     }
@@ -47,20 +47,24 @@ QHash<int, QByteArray> MessageModel::roleNames() const
     roles[TimestampRole] = "timestamp";
     roles[TimeStringRole] = "timeString";
     roles[IsOutgoingRole] = "isOutgoing";
-    roles[IsDeliveredRole] = "isDelivered";
-    roles[IsReadRole] = "isRead";
+    roles[StatusRole] = "status";
     return roles;
 }
 
 void MessageModel::addMessage(const QString &text, const QString &sender, bool isOutgoing)
 {
+    qint64 currentTime = QDateTime::currentSecsSinceEpoch();
+    int initialStatus = isOutgoing ? StatusSending : StatusRead;
+
+    int dbId = DatabaseManager::saveMessage(text, sender, isOutgoing, initialStatus, currentTime);
+
     Message msg;
+    msg.dbId = dbId;
     msg.text = text;
     msg.sender = sender;
-    msg.timestamp = QDateTime::currentDateTime();
+    msg.timestamp = QDateTime::fromSecsSinceEpoch(currentTime);
     msg.isOutgoing = isOutgoing;
-    msg.isDelivered = false;
-    msg.isRead = false;
+    msg.status = initialStatus;
 
     appendMessage(msg);
 }
@@ -72,7 +76,40 @@ void MessageModel::addReceivedMessage(const QString &text, const QString &sender
 
 void MessageModel::addSentMessage(const QString &text, const QString &recipient)
 {
-    addMessage(text, recipient, true);
+    addMessage(text, "Me", true);
+}
+
+void MessageModel::loadHistory()
+{
+    beginResetModel();
+    m_messages.clear();
+
+    QList<DBMessage> dbHistory = DatabaseManager::getHistory();
+
+    for(const DBMessage &dbMsg : dbHistory) {
+        Message msg;
+        msg.dbId = dbMsg.id;
+        msg.text = dbMsg.text;
+        msg.sender = dbMsg.sender;
+        msg.timestamp = QDateTime::fromSecsSinceEpoch(dbMsg.timestamp);
+        msg.isOutgoing = dbMsg.isOutgoing;
+        msg.status = dbMsg.status;
+        m_messages.append(msg);
+    }
+
+    endResetModel();
+    emit countChanged();
+}
+
+void MessageModel::setStatus(int index, int status)
+{
+    if (index >= 0 && index < m_messages.size()) {
+        m_messages[index].status = status;
+
+        DatabaseManager::updateMessageStatus(m_messages[index].dbId, status);
+
+        emit dataChanged(this->index(index), this->index(index), {StatusRole});
+    }
 }
 
 void MessageModel::clear()
@@ -85,36 +122,12 @@ void MessageModel::clear()
     }
 }
 
-void MessageModel::markAsDelivered(int index)
-{
-    if (index >= 0 && index < m_messages.size()) {
-        m_messages[index].isDelivered = true;
-        emit dataChanged(this->index(index), this->index(index), {IsDeliveredRole});
-    }
-}
-
-void MessageModel::markAsRead(int index)
-{
-    if (index >= 0 && index < m_messages.size()) {
-        m_messages[index].isRead = true;
-        emit dataChanged(this->index(index), this->index(index), {IsReadRole});
-    }
-}
-
-Message MessageModel::getMessage(int index) const
-{
-    if (index >= 0 && index < m_messages.size()) {
-        return m_messages.at(index);
-    }
-    return Message();
-}
-
 QString MessageModel::formatTime(const QDateTime &time) const
 {
     return time.toString("hh:mm");
 }
 
-void MessageModel::appendMessage(const Message &message)
+void MessageModel::appendMessage(Message &message)
 {
     beginInsertRows(QModelIndex(), m_messages.size(), m_messages.size());
     m_messages.append(message);

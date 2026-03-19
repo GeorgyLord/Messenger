@@ -5,33 +5,25 @@
 #include <QString>
 #include <QVariant>
 #include <QList>
+#include <QDateTime>
 
-struct User {
+struct DBMessage {
     int id;
-    QString username;
-};
-
-struct Message {
-    int id;
-    int userId;
-    int flag;
-    qint64 time;
+    QString text;
+    QString sender;
+    qint64 timestamp; // Время (unix timestamp)
+    bool isOutgoing; // Исходящее ли?
+    int status; // 0 - отправляется, 1 - отправлено, 2 - доставлено, 3 - прочитано
 };
 
 class DatabaseManager
 {
 public:
     static bool initialize(const QString &dbPath = "client.db");
-
     static bool createTables();
-
-    static int addUser(const QString &username);
-    static QList<User> getAllUsers();
-    static bool removeUser(int userId);
-
-    static int addMessage(int userId, int flag, qint64 time);
-    static QList<Message> getMessagesForUser(int userId);
-    static bool removeMessagesForUser(int userId);
+    static int saveMessage(const QString &text, const QString &sender, bool isOutgoing, int status, qint64 time);
+    static QList<DBMessage> getHistory();
+    static bool updateMessageStatus(int msgId, int newStatus);
 
 private:
     DatabaseManager() = default;

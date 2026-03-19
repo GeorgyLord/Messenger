@@ -5,14 +5,13 @@
 #include <QList>
 #include <QAbstractListModel>
 
-
 struct Message {
+    int dbId;
     QString text;
     QString sender;
     QDateTime timestamp;
     bool isOutgoing;
-    bool isDelivered;
-    bool isRead;
+    int status; // 0=Sending, 1=Sent, 2=Delivered, 3=Read
 };
 
 class MessageModel : public QAbstractListModel
@@ -27,9 +26,16 @@ public:
         TimestampRole,
         TimeStringRole,
         IsOutgoingRole,
-        IsDeliveredRole,
-        IsReadRole
+        StatusRole
     };
+
+    enum MessageStatus {
+        StatusSending = 0,
+        StatusSent = 1,
+        StatusDelivered = 2,
+        StatusRead = 3
+    };
+    Q_ENUM(MessageStatus)
 
     explicit MessageModel(QObject *parent = nullptr);
 
@@ -40,13 +46,14 @@ public:
     Q_INVOKABLE void addMessage(const QString &text, const QString &sender, bool isOutgoing);
     Q_INVOKABLE void addReceivedMessage(const QString &text, const QString &sender);
     Q_INVOKABLE void addSentMessage(const QString &text, const QString &recipient);
+
     Q_INVOKABLE void clear();
-    Q_INVOKABLE void markAsDelivered(int index);
-    Q_INVOKABLE void markAsRead(int index);
-    Q_INVOKABLE Message getMessage(int index) const;
+
+    Q_INVOKABLE void loadHistory();
+
+    Q_INVOKABLE void setStatus(int index, int status);
 
 signals:
-    // думаю сделать прокрутку вниз при новом сообщении
     void countChanged();
     void newMessageAdded(int index);
 
@@ -54,7 +61,7 @@ private:
     QList<Message> m_messages;
 
     QString formatTime(const QDateTime &time) const;
-    void appendMessage(const Message &message);
+    void appendMessage(Message &message);
 };
 
 #endif // MESSAGEMODEL_H
