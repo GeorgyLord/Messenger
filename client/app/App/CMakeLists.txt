@@ -4,7 +4,7 @@ project(App VERSION 0.1 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Quick)
+find_package(Qt6 REQUIRED COMPONENTS Quick Sql)
 
 qt_standard_project_setup(REQUIRES 6.8)
 
@@ -16,6 +16,17 @@ qt_add_qml_module(appApp
     URI App
     QML_FILES
         Main.qml
+        SOURCES
+        SOURCES coreconnector.h coreconnector.cpp
+        SOURCES
+        RESOURCES
+        RESOURCES
+        QML_FILES Login.qml
+        QML_FILES Filesharer.qml
+        QML_FILES Settings.qml
+        QML_FILES Dialog.qml
+        SOURCES messagemodel.h messagemodel.cpp
+        SOURCES databasemanager.h databasemanager.cpp
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
@@ -31,6 +42,7 @@ set_target_properties(appApp PROPERTIES
 
 target_link_libraries(appApp
     PRIVATE Qt6::Quick
+    Qt6::Sql
 )
 
 include(GNUInstallDirs)
