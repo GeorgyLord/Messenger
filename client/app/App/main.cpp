@@ -20,7 +20,9 @@ int main(int argc, char *argv[])
         &app,
         []() { QCoreApplication::exit(-1); },
         Qt::QueuedConnection);
-    engine.loadFromModule("App", "Main");
-
+    engine.loadFromModule("App", "Login");
+    engine.loadFromModule("App", "Dialog");
+    engine.loadFromModule("App", "Filesharer");
+    engine.loadFromModule("App", "Settings");
     return app.exec();
 }
