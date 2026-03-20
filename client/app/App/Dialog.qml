@@ -81,10 +81,10 @@ Window {
     }
     ListView {
         id: messageList
-        width: 600
-        height: 500
-        x: 350
-        y: 200
+        width: 990
+        height: 670
+        x: 290
+        y: 50
         clip: true
         model: messageModel
 
