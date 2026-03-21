@@ -34,7 +34,7 @@ Window {
         y:720
         height: 80
         width: 290
-        source: "file:../../gradient_1028_960.png"  // Абсолютный путь к файлу
+        source: "file:../../images/gradient_1028_960.png"  // Абсолютный путь к файлу
         fillMode: Image.PreserveAspectCrop  // Как заполнять фон
     }
     Rectangle{
@@ -69,7 +69,7 @@ Window {
         y:670
         height: 20
         width: 20
-        source: "file:../../swap_horiz.png"  // Абсолютный путь к файлу
+        source: "file:../../images/swap_horiz.png"  // Абсолютный путь к файлу
         fillMode: Image.PreserveAspectCrop  // Как заполнять фон
     }
     Image {
@@ -77,7 +77,7 @@ Window {
         y:750
         height: 20
         width: 20
-        source: "file:../../Settings.png"  // Абсолютный путь к файлу
+        source: "file:../../images/Settings.png"  // Абсолютный путь к файлу
         fillMode: Image.PreserveAspectCrop  // Как заполнять фон
     }
     Rectangle{
@@ -100,7 +100,7 @@ Window {
             y:10
             height: 40
             width: 40
-            source: "file:../../Group 49.png"  // Абсолютный путь к файлу
+            source: "file:../../images/Group 49.png"  // Абсолютный путь к файлу
             fillMode: Image.PreserveAspectCrop  // Как заполнять фон
         }
         Text{
@@ -137,7 +137,7 @@ Window {
                 y:13
                 height: 15
                 width: 13
-                source:sHactive.checked ? "file:../../Vector 102.png":"file:../../Vector 62.png"  // Абсолютный путь к файлу
+                source:sHactive.checked ? "file:../../images/Vector 102.png":"file:../../images/Vector 62.png"  // Абсолютный путь к файлу
                 fillMode: Image.PreserveAspectCrop  // Как заполнять фон
             }
             Text{
@@ -189,7 +189,7 @@ Window {
                 y:20
                 height: 15
                 width: 13
-                source: "file:../../Vector 61.png"  // Абсолютный путь к файлу
+                source: "file:../../images/Vector 61.png"  // Абсолютный путь к файлу
                 fillMode: Image.PreserveAspectCrop  // Как заполнять фон
             }
             Text{
@@ -228,7 +228,7 @@ Window {
             y:10
             height: 40
             width: 40
-            source: "file:../../strelochki.PNG"  // Абсолютный путь к файлу
+            source: "file:../../images/strelochki.PNG"  // Абсолютный путь к файлу
             fillMode: Image.PreserveAspectCrop  // Как заполнять фон
         }
         Text{

@@ -48,7 +48,7 @@ Window {
         y:50
         height: 670
         width: 1000
-        source: "file:../../fon2.jpg"  // Абсолютный путь к файлу
+        source: "file:../../images/fon2.jpg"  // Абсолютный путь к файлу
         fillMode: Image.PreserveAspectCrop  // Как заполнять фон
     }
     Image {
@@ -56,7 +56,7 @@ Window {
         y:745
         height: 30
         width: 30
-        source: "file:../../attach_file.png"  // Абсолютный путь к файлу
+        source: "file:../../images/attach_file.png"  // Абсолютный путь к файлу
         fillMode: Image.PreserveAspectCrop  // Как заполнять фон
     }
     Rectangle{
@@ -140,7 +140,7 @@ Window {
         background:  Image {
             height: 30
             width: 30
-            source: "file:../../Group 1.png"  // Абсолютный путь к файлу
+            source: "file:../../images/Group 1.png"  // Абсолютный путь к файлу
             fillMode: Image.PreserveAspectCrop  // Как заполнять фон
         }
         onClicked: {
@@ -265,7 +265,7 @@ Window {
         y:750
         height: 20
         width: 20
-        source: "file:../../Settings.png"  // Абсолютный путь к файлу
+        source: "file:../../images/Settings.png"  // Абсолютный путь к файлу
         fillMode: Image.PreserveAspectCrop  // Как заполнять фон
     }
 
@@ -287,7 +287,7 @@ Window {
         y:670
         height: 20
         width: 20
-        source: "file:../../swap_horiz.png"  // Абсолютный путь к файлу
+        source: "file:../../images/swap_horiz.png"  // Абсолютный путь к файлу
         fillMode: Image.PreserveAspectCrop  // Как заполнять фон
     }
 }

@@ -34,7 +34,7 @@ Window {
         y:640
         height: 80
         width: 290
-        source: "file:../../gradient_1028_960.png"  // Абсолютный путь к файлу
+        source: "file:../../images/gradient_1028_960.png"  // Абсолютный путь к файлу
         fillMode: Image.PreserveAspectCrop  // Как заполнять фон
     }
     Rectangle{
@@ -69,7 +69,7 @@ Window {
         y:670
         height: 20
         width: 20
-        source: "file:../../swap_horiz.png"  // Абсолютный путь к файлу
+        source: "file:../../images/swap_horiz.png"  // Абсолютный путь к файлу
         fillMode: Image.PreserveAspectCrop  // Как заполнять фон
     }
     Image {
@@ -77,7 +77,7 @@ Window {
         y:750
         height: 20
         width: 20
-        source: "file:../../Settings.png"  // Абсолютный путь к файлу
+        source: "file:../../images/Settings.png"  // Абсолютный путь к файлу
         fillMode: Image.PreserveAspectCrop  // Как заполнять фон
     }
     Rectangle{
@@ -172,7 +172,7 @@ Window {
             y:5
             height: 40
             width: 40
-            source: "file:../../Group 45.png"  // Абсолютный путь к файлу
+            source: "file:../../images/Group 45.png"  // Абсолютный путь к файлу
             fillMode: Image.PreserveAspectCrop  // Как заполнять фон
         }
         Text{

@@ -9,7 +9,7 @@ Window {
     title: qsTr("Blue bird - Авторизация")
     Image {
         anchors.fill: parent
-        source: "file:../../gradient_1440_1024.png"  // Абсолютный путь к файлу
+        source: "file:../../images/gradient_1440_1024.png"  // Абсолютный путь к файлу
         fillMode: Image.PreserveAspectCrop  // Как заполнять фон
     }
     Rectangle{
