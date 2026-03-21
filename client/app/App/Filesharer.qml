@@ -7,7 +7,7 @@ Window {
     width: 1280
     height: 960
     visible: true
-    title: qsTr("Hello World")
+    title: qsTr("Blue bird - Файлообменник")
     Text{
         text: "File sharer"
         x: 10

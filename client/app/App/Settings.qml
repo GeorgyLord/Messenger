@@ -7,7 +7,7 @@ Window {
     width: 1280
     height: 960
     visible: true
-    title: qsTr("Hello World")
+    title: qsTr("Blue bird - Настройки")
     Text{
         text: "SETTINGS          +"
         x: 10

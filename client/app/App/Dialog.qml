@@ -8,7 +8,7 @@ Window {
     height: 960
     visible: true
     property int heiword: 100
-    title: qsTr("Hello World")
+    title: qsTr("Blue bird - Разговаривейте и общайтесь")
     Text{
         text: "PTP MESSENGER          +"
         x: 10

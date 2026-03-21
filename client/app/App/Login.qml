@@ -7,7 +7,7 @@ Window {
         width: 640*2
         height: 480*2
         visible: true
-        title: qsTr("Hello World")
+        title: qsTr("Blue bird - Логин")
         Rectangle{
             width: 355
             height: 305
