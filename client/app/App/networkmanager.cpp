@@ -1,4 +1,5 @@
 #include "networkmanager.h"
+#include "packetparser.h"
 #include <QDebug>
 
 NetworkManager::NetworkManager(QObject *parent)
@@ -50,8 +51,16 @@ void NetworkManager::onReadyRead(){
     while (socket->bytesAvailable() > 0) {
         QByteArray data = socket->readAll();
         QString response = QString::fromUtf8(data);
-        qDebug() << "получен ответ от сервера:" << response;
-
+        QSharedPointer<Response> paresedResponse = PacketParser::parseCode(response);
+        qDebug() << "код:" << paresedResponse->code;
+        if (paresedResponse->isError) {
+            qDebug() << "Ошибочный ответ.";
+        } else {
+            qDebug() << paresedResponse->message;
+            if (auto paresedLoginResponse = paresedResponse.dynamicCast<LoginResponse>()) {
+                qDebug() << "userID:" << paresedLoginResponse->userID;
+            }
+        }
         // здесь можно обработать ответ, например, отправить сигнал в QML
     }
 }
