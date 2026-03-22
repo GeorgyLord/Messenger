@@ -51,10 +51,11 @@ void NetworkManager::onReadyRead(){
     while (socket->bytesAvailable() > 0) {
         QByteArray data = socket->readAll();
         QString response = QString::fromUtf8(data);
+        qDebug() << response;
         QSharedPointer<Response> paresedResponse = PacketParser::parseCode(response);
         qDebug() << "код:" << paresedResponse->code;
         if (paresedResponse->isError) {
-            qDebug() << "Ошибочный ответ.";
+            qDebug() << "Ошибочный код";
         } else {
             qDebug() << paresedResponse->message;
             if (auto paresedLoginResponse = paresedResponse.dynamicCast<LoginResponse>()) {
@@ -66,7 +67,7 @@ void NetworkManager::onReadyRead(){
 }
 
 void NetworkManager::sendRegister( const QString &username, const QString &password, const QString &description){
-    QString message = "login\t" + username + "\t" + password + "\t" + description;
+    QString message = "register\t" + username + "\t" + password + "\t" + description;
     return sendText(message);
 }
 
