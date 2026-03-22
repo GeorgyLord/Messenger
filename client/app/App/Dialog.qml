@@ -152,35 +152,6 @@ Window {
 
             // Добавляем текст в массив
             saved_messages.push(teee.text)
-
-            // Получаем последний добавленный текст
-            let currentText = saved_messages[saved_messages.length - 1]
-            let currentY = buttonY
-            let xforr = currentText.length
-            // Создаем Rectangle с правильными значениями
-            let helloText = Qt.createQmlObject(
-                'import QtQuick 2.15;
-                Rectangle {
-                    radius: 5
-                    x: ' + (1240 - xforr * 11.9) + '
-                    y: ' + currentY + '
-                    color: "#478CFC"
-                    height: 50
-                    width: ' + (15+xforr * 11.9) + '
-                    Text {
-                        color: "white"
-                        text: "' + currentText + '"
-                        x: 10
-                        y: 11
-                        font.pointSize: 15
-                    }
-                }',
-                dialog,
-                "dynamicText"
-            )
-
-            // Увеличиваем Y для следующего элемента
-            buttonY += 60
         }
     }
     Rectangle{

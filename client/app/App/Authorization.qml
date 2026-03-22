@@ -6,7 +6,7 @@ Window {
     width: 640*2
     height: 480*2
     visible: true
-    title: qsTr("Blue bird - Авторизация")
+    title: qsTr("Blue bird - Регистрация")
     Image {
         anchors.fill: parent
         source: "file:../../images/gradient_1440_1024.png"  // Абсолютный путь к файлу
@@ -26,7 +26,7 @@ Window {
         color: "whitesmoke"
         radius:5
         Text{
-            text:"Авторизация"
+            text:"Регистрация"
             font.pixelSize: 30
             anchors.horizontalCenter: parent.horizontalCenter
             y: 20
