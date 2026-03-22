@@ -14,6 +14,8 @@ public:
     void connectToServer(const QString &host, qint32 port);
     void disconnectFromServer();
     void sendText(const QString &massege);
+    void sendRegister( const QString &username, const QString &password, const QString &description);
+    void sendLogin(const QString &username, const QString &password);
     bool getState();
 
 private slots:
@@ -28,3 +30,5 @@ private:
 };
 
 #endif // NETWORKMANAGER_H
+
+

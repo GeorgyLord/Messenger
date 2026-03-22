@@ -31,6 +31,9 @@ qt_add_qml_module(appApp
         databasemanager.cpp
         networkmanager.h
         networkmanager.cpp
+        responses.h
+        packetparser.h
+        packetparser.cpp
         QML_FILES Authorization.qml
 )
 
