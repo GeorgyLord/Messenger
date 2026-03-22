@@ -65,6 +65,16 @@ void NetworkManager::onReadyRead(){
     }
 }
 
+void NetworkManager::sendRegister( const QString &username, const QString &password, const QString &description){
+    QString message = "login\t" + username + "\t" + password + "\t" + description;
+    return sendText(message);
+}
+
+void NetworkManager::sendLogin(const QString &username, const QString &password){
+    QString message = "login\t" + username + "\t" + password;
+    return sendText(message);
+}
+
 void NetworkManager::onDisconnected(){
     qDebug() << "вы отключились от сервевра.";
     is_connected = false;

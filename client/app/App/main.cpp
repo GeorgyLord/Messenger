@@ -48,13 +48,7 @@ int main(int argc, char *argv[])
 
     client->connectToServer(host, port);
     QTimer::singleShot(1000, [client]() {
-        QString message = "help";
-
-        if (message.isEmpty()) {
-            qDebug() << "команда пустая.";
-        } else {
-            client->sendText(message);
-        }
+        client->sendLogin(QString("user1"), QString("1"));
     });
 
     return app.exec();
