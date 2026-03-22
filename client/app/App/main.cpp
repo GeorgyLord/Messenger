@@ -39,8 +39,7 @@ int main(int argc, char *argv[])
     engine.loadFromModule("App", "Dialog");
     engine.loadFromModule("App", "Filesharer");
     engine.loadFromModule("App", "Settings");
-    engine.loadFromModule("App", "Main");
-
+    engine.loadFromModule("App", "Authorization");
     // Создаем клиент в куче, чтобы он не уничтожился после выхода из блока
     NetworkManager *client = new NetworkManager(&app);
 

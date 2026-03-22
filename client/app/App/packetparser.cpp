@@ -3,7 +3,7 @@
 
 QSharedPointer<Response> PacketParser::parseCode(const QString &data){
     QStringList responseParams = data.split('\t');
-    int responseCode = responseParams.first().remove(QChar(':')).toInt;
+    int responseCode = responseParams.first().remove(QChar(':')).toInt();
     if (responseCode >= 300) {
         return parseErrors(responseCode, responseParams[1]);
     }

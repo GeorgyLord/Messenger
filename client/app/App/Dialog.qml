@@ -8,7 +8,7 @@ Window {
     height: 960
     visible: true
     property int heiword: 100
-    title: qsTr("Hello World")
+    title: qsTr("Blue bird - Разговаривейте и общайтесь")
     Text{
         text: "PTP MESSENGER          +"
         x: 10
@@ -48,7 +48,7 @@ Window {
         y:50
         height: 670
         width: 1000
-        source: "file:../../fon2.jpg"  // Абсолютный путь к файлу
+        source: "file:../../images/fon2.jpg"  // Абсолютный путь к файлу
         fillMode: Image.PreserveAspectCrop  // Как заполнять фон
     }
     Image {
@@ -56,7 +56,7 @@ Window {
         y:745
         height: 30
         width: 30
-        source: "file:../../attach_file.png"  // Абсолютный путь к файлу
+        source: "file:../../images/attach_file.png"  // Абсолютный путь к файлу
         fillMode: Image.PreserveAspectCrop  // Как заполнять фон
     }
     Rectangle{
@@ -140,7 +140,7 @@ Window {
         background:  Image {
             height: 30
             width: 30
-            source: "file:../../Group 1.png"  // Абсолютный путь к файлу
+            source: "file:../../images/Group 1.png"  // Абсолютный путь к файлу
             fillMode: Image.PreserveAspectCrop  // Как заполнять фон
         }
         onClicked: {
@@ -152,35 +152,6 @@ Window {
 
             // Добавляем текст в массив
             saved_messages.push(teee.text)
-
-            // Получаем последний добавленный текст
-            let currentText = saved_messages[saved_messages.length - 1]
-            let currentY = buttonY
-            let xforr = currentText.length
-            // Создаем Rectangle с правильными значениями
-            let helloText = Qt.createQmlObject(
-                'import QtQuick 2.15;
-                Rectangle {
-                    radius: 5
-                    x: ' + (1240 - xforr * 11.9) + '
-                    y: ' + currentY + '
-                    color: "#478CFC"
-                    height: 50
-                    width: ' + (15+xforr * 11.9) + '
-                    Text {
-                        color: "white"
-                        text: "' + currentText + '"
-                        x: 10
-                        y: 11
-                        font.pointSize: 15
-                    }
-                }',
-                dialog,
-                "dynamicText"
-            )
-
-            // Увеличиваем Y для следующего элемента
-            buttonY += 60
         }
     }
     Rectangle{
@@ -265,7 +236,7 @@ Window {
         y:750
         height: 20
         width: 20
-        source: "file:../../Settings.png"  // Абсолютный путь к файлу
+        source: "file:../../images/Settings.png"  // Абсолютный путь к файлу
         fillMode: Image.PreserveAspectCrop  // Как заполнять фон
     }
 
@@ -287,7 +258,7 @@ Window {
         y:670
         height: 20
         width: 20
-        source: "file:../../swap_horiz.png"  // Абсолютный путь к файлу
+        source: "file:../../images/swap_horiz.png"  // Абсолютный путь к файлу
         fillMode: Image.PreserveAspectCrop  // Как заполнять фон
     }
 }

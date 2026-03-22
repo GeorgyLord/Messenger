@@ -7,7 +7,7 @@ Window {
         width: 640*2
         height: 480*2
         visible: true
-        title: qsTr("Hello World")
+        title: qsTr("Blue bird - Логин")
         Rectangle{
             width: 355
             height: 305
@@ -17,7 +17,7 @@ Window {
         }
         Image {
             anchors.fill: parent
-            source: "file:../../gradient_1440_1024.png"  // Абсолютный путь к файлу
+            source: "file:../../images/gradient_1440_1024.png"  // Абсолютный путь к файлу
             fillMode: Image.PreserveAspectCrop  // Как заполнять фон
         }
 
@@ -103,7 +103,7 @@ Window {
                 }
             }
             Image {
-                source: "file:../../bird(1).png"
+                source: "file:../../images/bird(1).png"
                 width: 150
                 height:150
                 x:-50
