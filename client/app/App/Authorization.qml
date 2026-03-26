@@ -36,7 +36,7 @@ Window {
     Button{
         width: 300
         height: 40
-        x:491
+        anchors.horizontalCenter: parent.horizontalCenter
         y:550
         background:  Rectangle{
             color: "blue"
@@ -57,7 +57,7 @@ Window {
         radius:5
         width: 300
         height: 40
-        x:491
+        anchors.horizontalCenter: parent.horizontalCenter
         y:410
         TextField {
             id: nameInput2
@@ -80,7 +80,7 @@ Window {
         radius:5
         width: 300
         height: 40
-        x:491
+        anchors.horizontalCenter: parent.horizontalCenter
         y:480
         TextField {
             id: nameInput3
@@ -102,7 +102,7 @@ Window {
         radius:5
         width: 300
         height: 40
-        x:491
+        anchors.horizontalCenter: parent.horizontalCenter
         y:340
         TextField {
             id: nameInput
