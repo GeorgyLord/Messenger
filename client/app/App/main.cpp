@@ -24,10 +24,14 @@ int main(int argc, char *argv[])
     // создание моделей
     CoreConnector coreConnector;
     MessageModel messageModel;
+    NetworkManager networkManager;
+
+    coreConnector.setNetworkManager(&networkManager);
 
     // регистрация объектов в qml, чтобы стали доступен в любом qml
     engine.rootContext()->setContextProperty("coreConnector", &coreConnector);
     engine.rootContext()->setContextProperty("messageModel", &messageModel);
+    engine.rootContext()->setContextProperty("networkManager", &networkManager);
 
     QObject::connect(
         &engine,
@@ -41,6 +45,7 @@ int main(int argc, char *argv[])
     engine.loadFromModule("App", "Settings");
     engine.loadFromModule("App", "Authorization");
     // Создаем клиент в куче, чтобы он не уничтожился после выхода из блока
+    /*
     NetworkManager *client = new NetworkManager(&app);
 
     QString host = "192.168.1.12";
@@ -50,6 +55,7 @@ int main(int argc, char *argv[])
     QTimer::singleShot(1000, [client]() {
         client->sendRegister(QString("user2"), QString("1"), QString("Test"));
     });
+    */
 
     return app.exec();
 }

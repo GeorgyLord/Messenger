@@ -2,6 +2,7 @@
 #define CORECONNECTOR_H
 
 #include <QObject>
+class NetworkManager;
 
 class CoreConnector : public QObject
 {
@@ -11,6 +12,8 @@ class CoreConnector : public QObject
     Q_PROPERTY(QString lastError READ lastError NOTIFY errorOccurred)
 public:
     explicit CoreConnector(QObject *parent = nullptr);
+
+    void setNetworkManager(NetworkManager *nm);
 
     Q_INVOKABLE void login(const QString &username, const QString &password);
     Q_INVOKABLE void logout();
@@ -31,6 +34,7 @@ private:
     bool m_isLoggedIn;
     QString m_lastError;
     QString m_currentUser;
+    NetworkManager *m_networkManager = nullptr;
 
 signals:
     void loginSuccess();
