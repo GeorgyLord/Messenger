@@ -2,6 +2,7 @@
 #define RESPONSE_H
 
 #include <QString>
+#include <messagemodel.h>
 
 struct Response
 {
@@ -21,6 +22,40 @@ struct LoginResponse : public Response {
 
 struct RegisterResponse : public Response {
     RegisterResponse() : Response(false, 201, "Created") {}
+};
+
+struct UnregResponse : public Response {
+    UnregResponse() : Response(false, 204, "No content") {}
+};
+
+struct ExitResponse : public Response {
+    ExitResponse() : Response(false, 221, "Successful exit") {}
+};
+
+struct StatusUserResponse : public Response {
+    int userID;
+    bool isOnline;
+    StatusUserResponse(int uid, bool isOnline) : Response(false, 200, isOnline ? "online" : "offline"), userID(uid), isOnline(isOnline) {}
+};
+
+struct StatusMessResponse : public Response {
+    int messID;
+    StatusMessResponse(int mid) : Response(false, 200, "delivered"),messID(mid) {}
+};
+
+struct FileShareResponse : public Response {
+    int fileID;
+    FileShareResponse(int fid) : Response(false, 201, "shared"), fileID(fid) {}
+};
+
+struct FileDelResponse : public Response {
+    int fileID;
+    FileDelResponse(int fid) : Response(false, 204, "removed"), fileID(fid) {}
+};
+
+struct HistoryResponse : public Response {
+    QList<Message> messages;
+    HistoryResponse() : Response(false, 226, "List of messages has been received") {}
 };
 
 struct ErrorResponse : public Response {
