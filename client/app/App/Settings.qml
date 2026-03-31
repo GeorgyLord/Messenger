@@ -8,6 +8,8 @@ Window {
     height: 960
     visible: true
     title: qsTr("Blue bird - Настройки")
+    signal fileSuccess()
+    signal dialogSuccess()
     Text{
         text: "SETTINGS          +"
         x: 10
@@ -29,13 +31,51 @@ Window {
         width: 2
         color:"dimgray"
     }
-    Image {
+    Button{
+        x:0
+        y:640
+        width:290
+        height:80
+        onClicked:{
+            fileSuccess()
+        }
+        Rectangle{
+            x:0
+            y:0
+            height: 1
+            width: 290
+            color:"dimgray"
+        }
+        Rectangle{
+            x:0
+            y:79
+            height: 1
+            width: 290
+            color:"dimgray"
+        }
+    }
+    Button{
         x:0
         y:720
-        height: 80
-        width: 290
-        source: "file:../../images/gradient_1028_960.png"  // Абсолютный путь к файлу
-        fillMode: Image.PreserveAspectCrop  // Как заполнять фон
+        width:290
+        height:80
+        onClicked:{
+            dialogSuccess()
+        }
+        Rectangle{
+            x:0
+            y:0
+            height: 1
+            width: 290
+            color:"dimgray"
+        }
+        Rectangle{
+            x:0
+            y:79
+            height: 1
+            width: 290
+            color:"dimgray"
+        }
     }
     Rectangle{
         x:0

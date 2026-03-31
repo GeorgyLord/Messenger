@@ -6,9 +6,11 @@ Window {
     id:dialog
     width: 1280
     height: 960
-    visible: true
+    visible: false
     property int heiword: 100
     title: qsTr("Blue bird - Разговаривейте и общайтесь")
+    signal settingsSuccess()
+    signal fileSuccess()
     Text{
         text: "PTP MESSENGER          +"
         x: 10
@@ -218,12 +220,57 @@ Window {
         width: 290
         color:"dimgray"
     }
-    Rectangle{
+    Button{
+        x:0
+        y:640
+        width:290
+        height:80
+        onClicked:{
+            fileSuccess()
+        }
+        Rectangle{
+            x:0
+            y:0
+            height: 1
+            width: 290
+            color:"dimgray"
+        }
+        Rectangle{
+            x:0
+            y:79
+            height: 1
+            width: 290
+            color:"dimgray"
+        }
+    }
+    Button{
         x:0
         y:720
-        height: 1
-        width: 290
-        color:"dimgray"
+        width:290
+        height:80
+        onClicked:{
+            settingsSuccess()
+        }
+        Rectangle{
+            x:0
+            y:0
+            height: 1
+            width: 290
+            color:"dimgray"
+        }
+        Rectangle{
+            x:0
+            y:79
+            height: 1
+            width: 290
+            color:"dimgray"
+        }
+    }
+    Text{
+        text:"Передача файлов"
+        font.pixelSize: 20
+        x:50
+        y:665
     }
     Text{
         text:"Настройки"
@@ -233,32 +280,18 @@ Window {
     }
     Image {
         x:20
-        y:750
-        height: 20
-        width: 20
-        source: "file:../../images/Settings.png"  // Абсолютный путь к файлу
-        fillMode: Image.PreserveAspectCrop  // Как заполнять фон
-    }
-
-    Rectangle{
-        x:0
-        y:640
-        height: 1
-        width: 290
-        color:"dimgray"
-    }
-    Text{
-        text:"Передача файлов"
-        font.pixelSize: 20
-        x:50
-        y:665
-    }
-    Image {
-        x:20
         y:670
         height: 20
         width: 20
         source: "file:../../images/swap_horiz.png"  // Абсолютный путь к файлу
+        fillMode: Image.PreserveAspectCrop  // Как заполнять фон
+    }
+    Image {
+        x:20
+        y:750
+        height: 20
+        width: 20
+        source: "file:../../images/Settings.png"  // Абсолютный путь к файлу
         fillMode: Image.PreserveAspectCrop  // Как заполнять фон
     }
 }

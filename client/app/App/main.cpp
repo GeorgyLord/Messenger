@@ -35,11 +35,7 @@ int main(int argc, char *argv[])
         &app,
         []() { QCoreApplication::exit(-1); },
         Qt::QueuedConnection);
-    engine.loadFromModule("App", "Login");
-    engine.loadFromModule("App", "Dialog");
-    engine.loadFromModule("App", "Filesharer");
-    engine.loadFromModule("App", "Settings");
-    engine.loadFromModule("App", "Authorization");
+    engine.loadFromModule("App", "Main");
     // Создаем клиент в куче, чтобы он не уничтожился после выхода из блока
     NetworkManager *client = new NetworkManager(&app);
 

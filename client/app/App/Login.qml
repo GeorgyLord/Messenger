@@ -20,7 +20,7 @@ Window {
             source: "file:../../images/gradient_1440_1024.png"  // Абсолютный путь к файлу
             fillMode: Image.PreserveAspectCrop  // Как заполнять фон
         }
-
+        signal loginSuccess()
 
 
         Rectangle{
@@ -55,7 +55,7 @@ Window {
                     }
                 }
                 onClicked: {
-
+                    loginSuccess()
                     if (!loginButton.isLoading) {
                         loginButton.isLoading = true;
                         coreConnector.login(nameInput.text, nameInput2.text);
