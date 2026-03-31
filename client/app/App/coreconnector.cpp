@@ -1,4 +1,5 @@
 #include "coreconnector.h"
+#include "networkmanager.h"
 #include <QDebug>
 
 CoreConnector::CoreConnector(QObject *parent)
@@ -8,30 +9,41 @@ CoreConnector::CoreConnector(QObject *parent)
     qDebug() << "[!] Class 'CoreConnecter' is initialized";
 }
 
+void CoreConnector::setNetworkManager(NetworkManager *nm)
+{
+    m_networkManager = nm;
+    //connect(m_networkManager, &NetworkManager::loginSuccess, this, &CoreConnector::loginSuccess);
+
+    /*connect(m_networkManager, &NetworkManager::loginFailed, this, [this](const QString &err){
+        emit loginFailed(err);
+    });*/
+}
+
 
 void CoreConnector::login(const QString &username, const QString &password)
 {
-    qDebug() << "Login username:" << username << " password:"<<password;
+    qDebug() << "[core connector] Login username:" << username << " password:"<<password;
 
     if (username.isEmpty() || password.isEmpty()) {
-        m_lastError = "Логин и пароль не могут быть пустыми";
+        m_lastError = "[core connector] Логин и пароль не могут быть пустыми";
         emit loginFailed(m_lastError);
         emit errorOccurred(m_lastError);
         return;
     }
     if (username.length() >= 3 && password.length() >= 8) {
+        m_networkManager->sendLogin(username, password);
         m_isLoggedIn = true;
         m_currentUser = username;
         m_isConnected = true;
         emit loginSuccess();
         emit connectionStatusChanged();
-        //qDebug() << "Login successful";
+        qDebug() << "[core connector] Login successful";
     }
     else {
         m_lastError = "Логин должен быть не менее 3 символов, а пароль не менее 8";
         emit loginFailed(m_lastError);
         emit errorOccurred(m_lastError);
-        //qDebug() << "Login failed:" << m_lastError;
+        qDebug() << "[core connector] Login failed:" << m_lastError;
     }
 }
 

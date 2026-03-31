@@ -48,6 +48,22 @@ Window {
                 font.pixelSize: 20
             }
         }
+        onClicked: {
+            console.log("Нажата кнопка регистрации");
+
+            // валидация
+            if (nameInput.text === "" || nameInput2.text === "") {
+                console.log("Ошибка: Пустые поля");
+                return;
+            }
+            if (nameInput2.text !== nameInput3.text) {
+                console.log("Ошибка: Пароли не совпадают");
+                return;
+            }
+            networkManager.sendRegister(nameInput.text, nameInput2.text, "New User");
+
+            console.log("Запрос отправлен");
+        }
     }
 
 
