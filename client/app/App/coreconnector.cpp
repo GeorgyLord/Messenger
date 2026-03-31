@@ -12,6 +12,7 @@ CoreConnector::CoreConnector(QObject *parent)
 void CoreConnector::setNetworkManager(NetworkManager *nm)
 {
     m_networkManager = nm;
+    connect(m_networkManager, &NetworkManager::loginResponse, this, &CoreConnector::onLoginResponse);
     //connect(m_networkManager, &NetworkManager::loginSuccess, this, &CoreConnector::loginSuccess);
 
     /*connect(m_networkManager, &NetworkManager::loginFailed, this, [this](const QString &err){
@@ -32,12 +33,6 @@ void CoreConnector::login(const QString &username, const QString &password)
     }
     if (username.length() >= 3 && password.length() >= 8) {
         m_networkManager->sendLogin(username, password);
-        m_isLoggedIn = true;
-        m_currentUser = username;
-        m_isConnected = true;
-        emit loginSuccess();
-        emit connectionStatusChanged();
-        qDebug() << "[core connector] Login successful";
     }
     else {
         m_lastError = "Логин должен быть не менее 3 символов, а пароль не менее 8";
@@ -56,4 +51,13 @@ void CoreConnector::logout()
         emit connectionStatusChanged();
         qDebug() << "Logged out";
     }
+}
+
+void CoreConnector::onLoginResponse(int userID, const QString &message) {
+    m_currentUserID = userID;
+    m_isLoggedIn = true;
+    m_isConnected = true;
+    emit loginSuccess();
+    emit connectionStatusChanged();
+    qDebug() << "[core connector] Login successful";
 }

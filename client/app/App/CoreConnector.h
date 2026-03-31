@@ -35,6 +35,10 @@ private:
     QString m_lastError;
     QString m_currentUser;
     NetworkManager *m_networkManager = nullptr;
+    int m_currentUserID;
+
+private slots:
+    void onLoginResponse(int userID, const QString &message);
 
 signals:
     void loginSuccess();
