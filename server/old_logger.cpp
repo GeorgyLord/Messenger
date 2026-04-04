@@ -6,6 +6,8 @@ void write_log(string message)
 
     ofs.open(LOG_FILE_NAME, ofstream::out | ofstream::app);
     ofs << return_current_time_and_date() + " :: " + message + "\n";
+    
+    ofs.close();
 }
 
 string return_current_time_and_date()
