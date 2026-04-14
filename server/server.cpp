@@ -1,5 +1,10 @@
 #include "server.h"
 
+void send_bytes(int receiver_sd, const char* text, size_t len) 
+{
+    send(receiver_sd, text, len, 0);
+}
+
 Server::Server(int port, DataBase* pdb)
 {
     command_channel_port = port;
@@ -233,7 +238,7 @@ void Server::send_and_receive_data(int valread, char* buffer, int sd)
             }
         }
 
-        send(sd, response.c_str(), response.size(), 0);
+        send(sd, response.c_str(), response.size() + 1, 0);
         usleep(500);
         exit(EXIT_SUCCESS);
     }

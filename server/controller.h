@@ -8,6 +8,7 @@
 #include "data_base.h"
 #include "old_logger.h"
 
+
 #define PARAM_SEPARATOR '\t'
 
 #define CMD_REGISTER            "register"    
@@ -98,6 +99,10 @@ private:
 
 	string handle_find_file(string& desc, int client_sd);
 	string handle_mess_history(string& user, int client_sd);
+        string handle_mess(vector<string>& args, int client_sd);
+
+
+
         string handle_help();
 
         long     get_file_size(string& file_name);

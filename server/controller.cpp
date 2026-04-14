@@ -8,6 +8,7 @@ do { \
     if (it == online_users.end()) return NEED_FOR_ACCOUNT; \
 } while (false)
 
+void send_bytes(int receiver_sd, const char* text, size_t len);
 
 Controller::Controller(DataBase* pdb) : db(pdb)
 {
@@ -156,6 +157,9 @@ string Controller::handle_command(char* command, int client_sd)
         if (splitted_cmd.size() > 1) user = splitted_cmd[1];
         return handle_mess_history(user, client_sd);
     }
+
+    if (splitted_cmd[0] == CMD_SEND_MESS && splitted_cmd.size() == 3)
+        return handle_mess(splitted_cmd, client_sd);
 
 
 
@@ -404,3 +408,46 @@ string Controller::handle_mess_history(string& user, int client_sd)
     return response;
 }
 
+string Controller::handle_mess(vector<string>& args, int client_sd) 
+{
+    CHECK_SESSION();
+    
+    int receiver_sd = -1;
+    string username = online_users[client_sd]->user_name;
+    int status = STATUS_NONE;
+    int mess_id;
+    string response;
+    
+    for(auto& pair : online_users)
+    {
+        if(online_users[client_sd]->user_id == stoi(args[1]))
+        {
+            return INVALID_USER_ID;
+        }
+         
+         if(pair.second->user_id == stoi(args[1]))
+         {
+             receiver_sd = pair.first;
+             break;
+         }
+    }
+    
+    mess_id = db->NewMessage(username, online_users[receiver_sd]->user_id, args[2], string(), status);
+    
+    if (receiver_sd != -1)
+    {
+        string new_text = "MESS\t" + to_string(mess_id) + "\t" + username + "\t" + args[2];
+        status = STATUS_DELIVERED;
+        
+        send_bytes(receiver_sd, new_text.c_str(), new_text.size() + 1);
+        response = "200: delivered messID=";
+    }
+    else
+    {
+        status = STATUS_AWAITING;
+        response = "301: awaiting messID=";
+    }
+    
+
+    return response + to_string(mess_id);
+}
