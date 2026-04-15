@@ -82,55 +82,61 @@ Window {
         }
     }
     ListView {
-        id: messageList
-        width: 990
-        height: 670
-        x: 290
-        y: 50
-        clip: true
-        model: messageModel
+            id: messageList
+            width: 990
+            height: 670
+            x: 290
+            y: 50
+            clip: true
+            model: messageModel
 
-        onCountChanged: {
-            positionViewAtEnd()
-        }
-
-        delegate: Rectangle {
-            width: msgText.width + 20
-            height: msgText.height + 20
-            // Если исходящее - справа и синее, входящее - слева и серое
-            color: model.isOutgoing ? "#478CFC" : "lightgray"
-            radius: 5
-            // Выравнивание
-            anchors.right: model.isOutgoing ? parent.right : undefined
-            anchors.left: model.isOutgoing ? undefined : parent.left
-            anchors.margins: 10
-
-            Text {
-                id: msgText
-                text: model.text // Роль из C++
-                color: model.isOutgoing ? "white" : "black"
-                anchors.centerIn: parent
-                font.pointSize: 12
+            onCountChanged: {
+                positionViewAtEnd()
             }
-
-            Text {
-                visible: model.isOutgoing // Статус только у исходящих
-                text: {
-                    if (model.status === 0) return "..." // Отправка
-                    if (model.status === 1) return "+"   // Отправлено
-                    if (model.status === 2) return "++"  // Доставлено
-                    if (model.status === 3) return "R"   // Прочитано
-                    return ""
+            ScrollBar.vertical: ScrollBar {
+                contentItem: Rectangle {
+                    radius: 8
+                    color:"#478CFC"
                 }
-                font.pixelSize: 10
-                color: "white"
-                anchors.bottom: parent.bottom
-                anchors.right: parent.right
-                anchors.rightMargin: 4
-                anchors.bottomMargin: 2
+            }
+
+            delegate: Rectangle {
+                width: msgText.width + 20
+                height: msgText.height + 20
+                // Если исходящее - справа и синее, входящее - слева и серое
+                color: model.isOutgoing ? "#478CFC" : "lightgray"
+                radius: 5
+                // Выравнивание
+                anchors.right: model.isOutgoing ? parent.right : undefined
+                anchors.left: model.isOutgoing ? undefined : parent.left
+                anchors.margins: 10
+
+                Text {
+                    id: msgText
+                    text: model.text // Роль из C++
+                    color: model.isOutgoing ? "white" : "black"
+                    anchors.centerIn: parent
+                    font.pointSize: 12
+                }
+
+                Text {
+                    visible: model.isOutgoing // Статус только у исходящих
+                    text: {
+                        if (model.status === 0) return "..." // Отправка
+                        if (model.status === 1) return "+"   // Отправлено
+                        if (model.status === 2) return "++"  // Доставлено
+                        if (model.status === 3) return "R"   // Прочитано
+                        return ""
+                    }
+                    font.pixelSize: 10
+                    color: "white"
+                    anchors.bottom: parent.bottom
+                    anchors.right: parent.right
+                    anchors.rightMargin: 4
+                    anchors.bottomMargin: 2
+                }
             }
         }
-    }
 
     Button{
         property int buttonY: 100
