@@ -62,6 +62,10 @@ Window {
         onClicked:{
             dialogSuccess()
         }
+        Image {
+            source: "file:../../images/gradient_1440_1024.png"
+            anchors.fill: parent
+        }
         Rectangle{
             x:0
             y:0

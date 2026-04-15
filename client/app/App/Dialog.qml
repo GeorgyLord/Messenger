@@ -184,41 +184,30 @@ Window {
     }
     Rectangle{
         x:0
-        y:130
-        height: 1
+        y:132
+        height:51
         width: 290
-        color:"dimgray"
+        color:"black"
+        radius:15
     }
-    Rectangle{
-        height:50
-        width:50
-        x:20
-        y:145
-        color: "#3A76F0"
-        radius:30
-        Text{
-            anchors.centerIn: parent
-            text: "НН"
-            font.pixelSize: 20
-            color:"white"
-        }
-    }
-    Text{
-        text:"Имя пользователя"
-        x:90
-        y:150
-    }
-    Text{
-        text:"Последнее сообщение"
-        x:90
-        y:170
-    }
-    Rectangle{
+    Button{
         x:0
-        y:210
-        height: 1
-        width: 290
-        color:"dimgray"
+        y:133
+        height:49
+        width: 289
+        background: Rectangle{
+            anchors.fill: parent
+            color: "lightgray"
+            radius:15
+            Text{
+                text:"Добавить нового пользователя"
+                anchors.centerIn: parent
+                font.pixelSize: 15
+            }
+        }
+        onClicked:{
+            newUser.visible = true
+        }
     }
     Button{
         x:0
@@ -293,5 +282,89 @@ Window {
         width: 20
         source: "file:../../images/Settings.png"  // Абсолютный путь к файлу
         fillMode: Image.PreserveAspectCrop  // Как заполнять фон
+    }
+    Window{
+        id:newUser
+        visible: false
+        height:500
+        width: 500
+        color: "lightgray"
+        Text{
+            anchors.horizontalCenter: parent.horizontalCenter
+            text: "Добавление нового пользователя"
+            font.pixelSize: 20
+            y:30
+        }
+        Rectangle{
+            color: "white"
+            height: 50
+            width: 420
+            anchors.horizontalCenter: parent.horizontalCenter
+            y: 100
+            radius:5
+            Text{
+                text:"ID:"
+                anchors.verticalCenter: parent.verticalCenter
+                x:10
+                font.pixelSize: 20
+            }
+            TextField {
+                id:findMe
+                x:40
+                anchors.verticalCenter: parent.verticalCenter
+                height: 40
+                width: 340
+                font.pixelSize: 20
+                horizontalAlignment: TextInput.AlignHCenter
+                background: Rectangle{
+                    color: "gainsboro"
+                    radius: 5
+                }
+                Rectangle{
+                    height:40
+                    width: 40
+                    y:0
+                    x:340
+                    Image {
+                        anchors.fill: parent
+                        source: "file:../../images/lupa.png"
+                    }
+                }
+            }
+        }
+        Button{
+            height: 40
+            width: 160
+            anchors.horizontalCenter: parent.horizontalCenter
+            y:170
+            background:  Rectangle{
+                color:"#e32636"
+                radius:5
+            }
+            Text{
+                text:"Отчистить поле ввода"
+                font.pixelSize: 15
+                anchors.centerIn: parent
+                color:"white"
+            }
+            onClicked: {
+                findMe.text = ""
+            }
+        }
+        Button{
+            y: 300
+            height:70
+            width:250
+            anchors.horizontalCenter: parent.horizontalCenter
+            background: Rectangle{
+                color:"#3333ff"
+                radius:8
+            }
+            Text{
+                text:"Добавить пользователя"
+                anchors.centerIn: parent
+                font.pixelSize: 20
+            }
+        }
     }
 }
