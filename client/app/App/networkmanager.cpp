@@ -1,16 +1,18 @@
 #include "networkmanager.h"
-#include "packetparser.h"
 #include <QDebug>
 
 NetworkManager::NetworkManager(QObject *parent)
     : QObject{parent},
     socket(new QTcpSocket(this)),
+    responseWaitingTimer(new QTimer(this)),
     is_connected(false)
 {
+    responseWaitingTimer->setSingleShot(true);
     connect(socket, &QTcpSocket::readyRead, this, &NetworkManager::onReadyRead);
     connect(socket, &QTcpSocket::disconnected, this, &NetworkManager::onDisconnected);
     connect(socket, &QTcpSocket::errorOccurred, this, &NetworkManager::onError);
     connect(socket, &QTcpSocket::connected, this, &NetworkManager::onConnected);
+    connect(responseWaitingTimer, &QTimer::timeout, this, &NetworkManager::onTimeout);
 }
 
 bool NetworkManager::getState(){
@@ -50,35 +52,118 @@ void NetworkManager::sendText(const QString &message){
 void NetworkManager::onReadyRead(){
     while (socket->bytesAvailable() > 0) {
         QByteArray data = socket->readAll();
-        QString response = QString::fromUtf8(data);
-        qDebug() << response;
-        QSharedPointer<Response> paresedResponse = PacketParser::parseCode(response);
-        qDebug() << "код:" << paresedResponse->code;
-        if (paresedResponse->isError) {
-            qDebug() << "Ошибочный код";
+        if (PacketParser::isResponse(data)) {
+            QSharedPointer<Response> paresedResponse = PacketParser::parseCode(data);
+            emitResponseSignals(paresedResponse);
         } else {
-            qDebug() << paresedResponse->message;
-            if (auto paresedLoginResponse = paresedResponse.dynamicCast<LoginResponse>()) {
-                qDebug() << "userID:" << paresedLoginResponse->userID;
-            }
+            QVariant command = PacketParser::parseReceivedCommand(data);
+            emitCommandSignals(command);
         }
-        // здесь можно обработать ответ, например, отправить сигнал в QML
+    }
+}
+
+void NetworkManager::emitResponseSignals(QSharedPointer<Response> response){
+    if (response->isError){
+        QSharedPointer<ErrorResponse> errorResp = response.staticCast<ErrorResponse>();
+        emit errorResponse(errorResp->code, errorResp->message);
+    } else {
+        if (response->message == "Created") {
+            QSharedPointer<RegisterResponse> registerResp = response.staticCast<RegisterResponse>();
+            emit registerResponse(registerResp->message);
+        }
+        if (response->message == "logged in") {
+            QSharedPointer<LoginResponse> loginResp = response.staticCast<LoginResponse>();
+            emit loginResponse(loginResp->userID, loginResp->message);
+        }
+        if (response->message == "No content") {
+            QSharedPointer<UnregResponse> unregResp = response.staticCast<UnregResponse>();
+            emit unregResponse(unregResp->code, unregResp->message);        }
+        if (response->message == "Successful exit") {
+            QSharedPointer<ExitResponse> exitResp = response.staticCast<ExitResponse>();
+            emit exitResponse(exitResp->code, exitResp->message);
+        }
+        if (response->message == "online" || response->message == "offline") {
+            QSharedPointer<StatusUserResponse> userStatusResp = response.staticCast<StatusUserResponse>();
+            emit statusUserResponse(userStatusResp->code, userStatusResp->message, userStatusResp->userID);
+        }
+        if (response->message == "delivered") {
+            QSharedPointer<StatusMessResponse> messStatusResp =  response.staticCast<StatusMessResponse>();
+            emit statusMessResponse(messStatusResp->code, messStatusResp->message, messStatusResp->messID);
+        }
+        if (response->message == "shared") {
+            QSharedPointer<FileShareResponse> shareFileResp = response.staticCast<FileShareResponse>();
+            emit fileShareResponse(shareFileResp->code, shareFileResp->message, shareFileResp->fileID);
+        }
+        if (response->message == "removed") {
+        QSharedPointer<FileDelResponse> delFileResp = response.staticCast<FileDelResponse>();
+            emit fileDelResponse(delFileResp->code, delFileResp->message, delFileResp->fileID);
+        }
+        if (response->message == "List of messages has been received") {
+            QSharedPointer<HistoryResponse> historyResp = response.staticCast<HistoryResponse>();
+            emit historyResponse(historyResp->code, historyResp->message, historyResp->messages);
+        }
+    }
+}
+
+void NetworkManager::emitCommandSignals(const QVariant &command){
+    if (command.canConvert<QSharedPointer<Message>>()) {
+        QSharedPointer<Message> message = command.value<QSharedPointer<Message>>();
+        emit receivedMess(message->sender, message->text);
     }
 }
 
 void NetworkManager::sendRegister( const QString &username, const QString &password, const QString &description){
     QString message = "register\t" + username + "\t" + password + "\t" + description;
+    responseWaitingTimer->start(5000);
     return sendText(message);
 }
 
 void NetworkManager::sendLogin(const QString &username, const QString &password){
     QString message = "login\t" + username + "\t" + password;
+    responseWaitingTimer->start(5000);
+    return sendText(message);
+}
+
+void NetworkManager::sendUnreg() {
+    QString message = "unreg";
+    responseWaitingTimer->start(5000);
+    return sendText(message);
+}
+
+void NetworkManager::sendExit() {
+    QString message = "exit";
+    responseWaitingTimer->start(5000);
+    return sendText(message);
+}
+
+void NetworkManager::sendFindUser(const QString &username) {
+    QString message = "find_user\t" + username;
+    responseWaitingTimer->start(5000);
+    return sendText(message);
+}
+
+void NetworkManager::sendStatusUser(int userID) {
+    QString message = "status_user\t" + QString::number(userID);
+    responseWaitingTimer->start(5000);
+    return sendText(message);
+}
+
+void NetworkManager::sendStatusMess(int messID) {
+    QString message = "status_mess\t" + QString::number(messID);
+    responseWaitingTimer->start(5000);
+    return sendText(message);
+}
+
+void NetworkManager::sendMess(int userID, const QString &text) {
+    QString message = "mess\t" + QString::number(userID) + "\t" + text;
+    responseWaitingTimer->start(5000);
     return sendText(message);
 }
 
 void NetworkManager::onDisconnected(){
     qDebug() << "вы отключились от сервевра.";
     is_connected = false;
+    responseWaitingTimer->stop();
 }
 
 void NetworkManager::onConnected(){
@@ -86,6 +171,12 @@ void NetworkManager::onConnected(){
     is_connected = true;
 }
 
+void NetworkManager::onTimeout(){
+    qDebug() << "мы не дождались ответа от сервера";
+    emit waitingResponseTimeout();
+}
+
 void NetworkManager::onError(){
     qDebug() << "ошибка соединения." << socket->errorString();
+    responseWaitingTimer->stop();
 }

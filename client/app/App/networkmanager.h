@@ -5,30 +5,54 @@
 #include <QTcpSocket>
 #include <QTextStream>
 #include <QTimer>
+#include "packetparser.h"
 
 class NetworkManager : public QObject
 {
     Q_OBJECT
 public:
     explicit NetworkManager(QObject *parent = nullptr);
-    void connectToServer(const QString &host, qint32 port);
+    Q_INVOKABLE void connectToServer(const QString &host, qint32 port);
     void disconnectFromServer();
-    void sendText(const QString &massege);
-    void sendRegister( const QString &username, const QString &password, const QString &description);
-    void sendLogin(const QString &username, const QString &password);
+    Q_INVOKABLE void sendRegister( const QString &username, const QString &password, const QString &description);
+    Q_INVOKABLE void sendLogin(const QString &username, const QString &password);
+    Q_INVOKABLE void sendUnreg();
+    Q_INVOKABLE void sendExit();
+    Q_INVOKABLE void sendFindUser(const QString &username);
+    Q_INVOKABLE void sendStatusUser(int userID);
+    Q_INVOKABLE void sendStatusMess(int messID);
+    Q_INVOKABLE void sendMess(int userID, const QString &text);
     bool getState();
+
+signals:
+    void loginResponse(int userID, const QString &message);
+    void registerResponse(const QString &message);
+    void unregResponse(int code, const QString &message);
+    void exitResponse(int code, const QString &message);
+    void statusUserResponse(int code, const QString &message, int userID);
+    void statusMessResponse(int code, const QString &message, int messID);
+    void fileShareResponse(int code, const QString &message, int fileID);
+    void fileDelResponse(int code, const QString &message, int fileID);
+    void historyResponse(int code, const QString &message, const QList<Message> &messages);
+    void errorResponse(int code, const QString &message);
+    void receivedMess(const QString &senderName, const QString &text);
+    void waitingResponseTimeout();
 
 private slots:
     void onReadyRead();
     void onDisconnected();
     void onConnected();
     void onError();
+    void onTimeout();
 
 private:
     QTcpSocket *socket = nullptr;
     bool is_connected;
+    QTimer *responseWaitingTimer;
+    void sendText(const QString &massege);
+    void emitResponseSignals(QSharedPointer<Response> response);
+    void emitCommandSignals(const QVariant& command);
 };
 
 #endif // NETWORKMANAGER_H
-
 

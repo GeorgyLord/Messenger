@@ -3,15 +3,26 @@
 
 #include <QSharedPointer>
 #include <QString>
+#include <QVariant>
 #include "responses.h"
 
 class PacketParser
 {
 public:
-    static QSharedPointer<Response> parseCode(const QString& data);
+    static bool isResponse(const QByteArray& data);
+    static QSharedPointer<Response> parseCode(const QByteArray& data);
     static QSharedPointer<ErrorResponse> parseErrors(int code, const QString& description);
-    static QSharedPointer<LoginResponse> parseLogin(int id);
+    static QSharedPointer<LoginResponse> parseLogin(const QString& message);
     static QSharedPointer<RegisterResponse> parseRegister();
+    static QSharedPointer<UnregResponse> parseUnreg();
+    static QSharedPointer<ExitResponse> parseExit();
+    static QSharedPointer<StatusUserResponse> parseStatusUser(const QString& message);
+    static QSharedPointer<StatusMessResponse> parseStatusMess(const QString& message);
+    static QSharedPointer<FileShareResponse> parseFileShare(const QString& message);
+    static QSharedPointer<FileDelResponse> parseFileDel(const QString& message);
+    static QSharedPointer<HistoryResponse> parseHistory(const QStringList& data);
+    static QVariant parseReceivedCommand(const QByteArray& data);
+    static QSharedPointer<Message> parseReceivedMessage(const QString& data);
 };
 
 #endif // PACKETPARSER_H

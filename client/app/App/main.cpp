@@ -14,6 +14,9 @@ int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
 
+    qRegisterMetaType<Message>();
+    qRegisterMetaType<QSharedPointer<Message>>();
+
     if (!DatabaseManager::initialize()) {
         qWarning() << "Failed to initialize database!";
     }
