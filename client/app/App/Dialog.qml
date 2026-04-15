@@ -1,297 +1,616 @@
 import QtQuick 2.15
 import QtQuick.Window 2.15
-import QtQuick.Controls
+import QtQuick.Controls 2.15
 
 Window {
-    id:dialog
-    width: 1280
-    height: 960
-    visible: false
-    property int heiword: 100
-    title: qsTr("Blue bird - Разговаривейте и общайтесь")
-    signal settingsSuccess()
-    signal fileSuccess()
-    Text{
-        text: "PTP MESSENGER          +"
-        x: 10
-        y: 10
-        font.pointSize: 18
+  id: dialog
+  width: 1280
+  height: 960
+  visible: true
+  property int heiword: 100
+  title: qsTr("Blue bird - Разговаривайте и общайтесь")
+
+  signal settingsSuccess
+  signal fileSuccess
+
+  minimumWidth: 800
+  minimumHeight: 600
+
+  ListModel {
+    id: messageModel
+
+    function addSentMessage(text, userName) {
+      append({
+               "text": text,
+               "isOutgoing": true,
+               "status": 0,
+               "userName": userName
+             })
     }
-    Rectangle{
-        x:0
-        y:50
-        height: 1
-        width: 2000
-        color:"dimgray"
+  }
+
+  Text {
+    text: "PTP MESSENGER          +"
+    x: 10
+    y: 10
+    font.pointSize: 18
+  }
+
+  Rectangle {
+    x: 0
+    y: 50
+    height: 1
+    width: parent.width
+    color: "dimgray"
+  }
+
+  Rectangle {
+    x: 290
+    y: 0
+    height: parent.height
+    width: 2
+    color: "dimgray"
+  }
+
+  Rectangle {
+    x: 315
+    y: 5
+    color: "#3A76F0"
+    height: 40
+    width: 40
+    radius: 30
+    Text {
+      text: "НН"
+      anchors.centerIn: parent
+      font.pixelSize: 15
+      color: "white"
     }
-    Rectangle{
-        x:290
-        y:0
-        height: 1000
-        width: 2
-        color:"dimgray"
-    }
-    Rectangle{
-        x: 315
-        y: 5
-        color: "#3A76F0"
-        height:40
-        width:40
-        radius:30
-        Text{
-            text:"НН"
-            anchors.centerIn: parent
-            font.pixelSize: 15
-            color: "white"
+  }
+
+  Image {
+    x: 290
+    y: 50
+    height: parent.height - 240
+    width: parent.width - 290
+    source: "file:../../images/fon2.jpg"
+    fillMode: Image.PreserveAspectCrop
+  }
+
+  Rectangle {
+    id: inputContainer
+    color: "gainsboro"
+    radius: 5
+    width: parent.width - 430
+    height: 40
+    x: 350
+    y: parent.height - 220
+
+    TextField {
+      id: teee
+      placeholderText: "Text there"
+      anchors.fill: parent
+      anchors.leftMargin: 10
+      anchors.rightMargin: 10
+      color: "black"
+      font.pixelSize: 16
+      background: Rectangle {
+        color: "transparent"
+      }
+
+      onAccepted: {
+        if (teee.text !== "") {
+          messageModel.addSentMessage(teee.text, "UserName")
+          var lastIndex = messageModel.count - 1
+          if (lastIndex >= 0) {
+            messageModel.setProperty(lastIndex, "status", 1)
+          }
+          teee.text = ""
         }
+      }
     }
-    Image {
-        x:290
-        y:50
-        height: 670
-        width: 1000
-        source: "file:../../images/fon2.jpg"  // Абсолютный путь к файлу
-        fillMode: Image.PreserveAspectCrop  // Как заполнять фон
+  }
+
+  Image {
+    x: 310
+    y: parent.height - 215
+    height: 30
+    width: 30
+    source: "file:../../images/attach_file.png"
+    fillMode: Image.PreserveAspectCrop
+    opacity: 0.7
+
+    MouseArea {
+      anchors.fill: parent
+      onClicked: {
+        console.log("Прикрепление файла")
+      }
     }
-    Image {
-        x:310
-        y:745
-        height: 30
-        width: 30
-        source: "file:../../images/attach_file.png"  // Абсолютный путь к файлу
-        fillMode: Image.PreserveAspectCrop  // Как заполнять фон
+  }
+
+  ListView {
+    id: messageList
+    width: parent.width - 290
+    height: parent.height - 270
+    x: 290
+    y: 50
+    clip: true
+    model: messageModel
+    spacing: 5
+
+    onCountChanged: {
+      positionViewAtEnd()
     }
-    Rectangle{
+
+    ScrollBar.vertical: ScrollBar {
+      id: tel
+      policy: ScrollBar.AlwaysOn
+      anchors.right: parent.right
+      anchors.rightMargin: 2
+      width: 3
+      opacity: 0.4
+
+      HoverHandler {
+        id: hoverHandler
+        cursorShape: Qt.PointingHandCursor
+      }
+
+      contentItem: Rectangle {
+        radius: 2
+        color: hoverHandler.hovered ? "#6C8EBF" : "#478CFC"
+
+        Behavior on color {
+          ColorAnimation {
+            duration: 150
+          }
+        }
+      }
+
+      background: Rectangle {
+        color: "transparent"
+        radius: 2
+      }
+
+      onHoveredChanged: {
+        if (hovered) {
+          tel.opacity = 0.7
+        } else {
+          tel.opacity = 0.4
+        }
+      }
+    }
+
+    delegate: Rectangle {
+      width: {
+        var textWidth = msgText.implicitWidth
+        var maxWidth = parent.width - 100
+        if (textWidth + 40 > maxWidth) {
+          return maxWidth
+        }
+        return Math.max(textWidth + 40, 60)
+      }
+      height: msgText.height + 30
+      color: model.isOutgoing ? "#478CFC" : "lightgray"
+      radius: 12
+      anchors.right: model.isOutgoing ? parent.right : undefined
+      anchors.left: model.isOutgoing ? undefined : parent.left
+      anchors.margins: 8
+
+      Text {
+        id: msgText
+        text: model.text
+        color: model.isOutgoing ? "white" : "black"
+        anchors.centerIn: parent
+        font.pointSize: 13
+        wrapMode: Text.WordWrap
+        width: parent.width - 24
+        maximumLineCount: 100
+        onImplicitHeightChanged: {
+          parent.height = implicitHeight + 30
+        }
+      }
+
+      Text {
+        visible: model.isOutgoing
+        text: {
+          if (model.status === 0)
+            return "..."
+          if (model.status === 1)
+            return "+"
+          if (model.status === 2)
+            return "++"
+          if (model.status === 3)
+            return "R"
+          return ""
+        }
+        font.pixelSize: 11
+        color: "white"
+        anchors.bottom: parent.bottom
+        anchors.right: parent.right
+        anchors.rightMargin: 8
+        anchors.bottomMargin: 6
+        opacity: 0.7
+      }
+    }
+  }
+
+  Button {
+    x: parent.width - 50
+    y: parent.height - 215
+    height: 30
+    width: 30
+    property var saved_messages: []
+
+    background: Rectangle {
+      color: "#478CFC"
+      radius: 15
+
+      Text {
+        anchors.centerIn: parent
+        font.pixelSize: 16
+        color: "white"
+      }
+    }
+
+    onClicked: {
+      if (teee.text !== "") {
+        messageModel.addSentMessage(teee.text, "UserName")
+        var lastIndex = messageModel.count - 1
+        if (lastIndex >= 0) {
+          messageModel.setProperty(lastIndex, "status", 1)
+        }
+        teee.text = ""
+      }
+      saved_messages.push(teee.text)
+    }
+  }
+
+  Rectangle {
+    color: "gainsboro"
+    radius: 20
+    width: 250
+    height: 40
+    x: 20
+    y: 70
+    TextField {
+      placeholderText: "Поиск"
+      width: 250
+      color: "slategray"
+      font.pixelSize: 20
+      height: 40
+      background: Rectangle {
         color: "gainsboro"
-        radius:5
-        width: 850
-        height: 40
-        x:350
-        y:740
-        TextField {
-            id: teee
-            placeholderText: "Text there"  // Текст-подсказка
-            width: 850
-            color: "slategray"
-            font.pixelSize: 20
-            height: 40
-            background: Rectangle{
-                color: "gainsboro"
-                radius: 5
-            }
-        }
+        radius: 20
+      }
     }
-    ListView {
-        id: messageList
-        width: 990
-        height: 670
-        x: 290
-        y: 50
-        clip: true
-        model: messageModel
+  }
 
-        onCountChanged: {
-            positionViewAtEnd()
-        }
+  Rectangle {
+    x: 0
+    y: 130
+    height: 1
+    width: 290
+    color: "dimgray"
+  }
 
-        delegate: Rectangle {
-            width: msgText.width + 20
-            height: msgText.height + 20
-            // Если исходящее - справа и синее, входящее - слева и серое
-            color: model.isOutgoing ? "#478CFC" : "lightgray"
-            radius: 5
-            // Выравнивание
-            anchors.right: model.isOutgoing ? parent.right : undefined
-            anchors.left: model.isOutgoing ? undefined : parent.left
-            anchors.margins: 10
+  Rectangle {
+    x: 0
+    y: 132
+    height: 51
+    width: 290
+    color: "black"
+    radius: 15
+  }
 
-            Text {
-                id: msgText
-                text: model.text // Роль из C++
-                color: model.isOutgoing ? "white" : "black"
-                anchors.centerIn: parent
-                font.pointSize: 12
-            }
-
-            Text {
-                visible: model.isOutgoing // Статус только у исходящих
-                text: {
-                    if (model.status === 0) return "..." // Отправка
-                    if (model.status === 1) return "+"   // Отправлено
-                    if (model.status === 2) return "++"  // Доставлено
-                    if (model.status === 3) return "R"   // Прочитано
-                    return ""
-                }
-                font.pixelSize: 10
-                color: "white"
-                anchors.bottom: parent.bottom
-                anchors.right: parent.right
-                anchors.rightMargin: 4
-                anchors.bottomMargin: 2
-            }
-        }
+  Button {
+    x: 0
+    y: 133
+    height: 49
+    width: 289
+    background: Rectangle {
+      anchors.fill: parent
+      color: "lightgray"
+      radius: 15
+      Text {
+        text: "Добавить нового пользователя"
+        anchors.centerIn: parent
+        font.pixelSize: 15
+      }
     }
+    onClicked: {
+      newUser.visible = true
+    }
+  }
 
-    Button{
-        property int buttonY: 100
-        x:1230
-        y:745
-        height: 30
+  Button {
+    x: 0
+    y: parent.height - 320
+    width: 290
+    height: 80
+    onClicked: {
+      fileSuccess()
+    }
+    Rectangle {
+      x: 0
+      y: 0
+      height: 1
+      width: 290
+      color: "dimgray"
+    }
+    Rectangle {
+      x: 0
+      y: 79
+      height: 1
+      width: 290
+      color: "dimgray"
+    }
+  }
+
+  Button {
+    x: 0
+    y: parent.height - 240
+    width: 290
+    height: 80
+    onClicked: {
+      settingsSuccess()
+    }
+    Rectangle {
+      x: 0
+      y: 0
+      height: 1
+      width: 290
+      color: "dimgray"
+    }
+    Rectangle {
+      x: 0
+      y: 79
+      height: 1
+      width: 290
+      color: "dimgray"
+    }
+  }
+
+  Text {
+    text: "Передача файлов"
+    font.pixelSize: 20
+    x: 50
+    y: parent.height - 295
+  }
+
+  Text {
+    text: "Настройки"
+    font.pixelSize: 20
+    x: 50
+    y: parent.height - 215
+  }
+
+  Image {
+    x: 20
+    y: parent.height - 290
+    height: 20
+    width: 20
+    source: "file:../../images/swap_horiz.png"
+    fillMode: Image.PreserveAspectCrop
+  }
+
+  Image {
+    x: 20
+    y: parent.height - 210
+    height: 20
+    width: 20
+    source: "file:../../images/Settings.png"
+    fillMode: Image.PreserveAspectCrop
+  }
+
+  Window {
+    id: newUser
+    visible: false
+    height: 520
+    width: 560
+    color: "white"
+    title: "ДОБАВИТЬ ПОЛЬЗОВАТЕЛЯ"
+    modality: Qt.ApplicationModal
+
+    Rectangle {
+      width: parent.width
+      height: 50
+      color: "#f0f0f0"
+      radius: 5
+
+      Rectangle {
+        width: parent.width
+        height: 1
+        color: "#d0d0d0"
+        anchors.bottom: parent.bottom
+      }
+
+      Text {
+        text: "ДОБАВИТЬ ПОЛЬЗОВАТЕЛЯ"
+        anchors.centerIn: parent
+        font.pixelSize: 16
+        font.weight: Font.Bold
+        color: "#333333"
+        font.family: "Arial"
+      }
+
+      Button {
         width: 30
-        property var saved_messages: []
-        background:  Image {
-            height: 30
-            width: 30
-            source: "file:../../images/Group 1.png"  // Абсолютный путь к файлу
-            fillMode: Image.PreserveAspectCrop  // Как заполнять фон
+        height: 30
+        anchors.right: parent.right
+        anchors.rightMargin: 10
+        anchors.verticalCenter: parent.verticalCenter
+        background: Rectangle {
+          color: "transparent"
+          radius: 4
+        }
+        Text {
+          text: "✕"
+          anchors.centerIn: parent
+          font.pixelSize: 18
+          color: "#999999"
         }
         onClicked: {
-            if (teee.text !== "") {
-                // Вызываем C++ метод. Он сохранит в SQLite и обновит ListView
-                messageModel.addSentMessage(teee.text, "UserName");
-                teee.text = "";
-            }
+          newUser.visible = false
+          findMe.text = ""
+        }
+      }
+    }
 
-            // Добавляем текст в массив
-            saved_messages.push(teee.text)
-        }
+    Rectangle {
+      width: 80
+      height: 80
+      radius: 40
+      color: "#e0e0e0"
+      anchors.horizontalCenter: parent.horizontalCenter
+      y: 80
+
+      Text {
+        anchors.centerIn: parent
+        font.pixelSize: 45
+      }
     }
-    Rectangle{
-        color: "gainsboro"
-        radius:20
-        width: 250
+
+    Text {
+      anchors.horizontalCenter: parent.horizontalCenter
+      text: "Введите ID пользователя"
+      font.pixelSize: 14
+      font.weight: Font.Medium
+      color: "#666666"
+      y: 185
+    }
+
+    Rectangle {
+      color: "#f5f5f5"
+      height: 50
+      width: 380
+      anchors.horizontalCenter: parent.horizontalCenter
+      y: 215
+      radius: 4
+      border.width: 1
+      border.color: findMe.activeFocus ? "#3b6e9b" : "#d0d0d0"
+
+      Text {
+        text: "ID:"
+        anchors.verticalCenter: parent.verticalCenter
+        x: 15
+        font.pixelSize: 14
+        color: "#666666"
+      }
+
+      TextField {
+        id: findMe
+        x: 45
+        anchors.verticalCenter: parent.verticalCenter
         height: 40
-        x:20
-        y:70
-        TextField {
-            placeholderText: "Поиск"  // Текст-подсказка
-            width: 250
-            color: "slategray"
-            font.pixelSize: 20
-            height: 40
-            background: Rectangle{
-                color: "gainsboro"
-                radius: 20
-            }
+        width: 295
+        font.pixelSize: 14
+        color: "#333333"
+        selectionColor: "#3b6e9b"
+        placeholderText: "Введите ID или логин"
+        placeholderTextColor: "#999999"
+        background: Rectangle {
+          color: "transparent"
         }
-    }
-    Rectangle{
-        x:0
-        y:130
-        height: 1
-        width: 290
-        color:"dimgray"
-    }
-    Rectangle{
-        x:0
-        y:130
-        height: 1
-        width: 290
-        color:"dimgray"
-    }
-    Rectangle{
-        height:50
-        width:50
-        x:20
-        y:145
-        color: "#3A76F0"
-        radius:30
-        Text{
+
+        Rectangle {
+          height: 30
+          width: 30
+          y: 10
+          x: 295
+          radius: 4
+          color: findMe.text !== "" ? "#3b6e9b" : "#e0e0e0"
+          visible: findMe.text !== ""
+
+          Text {
+            text: "✕"
             anchors.centerIn: parent
-            text: "НН"
-            font.pixelSize: 20
-            color:"white"
+            font.pixelSize: 14
+            color: findMe.text !== "" ? "white" : "#999999"
+          }
+
+          MouseArea {
+            anchors.fill: parent
+            onClicked: {
+              findMe.text = ""
+            }
+          }
         }
+      }
     }
-    Text{
-        text:"Имя пользователя"
-        x:90
-        y:150
+
+    Button {
+      height: 36
+      width: 160
+      anchors.horizontalCenter: parent.horizontalCenter
+      y: 290
+      background: Rectangle {
+        color: "#f0f0f0"
+        radius: 4
+        border.width: 1
+        border.color: "#d0d0d0"
+      }
+
+      Text {
+        text: "ОЧИСТИТЬ"
+        font.pixelSize: 13
+        font.weight: Font.Medium
+        anchors.centerIn: parent
+        color: "#666666"
+      }
+
+      onClicked: {
+        findMe.text = ""
+      }
     }
-    Text{
-        text:"Последнее сообщение"
-        x:90
-        y:170
+
+    Rectangle {
+      width: parent.width - 80
+      height: 1
+      color: "#e0e0e0"
+      anchors.horizontalCenter: parent.horizontalCenter
+      y: 360
     }
-    Rectangle{
-        x:0
-        y:210
-        height: 1
-        width: 290
-        color:"dimgray"
-    }
-    Button{
-        x:0
-        y:640
-        width:290
-        height:80
-        onClicked:{
-            fileSuccess()
+
+    Button {
+      y: 390
+      height: 44
+      width: 280
+      anchors.horizontalCenter: parent.horizontalCenter
+      background: Rectangle {
+        color: "#4c6b2f"
+        radius: 4
+        opacity: findMe.text !== "" ? 1 : 0.5
+      }
+
+      Text {
+        text: "ДОБАВИТЬ ПОЛЬЗОВАТЕЛЯ"
+        anchors.centerIn: parent
+        font.pixelSize: 14
+        font.weight: Font.Bold
+        color: "white"
+      }
+
+      onClicked: {
+        if (findMe.text !== "") {
+          console.log("Добавлен пользователь:", findMe.text)
+          newUser.visible = false
+          findMe.text = ""
         }
-        Rectangle{
-            x:0
-            y:0
-            height: 1
-            width: 290
-            color:"dimgray"
-        }
-        Rectangle{
-            x:0
-            y:79
-            height: 1
-            width: 290
-            color:"dimgray"
-        }
+      }
     }
-    Button{
-        x:0
-        y:720
-        width:290
-        height:80
-        onClicked:{
-            settingsSuccess()
-        }
-        Rectangle{
-            x:0
-            y:0
-            height: 1
-            width: 290
-            color:"dimgray"
-        }
-        Rectangle{
-            x:0
-            y:79
-            height: 1
-            width: 290
-            color:"dimgray"
-        }
+
+    Rectangle {
+      width: parent.width
+      height: 35
+      color: "#fafafa"
+      anchors.bottom: parent.bottom
+      radius: 5
+
+      Text {
+        text: "Вы можете добавить друга по ID или никнейму"
+        anchors.centerIn: parent
+        font.pixelSize: 11
+        color: "#999999"
+      }
     }
-    Text{
-        text:"Передача файлов"
-        font.pixelSize: 20
-        x:50
-        y:665
-    }
-    Text{
-        text:"Настройки"
-        font.pixelSize: 20
-        x:50
-        y:745
-    }
-    Image {
-        x:20
-        y:670
-        height: 20
-        width: 20
-        source: "file:../../images/swap_horiz.png"  // Абсолютный путь к файлу
-        fillMode: Image.PreserveAspectCrop  // Как заполнять фон
-    }
-    Image {
-        x:20
-        y:750
-        height: 20
-        width: 20
-        source: "file:../../images/Settings.png"  // Абсолютный путь к файлу
-        fillMode: Image.PreserveAspectCrop  // Как заполнять фон
-    }
+  }
 }
