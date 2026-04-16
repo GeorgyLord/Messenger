@@ -83,7 +83,7 @@ Window {
     width: parent.width - 430
     height: 40
     x: 350
-    y: parent.height - 220
+    y: parent.height - 100
 
     TextField {
       id: teee
@@ -112,7 +112,7 @@ Window {
 
   Image {
     x: 310
-    y: parent.height - 215
+    y: parent.height - 95
     height: 30
     width: 30
     source: "file:../../images/attach_file.png"
@@ -130,7 +130,7 @@ Window {
   ListView {
     id: messageList
     width: parent.width - 290
-    height: parent.height - 270
+    height: parent.height - 150
     x: 290
     y: 50
     clip: true
@@ -235,7 +235,7 @@ Window {
 
   Button {
     x: parent.width - 50
-    y: parent.height - 215
+    y: parent.height - 95
     height: 30
     width: 30
     property var saved_messages: []
@@ -323,7 +323,7 @@ Window {
 
   Button {
     x: 0
-    y: parent.height - 320
+    y: parent.height - 180
     width: 290
     height: 80
     onClicked: {
@@ -347,7 +347,7 @@ Window {
 
   Button {
     x: 0
-    y: parent.height - 240
+    y: parent.height - 100
     width: 290
     height: 80
     onClicked: {
@@ -373,19 +373,19 @@ Window {
     text: "Передача файлов"
     font.pixelSize: 20
     x: 50
-    y: parent.height - 295
+    y: parent.height - 155
   }
 
   Text {
     text: "Настройки"
     font.pixelSize: 20
     x: 50
-    y: parent.height - 215
+    y: parent.height - 75
   }
 
   Image {
     x: 20
-    y: parent.height - 290
+    y: parent.height - 150
     height: 20
     width: 20
     source: "file:../../images/swap_horiz.png"
@@ -394,7 +394,7 @@ Window {
 
   Image {
     x: 20
-    y: parent.height - 210
+    y: parent.height - 70
     height: 20
     width: 20
     source: "file:../../images/Settings.png"
