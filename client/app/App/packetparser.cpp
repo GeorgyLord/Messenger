@@ -29,6 +29,7 @@ QSharedPointer<Response> PacketParser::parseCode(const QByteArray &data){
             return parseStatusMess(responseMessage);
         } else {
             qDebug() << "ошибка при определении типа ответа с кодом 200";
+            break;
         }
     case 201:
         if (responseMessage.contains("fileID")) {
@@ -58,6 +59,7 @@ QSharedPointer<Response> PacketParser::parseCode(const QByteArray &data){
     default:
         return parseErrors(responseCode, "unknown response.");
     }
+    return parseErrors(404, "unknown response.");
 }
 
 
@@ -144,6 +146,7 @@ QVariant PacketParser::parseReceivedCommand(const QByteArray &data){
     if (command.split('\t').first() == "MESS") {
         return QVariant::fromValue(parseReceivedMessage(command));
     }
+    return QVariant();
 }
 
 QSharedPointer<Message> PacketParser::parseReceivedMessage(const QString &data){

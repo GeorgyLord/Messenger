@@ -12,6 +12,7 @@ class NetworkManager : public QObject
     Q_OBJECT
 public:
     explicit NetworkManager(QObject *parent = nullptr);
+    ~NetworkManager() = default;
     Q_INVOKABLE void connectToServer(const QString &host, qint32 port);
     void disconnectFromServer();
     Q_INVOKABLE void sendRegister( const QString &username, const QString &password, const QString &description);
