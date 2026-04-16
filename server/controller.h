@@ -8,53 +8,52 @@
 #include "data_base.h"
 #include "old_logger.h"
 
+
 #define PARAM_SEPARATOR '\t'
 
-// Команды от клиента серверу
-#define CMD_REGISTER            "register"    // Созать новую учетную запись
-#define CMD_GOODBYE             "unreg"       // Удалить учетную запись
-#define CMD_LOGIN               "login"       // Запрос аутентификации (name password)
-#define CMD_QUIT                "exit"        // Закрытие сессии (пользователь стал Offline)
+#define CMD_REGISTER            "register"    
+#define CMD_GOODBYE             "unreg"       
+#define CMD_LOGIN               "login"       
+#define CMD_QUIT                "exit"        
 
-#define CMD_FIND_USER           "find_user"   // Поиск пользователя, чтобы добавить его в локальные контакты
-#define CMD_FIND_FILE           "find_file"   // Поиск общегодоступного файла по описанию
+#define CMD_FIND_USER           "find_user"   
+#define CMD_FIND_FILE           "find_file"   
 
-#define CMD_GET_USER_STATUS     "status_user" // Запрос текущего состояния пользователя (Online/Offline)
-#define CMD_GET_MESS_STATUS     "status_mess" // Запрос статуса сообщения по его ID (доставлено или нет)
+#define CMD_GET_USER_STATUS     "status_user" 
+#define CMD_GET_MESS_STATUS     "status_mess" 
 
-#define CMD_FILE_SHARE          "file_share"  // Файл выкладывается в общий доступ
-#define CMD_FILE_DEL            "file_del"    // Файл удаляется из общего доступа
+#define CMD_FILE_SHARE          "file_share"  
+#define CMD_FILE_DEL            "file_del"    
 
-#define CMD_SEND_MESS           "mess"        // Передаю текстовое сообщение другому пользователю
-#define CMD_SEND_MESS_AND_FILE  "mess_file"   // Передаю текстовое сообщение с прикрепленным файлом другому пользователю
+#define CMD_SEND_MESS           "mess"        
+#define CMD_SEND_MESS_AND_FILE  "mess_file"   
 
-#define CMD_GET_HISTORY         "history"     // Запрос на получение истории переписки с конкретным пользователем
-#define CMD_DOWNLOAD            "download"    // Запрос на скачивание общего файла
-
-// Команды от сервера клиенту (CMD=...)
-#define CMD_RECV_MESS           "recv_mess"      // Принять текстовое сообщение от другого пользователя:
-                                                 // recv_mess <userID> <text>
-
-#define CMD_RECV_MESS_AND_FILE  "recv_mess_file" // Принять текстовое сообщение с прикрепленным файлом от другого пользователя:
-                                                 // recv_mess_file <userID> <text> <filename> <filesize> <CRC32>
-
-#define CMD_UPLOAD              "upload"         // Передать общий файл (или его часть, начиная с определенного блока) по запросу другого пользователя:
-                                                 // upload <filename> <block> <count>
+#define CMD_GET_HISTORY         "history"     
+#define CMD_DOWNLOAD            "download"    
 
 
-// Старые команды (для справки)
-#define LS_COMMAND       "ls"
-#define PWD_COMMAND      "pwd"
-#define DOWNLOAD_COMMAND "retr"
+#define CMD_RECV_MESS           "recv_mess"      
+                                                 
+
+#define CMD_RECV_MESS_AND_FILE  "recv_mess_file" 
+                                                 
+
+#define CMD_UPLOAD              "upload"         
+                                                 
 #define HELP_COMMAND     "help"
 
-// Ответы от сервера клиенту ('\n' в конце строки потом можно убрать, т.к. для GUI клиента он не нужен)
+
 #define RESP_SUCCESSFUL              "200: "
 #define ACCOUNT_CREATED              "201: Created\n"
 #define ACCOUNT_DELETED              "204: No content\n"
 #define SUCCESSFUL_QUIT              "221: Successful exit\n"
 #define LIST_TRANSFER_DONE           "226: List transfer done\n"
 #define SUCCESSFUL_DOWNLOAD          "226: Successful download\n"
+
+#define SUCCESSFULL_LOGIN            "230: userID="
+#define SUCCESSFULL_FIND_USER        "226: Found "
+#define SUCCESSFULL_FIND_FILES       "227: Found "
+#define SUCCESSFULL_MESS_FIND        "228: List of messages has been received\n"
 
 #define NEED_FOR_ACCOUNT             "332: Need account for login\n"
 #define INVALID_USERNAME             "430: Invalid username\n"
@@ -72,9 +71,13 @@ struct Session
 {
     int     user_id;
     string  user_name;
-
     string  data;
-    bool    has_data;
+    int     has_data;
+    bool    has_input_data;
+    string  input_data;
+    vector<MessageResult> mess_awaiting;
+    string  IPv4_address;
+    int     src_tcp_port;
 };
 
 class Controller
@@ -86,7 +89,7 @@ private:
 
         vector<string> split(string& str, char separ);
 
-        // Новые обработчики
+        
         string handle_new_account(vector<string>& args, int client_sd);
         string handle_del_account(int client_sd);
         string handle_login(vector<string>& args, int client_sd);
@@ -94,16 +97,15 @@ private:
         string handle_find_user(string& user_name, int client_sd);
         string handle_status_user(string& user_id, int client_sd);
 
+	string handle_find_file(string& desc, int client_sd);
+	string handle_mess_history(string& user, int client_sd);
+        string handle_mess(vector<string>& args, int client_sd);
 
 
-        // Старые обработчики (для справки)
-        string handle_ls(int client_sd);
-        string handle_pwd(int client_sd);
-        string handle_download(string& file_name, int client_sd);
+
         string handle_help();
 
-        bool     does_file_exist(string& file_name, string& directory);
-        long     get_file_size(string& file_name, string& directory);
+        long     get_file_size(string& file_name);
         Session* create_session(int client_sd, int user_id, string& user_name);
 
 public:

@@ -101,6 +101,7 @@ Window {
 
       onAccepted: {
         if (teee.text !== "") {
+          networkManager.sendMess(1, teee.text)
           messageModel.addSentMessage(teee.text, "UserName")
           var lastIndex = messageModel.count - 1
           if (lastIndex >= 0) {
@@ -297,6 +298,7 @@ Window {
 
     onClicked: {
       if (teee.text !== "") {
+        networkManager.sendMess(1, teee.text)
         messageModel.addSentMessage(teee.text, "UserName")
         var lastIndex = messageModel.count - 1
         /*

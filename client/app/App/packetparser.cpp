@@ -2,15 +2,25 @@
 #include <QStringList>
 #include <QDebug>
 
-QSharedPointer<Response> PacketParser::parseCode(const QString &data){
-    QStringList responseParams = data.split('\n', Qt::SkipEmptyParts);
+bool PacketParser::isResponse(const QByteArray& data) {
+    QString message = QString::fromUtf8(data);
+    QStringList responseParams = message.split('\n', Qt::SkipEmptyParts);
+    QStringList headerParams = responseParams.first().split(':');
+    bool isResponse;
+    headerParams.first().toInt(&isResponse);
+    if (!isResponse) return false;
+    return true;
+}
+
+QSharedPointer<Response> PacketParser::parseCode(const QByteArray &data){
+    QString message = QString::fromUtf8(data);
+    QStringList responseParams = message.split('\n', Qt::SkipEmptyParts);
     QStringList headerParams = responseParams.first().split(':');
     int responseCode = headerParams.first().toInt();
     QString responseMessage = headerParams[1].trimmed();
     if (responseCode >= 300) {
         return parseErrors(responseCode, responseMessage);
     }
-
     switch (responseCode) {
     case 200:
         if (responseMessage.contains("userID")) {
@@ -36,13 +46,13 @@ QSharedPointer<Response> PacketParser::parseCode(const QString &data){
         return parseExit();
     case 226:
         //if (messagePart.contains("users"))
-            //return parseFindUser(responseParams.mid(1));
+        //return parseFindUser(responseParams.mid(1));
         //else if (messagePart.contains("files"))
-            //return parseFindFile(responseParams.mid(1));
+        //return parseFindFile(responseParams.mid(1));
         //else if (messagePart.contains("messages"))
-            return parseHistory(responseParams.mid(1));
+        return parseHistory(responseParams.mid(1));
         //else
-            //return parseErrors(responseCode, "Unknown 226 response");
+        //return parseErrors(responseCode, "Unknown 226 response");
     case 230:
         return parseLogin(responseMessage);
     default:
@@ -129,3 +139,17 @@ QSharedPointer<HistoryResponse> PacketParser::parseHistory(const QStringList &da
     return response;
 }
 
+QVariant PacketParser::parseReceivedCommand(const QByteArray &data){
+    QString command = QString::fromUtf8(data);
+    if (command.split('\t').first() == "MESS") {
+        return QVariant::fromValue(parseReceivedMessage(command));
+    }
+}
+
+QSharedPointer<Message> PacketParser::parseReceivedMessage(const QString &data){
+    QStringList params = data.split('\t');
+    QString senderName = params[1];
+    QString text = params.mid(1).join('\t');
+    int id = 1; //будем получать айди в будущем
+    return QSharedPointer<Message>::create(id, text, senderName, QDateTime::currentDateTime(), false, 2);
+}

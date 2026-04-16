@@ -12,6 +12,11 @@ struct Message {
     QDateTime timestamp;
     bool isOutgoing;
     int status; // 0=Sending, 1=Read
+    Message() = default;
+    Message(int id, QString sender, QString text, QDateTime time, bool isOutgoing, int status): dbId(id), text(text),
+        sender(sender), timestamp(time), isOutgoing(isOutgoing), status(status) {}
+
+
 };
 
 class MessageModel : public QAbstractListModel
@@ -60,5 +65,8 @@ private:
     QString formatTime(const QDateTime &time) const;
     void appendMessage(Message &message);
 };
+
+Q_DECLARE_METATYPE(Message)
+Q_DECLARE_METATYPE(QSharedPointer<Message>)
 
 #endif // MESSAGEMODEL_H
