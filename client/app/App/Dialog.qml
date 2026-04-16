@@ -215,10 +215,6 @@ Window {
           if (model.status === 0)
             return "..."
           if (model.status === 1)
-            return "+"
-          if (model.status === 2)
-            return "++"
-          if (model.status === 3)
             return "R"
           return ""
         }

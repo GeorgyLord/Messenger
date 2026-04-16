@@ -11,7 +11,7 @@ struct Message {
     QString sender;
     QDateTime timestamp;
     bool isOutgoing;
-    int status; // 0=Sending, 1=Sent, 2=Delivered, 3=Read
+    int status; // 0=Sending, 1=Read
 };
 
 class MessageModel : public QAbstractListModel
@@ -31,9 +31,7 @@ public:
 
     enum MessageStatus {
         StatusSending = 0,
-        StatusSent = 1,
-        StatusDelivered = 2,
-        StatusRead = 3
+        StatusRead = 1
     };
     Q_ENUM(MessageStatus)
 
