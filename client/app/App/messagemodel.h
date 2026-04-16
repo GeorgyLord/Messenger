@@ -11,7 +11,12 @@ struct Message {
     QString sender;
     QDateTime timestamp;
     bool isOutgoing;
-    int status; // 0=Sending, 1=Sent, 2=Delivered, 3=Read
+    int status; // 0=Sending, 1=Read
+    Message() = default;
+    Message(int id, QString sender, QString text, QDateTime time, bool isOutgoing, int status): dbId(id), text(text),
+        sender(sender), timestamp(time), isOutgoing(isOutgoing), status(status) {}
+
+
 };
 
 class MessageModel : public QAbstractListModel
@@ -31,9 +36,7 @@ public:
 
     enum MessageStatus {
         StatusSending = 0,
-        StatusSent = 1,
-        StatusDelivered = 2,
-        StatusRead = 3
+        StatusRead = 1
     };
     Q_ENUM(MessageStatus)
 
@@ -43,7 +46,7 @@ public:
     QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
     QHash<int, QByteArray> roleNames() const override;
 
-    Q_INVOKABLE void addMessage(const QString &text, const QString &sender, bool isOutgoing);
+    Q_INVOKABLE void addMessage(const QString &text, const QString &sender, const QString &recipient, bool isOutgoing);
     Q_INVOKABLE void addReceivedMessage(const QString &text, const QString &sender);
     Q_INVOKABLE void addSentMessage(const QString &text, const QString &recipient);
 
@@ -52,7 +55,6 @@ public:
     Q_INVOKABLE void loadHistory();
 
     Q_INVOKABLE void setStatus(int index, int status);
-
 signals:
     void countChanged();
     void newMessageAdded(int index);
@@ -63,5 +65,8 @@ private:
     QString formatTime(const QDateTime &time) const;
     void appendMessage(Message &message);
 };
+
+Q_DECLARE_METATYPE(Message)
+Q_DECLARE_METATYPE(QSharedPointer<Message>)
 
 #endif // MESSAGEMODEL_H

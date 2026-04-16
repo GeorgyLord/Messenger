@@ -51,12 +51,12 @@ QHash<int, QByteArray> MessageModel::roleNames() const
     return roles;
 }
 
-void MessageModel::addMessage(const QString &text, const QString &sender, bool isOutgoing)
+void MessageModel::addMessage(const QString &text, const QString &sender, const QString &recipient, bool isOutgoing)
 {
     qint64 currentTime = QDateTime::currentSecsSinceEpoch();
     int initialStatus = isOutgoing ? StatusSending : StatusRead;
 
-    int dbId = DatabaseManager::saveMessage(text, sender, isOutgoing, initialStatus, currentTime);
+    int dbId = DatabaseManager::saveMessage(text, sender, recipient, isOutgoing, initialStatus, currentTime);
 
     Message msg;
     msg.dbId = dbId;
@@ -71,12 +71,12 @@ void MessageModel::addMessage(const QString &text, const QString &sender, bool i
 
 void MessageModel::addReceivedMessage(const QString &text, const QString &sender)
 {
-    addMessage(text, sender, false);
+    addMessage(text, sender, "Me", false);
 }
 
 void MessageModel::addSentMessage(const QString &text, const QString &recipient)
 {
-    addMessage(text, "Me", true);
+    addMessage(text, "Me", recipient, true);
 }
 
 void MessageModel::loadHistory()
@@ -118,6 +118,9 @@ void MessageModel::clear()
         beginRemoveRows(QModelIndex(), 0, m_messages.size() - 1);
         m_messages.clear();
         endRemoveRows();
+
+        //DatabaseManager::deleteMessagesBySender();
+
         emit countChanged();
     }
 }

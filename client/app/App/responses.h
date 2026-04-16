@@ -10,7 +10,6 @@ public:
     bool isError;
     int code;
     QString message;
-
     Response(bool isErr, int code, const QString& message): isError(isErr), code(code), message(message) {}
     virtual ~Response() = default;
 };
@@ -63,3 +62,4 @@ struct ErrorResponse : public Response {
 };
 
 #endif // RESPONSE_H
+

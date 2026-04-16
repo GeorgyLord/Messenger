@@ -16,6 +16,7 @@ Window {
   minimumWidth: 800
   minimumHeight: 600
 
+  /*
   ListModel {
     id: messageModel
 
@@ -28,6 +29,7 @@ Window {
              })
     }
   }
+  */
 
   Text {
     text: "PTP MESSENGER          +"
@@ -99,6 +101,7 @@ Window {
 
       onAccepted: {
         if (teee.text !== "") {
+          networkManager.sendMess(1, teee.text)
           messageModel.addSentMessage(teee.text, "UserName")
           var lastIndex = messageModel.count - 1
           if (lastIndex >= 0) {
@@ -108,6 +111,52 @@ Window {
         }
       }
     }
+  }
+
+  Button {
+      id: menuButton
+      x: parent.width - 40
+      y: 10
+      width: 30
+      height: 30
+      flat: true
+
+      contentItem: Text {
+          text: "⋮"
+          font.pixelSize: 24
+          color: "dimgray"
+          horizontalAlignment: Text.AlignHCenter
+          verticalAlignment: Text.AlignVCenter
+      }
+
+      background: Rectangle {
+          color: menuButton.hovered ? "#eeeeee" : "transparent"
+          radius: 15
+      }
+
+      onClicked: optionsMenu.open()
+  }
+
+  // выпадающее окно для настройки чата
+  Menu {
+      id: optionsMenu
+      x: menuButton.x - width + menuButton.width
+      y: menuButton.y + menuButton.height
+
+      MenuItem {
+          text: "Очистить чат"
+          contentItem: Text {
+              text: parent.text
+              color: "red"
+              font.pixelSize: 14
+              leftPadding: 10
+          }
+
+          onTriggered: {
+            databaseManager.deleteMessagesBySender("Me")
+            messageModel.clear()
+          }
+      }
   }
 
   Image {
@@ -215,10 +264,6 @@ Window {
           if (model.status === 0)
             return "..."
           if (model.status === 1)
-            return "+"
-          if (model.status === 2)
-            return "++"
-          if (model.status === 3)
             return "R"
           return ""
         }
@@ -253,11 +298,13 @@ Window {
 
     onClicked: {
       if (teee.text !== "") {
+        networkManager.sendMess(1, teee.text)
         messageModel.addSentMessage(teee.text, "UserName")
         var lastIndex = messageModel.count - 1
+        /*
         if (lastIndex >= 0) {
           messageModel.setProperty(lastIndex, "status", 1)
-        }
+        }*/
         teee.text = ""
       }
       saved_messages.push(teee.text)

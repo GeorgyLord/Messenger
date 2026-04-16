@@ -1,12 +1,25 @@
 #include "controller.h"
 
-Controller::Controller(DataBase* pdb)
+
+
+#define CHECK_SESSION() \
+do { \
+    map<int, Session*>::iterator it = online_users.find(client_sd); \
+    if (it == online_users.end()) return NEED_FOR_ACCOUNT; \
+} while (false)
+
+void send_bytes(int receiver_sd, const char* text, size_t len);
+
+Controller::Controller(DataBase* pdb) : db(pdb)
 {
+
+/*
     char cwd[1024];
 
     db = pdb;
     getcwd(cwd, sizeof(cwd));
     default_directory = string(cwd);
+*/
 }
 
 vector<string> Controller::split(string& str, char separ = PARAM_SEPARATOR)
@@ -26,38 +39,17 @@ vector<string> Controller::split(string& str, char separ = PARAM_SEPARATOR)
     return result;
 }
 
-bool Controller::does_file_exist(string& file_name, string& directory)
+
+long Controller::get_file_size(string& file_name)
 {
-    DIR* dir;
-	struct dirent* ent;
+    ifstream in_file(file_name, ios::binary);
 
-	dir = opendir(directory.c_str());
-	if (dir)
-    {
-        while (ent = readdir(dir))
-        {
-            if (ent->d_type != DT_REG) continue;
-
-        	if (strcmp(ent->d_name, file_name.c_str()) == 0)  
-            {   
-                closedir(dir);
-                return true;
-            }
-        }
-        closedir(dir);
-	}
-
-    return false;
-}
-
-long Controller::get_file_size(string& file_name, string& directory)
-{
-    ifstream in_file(directory + "/" + file_name, ios::binary);
+    
+    if (!in_file.is_open()) return 0;
 
     in_file.seekg(0, ios::end);
-    long file_size = in_file.tellg();
-    in_file.close();
-    return file_size;
+    return in_file.tellg();
+
 }
 
 bool Controller::has_user_data(int client_sd)
@@ -86,77 +78,6 @@ string Controller::get_user_data(int client_sd)
     return "";
 }
 
-string Controller::handle_ls(int client_sd)
-{
-    DIR* dir;
-	struct dirent* ent;
-    map<int, Session*>::iterator it;
-
-    it = online_users.find(client_sd);
-    if (it == online_users.end())
-    {
-        return NEED_FOR_ACCOUNT;
-    }
-
-    it->second->data.clear();
-    dir = opendir(default_directory.c_str());
-
-	if (dir)
-    {
-        while (ent = readdir (dir))
-        {
-            if (strcmp(ent->d_name, ".") != 0 && strcmp(ent->d_name, "..") != 0)
-            {
-                it->second->data += string(ent->d_name) + "\n";
-            }
-        }
-        closedir(dir);
-        it->second->has_data = true;
-        return LIST_TRANSFER_DONE;
-	}
-
-    return INTERNAL_SERVER_ERROR;
-}
-
-string Controller::handle_pwd(int client_sd)
-{
-    map<int, Session*>::iterator it;
-
-    it = online_users.find(client_sd);
-    if (it == online_users.end())
-    {
-        return NEED_FOR_ACCOUNT;
-    }
-
-    return "257: " + default_directory + "\n";
-}
-
-string Controller::handle_download(string& file_name, int client_sd)
-{
-    map<int, Session*>::iterator it;
-
-    it = online_users.find(client_sd);
-    if (it == online_users.end())
-    {
-        return NEED_FOR_ACCOUNT;
-    }
-
-    if (does_file_exist(file_name, default_directory))
-    {
-        ifstream ifs(default_directory + "/" + file_name);
-        string content((istreambuf_iterator<char>(ifs)), (istreambuf_iterator<char>()));
-        ifs.close();
-
-        it->second->data = content;
-        it->second->has_data = true;
-
-        write_log("User «" + it->second->user_name + "» downloaded file «" + file_name + "»" );
-        return SUCCESSFUL_DOWNLOAD; // На самом деле клиент через сокет данных файл еще не скачал!
-    }
-
-    return FILE_UNAVAILABLE;
-}
-
 string Controller::handle_help()
 {
     string result = "214:\n\n";
@@ -171,43 +92,54 @@ string Controller::handle_help()
     result += "file_share  <filename> <description> <filesize> <CRC32>\n";
     result += "file_del    <fileID>\n";
     result += "mess        <userID> <text>\n";
-    result += "mess_file   <userID> <filename> <filesize> <CRC32> <text>\n";
-    result += "history     <userID>\n";
+    result += "mess_file   <userID> <text> <filename> <filesize> <CRC32>\n";
+    result += "history     <username>\n";
     result += "download    <fileID> <block>\n";
     return result;
 }
 
 string Controller::handle_command(char* command, int client_sd)
 {
-    
     map<int, Session*>::iterator it;
 
     it = online_users.find(client_sd);
     if (it != online_users.end())
     {
-        it->second->has_data = false;
+        it->second->has_data = -1;
         it->second->data.clear();
+        it->second->mess_awaiting.clear(); 
     }
 
     string cmd(command);
     vector<string> splitted_cmd = split(cmd);
 
+// === Debug ===
+    cout << splitted_cmd.size() << endl;
+    cout << splitted_cmd[0] << endl;
+    cout << "Params" << endl;
+    for(int i = 0; i < splitted_cmd.size(); i++){
+    	cout << i << " " << splitted_cmd[i] << endl;
+    }
+//==============
+
     if (splitted_cmd.size() == 0)
     {
         return SYNTAX_ERROR;
     }
-    cout << splitted_cmd[0] << endl;
+
+    
     // Новые команды
+    
     if (splitted_cmd[0] == CMD_REGISTER && splitted_cmd.size() >= 3)
         return handle_new_account(splitted_cmd, client_sd);
 
-    if (splitted_cmd[0] == CMD_GOODBYE && splitted_cmd.size() == 1)
+    if (splitted_cmd[0] == CMD_GOODBYE)
         return handle_del_account(client_sd);
 
     if (splitted_cmd[0] == CMD_LOGIN && splitted_cmd.size() == 3)
         return handle_login(splitted_cmd, client_sd);
 
-    if (splitted_cmd[0] == CMD_QUIT && splitted_cmd.size() == 1)
+    if (splitted_cmd[0] == CMD_QUIT)
         return handle_exit(client_sd);
 
     if (splitted_cmd[0] == CMD_FIND_USER && splitted_cmd.size() == 2)
@@ -216,18 +148,24 @@ string Controller::handle_command(char* command, int client_sd)
     if (splitted_cmd[0] == CMD_GET_USER_STATUS && splitted_cmd.size() == 2)
         return handle_status_user(splitted_cmd[1], client_sd);
 
+    if (splitted_cmd[0] == CMD_FIND_FILE && splitted_cmd.size() == 2)
+        return handle_find_file(splitted_cmd[1], client_sd);
+
+    if (splitted_cmd[0] == CMD_GET_HISTORY)
+    {
+        string user;
+        if (splitted_cmd.size() > 1) user = splitted_cmd[1];
+        return handle_mess_history(user, client_sd);
+    }
+
+    if (splitted_cmd[0] == CMD_SEND_MESS && splitted_cmd.size() == 3)
+        return handle_mess(splitted_cmd, client_sd);
 
 
 
 
-    // Старые команды (для справки)
-    if (splitted_cmd[0] == LS_COMMAND && splitted_cmd.size() == 1)
-        return handle_ls(client_sd);
-    if (splitted_cmd[0] == PWD_COMMAND && splitted_cmd.size() == 1)
-        return handle_pwd(client_sd);
-    if (splitted_cmd[0] == DOWNLOAD_COMMAND && splitted_cmd.size() == 2)
-        return handle_download(splitted_cmd[1], client_sd);
-    if (splitted_cmd[0] == HELP_COMMAND && splitted_cmd.size() == 1)
+  
+    if (splitted_cmd[0] == HELP_COMMAND)
         return handle_help();
 
     return SYNTAX_ERROR;
@@ -237,10 +175,12 @@ Session* Controller::create_session(int client_sd, int user_id, string& user_nam
 {
     Session* sess = new Session;
 
+    if (sess== nullptr) return nullptr;
+
     sess->user_id = user_id;
     sess->user_name = user_name;
-    sess->data.clear();
-    sess->has_data = false;
+    sess->has_data = -1;
+    sess->has_input_data = false;
 
     return sess;
 }
@@ -252,7 +192,7 @@ void Controller::remove_session(int client_sd)
     it = online_users.find(client_sd);
     if (it != online_users.end())
     {
-        write_log("User «" + it->second->user_name + "» logged out");
+        db->NewLogRecord("User \"" + it->second->user_name + "\" logged out");
         delete it->second;
         online_users.erase(client_sd);
     }
@@ -268,25 +208,23 @@ string Controller::handle_new_account(vector<string>& args, int client_sd)
         return INTERNAL_SERVER_ERROR;
     }
 
+    db->NewLogRecord("A new account named \"" + args[1] + "\" has been created");
+
     return ACCOUNT_CREATED;
 }
 
 string Controller::handle_del_account(int client_sd)
 {
-    map<int, Session*>::iterator it;
+    CHECK_SESSION();
 
-    it = online_users.find(client_sd);
-    if (it == online_users.end())
-    {
-        return NEED_FOR_ACCOUNT;
-    }
-
-    if (db->DelAccount(it->second->user_name))
+    if (db->DelAccount(online_users[client_sd]->user_name))
     {
         return INTERNAL_SERVER_ERROR;
     }
 
-    remove_session(client_sd); // Exit
+    db->NewLogRecord("User \"" + online_users[client_sd]->user_name + "\" deleted his account"); 
+
+    remove_session(client_sd);
     return ACCOUNT_DELETED;
 }
 
@@ -308,57 +246,59 @@ string Controller::handle_login(vector<string>& args, int client_sd)
     }
 
     Session* sess = create_session(client_sd, u_id, args[1]);
+   if (sess == nullptr)
+    {
+        return INTERNAL_SERVER_ERROR;
+    }
 
     online_users.insert(pair<int, Session*>(client_sd, sess));
-    write_log("User «" + args[1] + "» logged in");
+    db->NewLogRecord("User \"" + args[1] + "\" logged in");
 
-    return "230: userID=" + to_string(u_id) + " logged in, proceed. Logged out if appropriate\n";
+    //Fill the vector of undelivered messages for this client
+    int rc = db->GetHistory(args[1], ROLE_RECEIVER, STATUS_AWAITING, &(sess->mess_awaiting));
+    
+    return SUCCESSFULL_LOGIN + to_string(u_id) + " logged in";
 }
 
 string Controller::handle_exit(int client_sd)
 {
-    map<int, Session*>::iterator it;
 
-    it = online_users.find(client_sd);
-    if (it == online_users.end())
-    {
-        return NEED_FOR_ACCOUNT;
-    }
-
+    CHECK_SESSION();
     remove_session(client_sd);
     return SUCCESSFUL_QUIT;
 }
 
 string Controller::handle_find_user(string& user_name, int client_sd)
 {
-    map<int, Session*>::iterator it;
+    CHECK_SESSION(); 
 
-    it = online_users.find(client_sd);
-    if (it == online_users.end())
-    {
-        return NEED_FOR_ACCOUNT;
+    vector <UserResult> results;
+
+    int found = db->FindUser(user_name, &results);
+
+    if (found <= 0) {
+        return "404: Page not found";
     }
 
-    int u_id = db->GetUserID(user_name);
+    string response = SUCCESSFULL_FIND_USER + to_string(found) + " users:\n"; 
 
-    if (u_id <= 0)
-    {
-        return INVALID_USERNAME;
+    for (const auto& f : results) {
+
+        response += to_string(f.id);
+        response += PARAM_SEPARATOR;
+        response += f.name;
+        response += PARAM_SEPARATOR;
+        response += f.description;
+        response += '\n';
+
     }
 
-    return RESP_SUCCESSFUL "userID=" + to_string(u_id) + "\n";
+    return response;
 }
 
 string Controller::handle_status_user(string& user_id, int client_sd)
 {
-    map<int, Session*>::iterator it;
-
-    it = online_users.find(client_sd);
-    if (it == online_users.end())
-    {
-        return NEED_FOR_ACCOUNT;
-    }
-
+    CHECK_SESSION(); 
     if (db->CheckUserID(user_id) == false)
     {
         return INVALID_USER_ID;
@@ -366,11 +306,148 @@ string Controller::handle_status_user(string& user_id, int client_sd)
 
     for (auto const& pair : online_users)
     {
-        if (pair.second->user_id == atoi(user_id.c_str()))
+        if (pair.second->user_id == stoi(user_id)) 
         {
-            return RESP_SUCCESSFUL "ONLINE userID=" + user_id + "\n";
+            return "200: online userID=" + user_id; 
         }
     }
 
-    return RESP_SUCCESSFUL "offline userID=" + user_id + "\n";
+    return "200: offline userID=" + user_id; 
+}
+
+string Controller::handle_find_file(string& desc, int client_sd) 
+{
+
+    CHECK_SESSION(); 
+
+    vector<FileResult> results;
+
+    int found = db->FindSharedFile(desc, &results);
+
+    if (found <= 0) {
+        return "404: Page not found";
+    }
+
+    string response = SUCCESSFULL_FIND_FILES + to_string(found) + " files:\n"; 
+
+    for (const auto& f : results) {
+
+        response += to_string(f.id);
+        response += PARAM_SEPARATOR;
+        response += f.description;
+        response += PARAM_SEPARATOR;
+        response += to_string(f.size);
+        response += PARAM_SEPARATOR;
+        response += to_string(f.hash);
+        response += '\n';
+
+    }
+
+    return response;
+}
+
+string Controller::handle_mess_history(string& user, int client_sd) 
+{
+
+    CHECK_SESSION();
+
+    vector<MessageResult> results;
+    int found = db->GetHistory(online_users[client_sd]->user_name, ROLE_ANY, STATUS_ANY, &results); 
+
+    if (found <= 0) {
+        return "404: Page not found"; 
+    }
+
+    string response = SUCCESSFULL_MESS_FIND; 
+
+
+
+    int count = 0; 
+
+    for (const auto& f : results) {
+        bool dir;       // Direction flag
+        string partner; // Partner name
+
+        if (f.sender == online_users[client_sd]->user_name)
+        {
+            dir = true; // I send
+            partner = f.receiver;
+        }
+        else
+        {
+            dir = false; // I accept
+            partner = f.sender;
+        }
+
+        if (!user.empty() && partner != user) continue; // A filter has been set for a partner, and the partner does not match it.
+
+        response += to_string(f.id);
+        response += PARAM_SEPARATOR;
+        response += f.date_time;
+        response += PARAM_SEPARATOR;
+        response += (dir ? "Output" : "Input");
+        response += PARAM_SEPARATOR;
+        response += partner;
+        response += PARAM_SEPARATOR;
+        response += f.context;
+        response += PARAM_SEPARATOR;
+        response += f.Attached_file;
+        response += PARAM_SEPARATOR;
+        response += (f.status ? "Delivered" : "Awaiting");
+        response += '\n';
+
+        count++;
+
+    }
+
+    if (count == 0)
+    {
+        return "404: Page not found"; //There are no records matching the filter.
+    }
+
+    return response;
+}
+
+string Controller::handle_mess(vector<string>& args, int client_sd) 
+{
+    CHECK_SESSION();
+    
+    int receiver_sd = -1;
+    string username = online_users[client_sd]->user_name;
+    int status = STATUS_NONE;
+    int mess_id;
+    string response;
+    
+    for(auto& pair : online_users)
+    {
+        if(online_users[client_sd]->user_id == stoi(args[1]))
+        {
+            return INVALID_USER_ID;
+        }
+         
+         if(pair.second->user_id == stoi(args[1]))
+         {
+             receiver_sd = pair.first;
+             break;
+         }
+    }
+    
+    mess_id = db->NewMessage(username, online_users[receiver_sd]->user_id, args[2], string(), status);
+    
+    if (receiver_sd != -1)
+    {
+        string new_text = "MESS\t" + to_string(mess_id) + "\t" + username + "\t" + args[2];
+        status = STATUS_DELIVERED;
+        
+        send_bytes(receiver_sd, new_text.c_str(), new_text.size() + 1);
+        response = "200: delivered messID=";
+    }
+    else
+    {
+        status = STATUS_AWAITING;
+        response = "301: awaiting messID=";
+    }
+    
+
+    return response + to_string(mess_id);
 }
