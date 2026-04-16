@@ -36,8 +36,13 @@ Window {
         y:640
         width:290
         height:80
-        onClicked:{
-            fileSuccess()
+        MouseArea {
+            anchors.fill: parent
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+            onClicked:{
+                fileSuccess()
+            }
         }
         Rectangle{
             x:0
@@ -59,8 +64,13 @@ Window {
         y:720
         width:290
         height:80
-        onClicked:{
-            dialogSuccess()
+        MouseArea {
+            anchors.fill: parent
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+            onClicked:{
+                dialogSuccess()
+            }
         }
         Image {
             source: "file:../../images/gradient_1440_1024.png"

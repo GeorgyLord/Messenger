@@ -128,15 +128,15 @@ Window {
                         if (model.status === 3) return "R"   // Прочитано
                         return ""
                     }
-                    font.pixelSize: 10
-                    color: "white"
-                    anchors.bottom: parent.bottom
-                    anchors.right: parent.right
-                    anchors.rightMargin: 4
-                    anchors.bottomMargin: 2
-                }
+                font.pixelSize: 10
+                color: "white"
+                anchors.bottom: parent.bottom
+                anchors.right: parent.right
+                anchors.rightMargin: 4
+                anchors.bottomMargin: 2
             }
         }
+    }
 
     Button{
         property int buttonY: 100
@@ -151,16 +151,22 @@ Window {
             source: "file:../../images/Group 1.png"  // Абсолютный путь к файлу
             fillMode: Image.PreserveAspectCrop  // Как заполнять фон
         }
-        onClicked: {
-            if (teee.text !== "") {
-                // Вызываем C++ метод. Он сохранит в SQLite и обновит ListView
-                messageModel.addSentMessage(teee.text, "UserName");
-                teee.text = "";
-            }
+        MouseArea {
+            anchors.fill: parent
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+            onClicked: {
+                if (teee.text !== "") {
+                    // Вызываем C++ метод. Он сохранит в SQLite и обновит ListView
+                    messageModel.addSentMessage(teee.text, "UserName");
+                    teee.text = "";
+                }
 
-            // Добавляем текст в массив
-            saved_messages.push(teee.text)
+                // Добавляем текст в массив
+                saved_messages.push(teee.text)
+            }
         }
+
     }
     Rectangle{
         color: "gainsboro"
@@ -188,40 +194,93 @@ Window {
         width: 290
         color:"dimgray"
     }
-    Rectangle{
-        x:0
-        y:132
-        height:51
-        width: 290
-        color:"black"
-        radius:15
-    }
-    Button{
-        x:0
-        y:133
-        height:49
-        width: 289
-        background: Rectangle{
+
+
+    Item {
+        id: customButton
+        x: 14
+        y: 136
+        height: 49
+        width: 260
+
+        // Фон кнопки
+        Rectangle {
+            id: buttonBackground
             anchors.fill: parent
-            color: "lightgray"
-            radius:15
-            Text{
-                text:"Добавить нового пользователя"
-                anchors.centerIn: parent
-                font.pixelSize: 15
+            radius: 35
+
+            // Градиент для фона
+            gradient: Gradient {
+                GradientStop {
+                    position: 0.0
+                    color: mouseArea.containsMouse ? "#1c34b0" : "#6a11cb"
+                }
+                GradientStop {
+                    position: 1.0
+                    color: mouseArea.containsMouse ? "#16a4c0" : "#16beb6"
+                }
             }
         }
-        onClicked:{
-            newUser.visible = true
+
+        // Текст кнопки
+        Text {
+            anchors.centerIn: parent
+            text: "Добавить нового пользователя"
+            color: "white"
+            font {
+                pixelSize: 15
+                bold: true
+            }
+            horizontalAlignment: Text.AlignHCenter
+            verticalAlignment: Text.AlignVCenter
+        }
+
+        // Область мыши
+        MouseArea {
+            id: mouseArea
+            anchors.fill: parent
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+
+            onClicked: {
+                newUser.visible = true
+            }
+
+            onEntered: {
+                pulseAnimation.start()
+            }
+
+            onExited: {
+                pulseAnimation.stop()
+                customButton.scale = 1.0
+            }
+        }
+
+        // Анимация пульсации
+        SequentialAnimation {
+            id: pulseAnimation
+            NumberAnimation {
+                target: customButton
+                property: "scale"
+                to: 1.1
+                duration: 200
+                easing.type: Easing.InOutQuad
+            }
         }
     }
+
+
     Button{
         x:0
         y:640
         width:290
         height:80
-        onClicked:{
-            fileSuccess()
+        MouseArea {
+            anchors.fill: parent
+            cursorShape: Qt.PointingHandCursor
+            onClicked:{
+                fileSuccess()
+            }
         }
         Rectangle{
             x:0
@@ -243,8 +302,13 @@ Window {
         y:720
         width:290
         height:80
-        onClicked:{
-            settingsSuccess()
+        MouseArea {
+            anchors.fill: parent
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+            onClicked:{
+                settingsSuccess()
+            }
         }
         Rectangle{
             x:0
@@ -295,6 +359,7 @@ Window {
         height:500
         width: 500
         color: "lightgray"
+        title: qsTr("Добавление нового пользователя")
         Text{
             anchors.horizontalCenter: parent.horizontalCenter
             text: "Добавление нового пользователя"
@@ -338,38 +403,138 @@ Window {
                 }
             }
         }
-        Button{
+
+        Item {
+            id:eraseTextfield
             height: 40
-            width: 160
+            width: 180
             anchors.horizontalCenter: parent.horizontalCenter
             y:170
-            background:  Rectangle{
-                color:"#e32636"
-                radius:5
+
+            // Фон кнопки
+            Rectangle {
+                anchors.fill: parent
+                radius: 15
+                gradient: Gradient {
+                    GradientStop {
+                        position: 0.0
+                        color: eraseTextfield.containsMouse ? "#e32636" : "#e32636"
+                    }
+                    GradientStop {
+                        position: 1.0
+                        color: eraseTextfield.containsMouse ? "#e32636" : "#e68619"
+                    }
+                }
             }
-            Text{
-                text:"Отчистить поле ввода"
-                font.pixelSize: 15
+
+            // Текст кнопки
+            Text {
                 anchors.centerIn: parent
-                color:"white"
+                text: "Отчистить поле ввода"
+                color: "white"
+                font {
+                    pixelSize: 14
+                    bold: true
+                }
+                horizontalAlignment: Text.AlignHCenter
+                verticalAlignment: Text.AlignVCenter
             }
-            onClicked: {
-                findMe.text = ""
+
+            // Область мыши
+            MouseArea {
+                anchors.fill: parent
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+
+                onClicked: {
+                    findMe.text = ""
+                }
+
+                onEntered: {
+                    pulseAnimation2.start()
+                }
+
+                onExited: {
+                    pulseAnimation2.stop()
+                    eraseTextfield.scale = 1.0
+                }
+            }
+
+            // Анимация пульсации
+            SequentialAnimation {
+                id: pulseAnimation2
+                NumberAnimation {
+                    target: eraseTextfield
+                    property: "scale"
+                    to: 1.1
+                    duration: 200
+                    easing.type: Easing.InOutQuad
+                }
             }
         }
-        Button{
+
+
+        Item {
+            id:addNewFriend
             y: 300
             height:70
             width:250
             anchors.horizontalCenter: parent.horizontalCenter
-            background: Rectangle{
-                color:"#3333ff"
-                radius:8
+
+            // Фон кнопки
+            Rectangle {
+                anchors.fill: parent
+                radius: 15
+                gradient: Gradient {
+                    GradientStop {
+                        position: 0.0
+                        color: addNewFriend.containsMouse ? "#35b7f8" : "#3333ff"
+                    }
+                    GradientStop {
+                        position: 1.0
+                        color: addNewFriend.containsMouse ? "#3333ff" : "#35b7f8"
+                    }
+                }
             }
-            Text{
-                text:"Добавить пользователя"
+
+            // Текст кнопки
+            Text {
                 anchors.centerIn: parent
-                font.pixelSize: 20
+                text: "Добавить пользователя"
+                color: "white"
+                font {
+                    pixelSize: 14
+                    bold: true
+                }
+                horizontalAlignment: Text.AlignHCenter
+                verticalAlignment: Text.AlignVCenter
+            }
+
+            // Область мыши
+            MouseArea {
+                anchors.fill: parent
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+                onEntered: {
+                    pulseAnimation3.start()
+                }
+
+                onExited: {
+                    pulseAnimation3.stop()
+                    addNewFriend.scale = 1.0
+                }
+            }
+
+            // Анимация пульсации
+            SequentialAnimation {
+                id: pulseAnimation3
+                NumberAnimation {
+                    target: addNewFriend
+                    property: "scale"
+                    to: 1.1
+                    duration: 200
+                    easing.type: Easing.InOutQuad
+                }
             }
         }
     }
