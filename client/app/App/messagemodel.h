@@ -41,7 +41,7 @@ public:
     QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
     QHash<int, QByteArray> roleNames() const override;
 
-    Q_INVOKABLE void addMessage(const QString &text, const QString &sender, bool isOutgoing);
+    Q_INVOKABLE void addMessage(const QString &text, const QString &sender, const QString &recipient, bool isOutgoing);
     Q_INVOKABLE void addReceivedMessage(const QString &text, const QString &sender);
     Q_INVOKABLE void addSentMessage(const QString &text, const QString &recipient);
 
@@ -50,7 +50,6 @@ public:
     Q_INVOKABLE void loadHistory();
 
     Q_INVOKABLE void setStatus(int index, int status);
-
 signals:
     void countChanged();
     void newMessageAdded(int index);

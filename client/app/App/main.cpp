@@ -13,8 +13,9 @@
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
+    DatabaseManager databaseManager;
 
-    if (!DatabaseManager::initialize()) {
+    if (!databaseManager.initialize()) {
         qWarning() << "Failed to initialize database!";
     }
 
@@ -25,6 +26,7 @@ int main(int argc, char *argv[])
     CoreConnector coreConnector;
     MessageModel messageModel;
     NetworkManager networkManager;
+    // DatabaseManager databaseManager;
 
     coreConnector.setNetworkManager(&networkManager);
 
@@ -32,6 +34,7 @@ int main(int argc, char *argv[])
     engine.rootContext()->setContextProperty("coreConnector", &coreConnector);
     engine.rootContext()->setContextProperty("messageModel", &messageModel);
     engine.rootContext()->setContextProperty("networkManager", &networkManager);
+    engine.rootContext()->setContextProperty("databaseManager", &databaseManager);
 
     QObject::connect(
         &engine,
