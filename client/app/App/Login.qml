@@ -8,6 +8,15 @@ Window {
         height: 480*2
         visible: true
         title: qsTr("Blue bird - Логин")
+
+        property bool isExiting: true
+
+        onClosing: {
+            if (isExiting) {
+                Qt.quit()
+            }
+        }
+
         Rectangle{
             width: 355
             height: 305
@@ -55,11 +64,13 @@ Window {
                     }
                 }
                 onClicked: {
+                    isExiting = false;
                     loginSuccess()
                     if (!loginButton.isLoading) {
                         loginButton.isLoading = true;
                         coreConnector.login(nameInput.text, nameInput2.text);
                     }
+                    isExiting = true;
                 }
             }
             Rectangle{

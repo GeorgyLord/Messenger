@@ -10,6 +10,12 @@ Window {
     title: qsTr("Blue bird - Настройки")
     signal fileSuccess()
     signal dialogSuccess()
+    property bool isExiting: true
+    onClosing: {
+        if (isExiting) {
+            Qt.quit()
+        }
+    }
     Text{
         text: "SETTINGS          +"
         x: 10
@@ -37,7 +43,9 @@ Window {
         width:290
         height:80
         onClicked:{
+            isExiting = false;
             fileSuccess()
+            isExiting = true;
         }
         Rectangle{
             x:0
@@ -60,7 +68,9 @@ Window {
         width:290
         height:80
         onClicked:{
+            isExiting = false;
             dialogSuccess()
+            isExiting = true;
         }
         Rectangle{
             x:0

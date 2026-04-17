@@ -10,6 +10,15 @@ Window {
     title: qsTr("Blue bird - Файлообменник")
     signal dialogSuccess()
     signal settingsSuccess()
+
+    property bool isExiting: true
+
+    onClosing: {
+        if (isExiting) {
+            Qt.quit()
+        }
+    }
+
     Text{
         text: "File sharer"
         x: 10
@@ -37,7 +46,9 @@ Window {
         width:290
         height:80
         onClicked:{
+            isExiting = false;
             dialogSuccess()
+            isExiting = true;
         }
         Rectangle{
             x:0
@@ -60,7 +71,9 @@ Window {
         width:290
         height:80
         onClicked:{
+            isExiting = false;
             settingsSuccess()
+            isExiting = true;
         }
         Rectangle{
             x:0

@@ -16,6 +16,15 @@ Window {
   minimumWidth: 800
   minimumHeight: 600
 
+
+  property bool isExiting: true
+
+  onClosing: {
+      if (isExiting) {
+          Qt.quit()
+      }
+  }
+
   /*
   ListModel {
     id: messageModel
@@ -374,7 +383,9 @@ Window {
     width: 290
     height: 80
     onClicked: {
+      isExiting = false;
       fileSuccess()
+      isExiting = true;
     }
     Rectangle {
       x: 0
@@ -398,7 +409,9 @@ Window {
     width: 290
     height: 80
     onClicked: {
+      isExiting = false;
       settingsSuccess()
+      isExiting = true;
     }
     Rectangle {
       x: 0
