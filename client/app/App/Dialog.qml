@@ -6,24 +6,23 @@ Window {
   id: dialog
   width: 1280
   height: 960
+  minimumWidth: 1280
+  maximumWidth: 1280
+  minimumHeight: 960
+  maximumHeight: 960
   visible: true
   property int heiword: 100
   title: qsTr("Blue bird - Разговаривайте и общайтесь")
 
   signal settingsSuccess
   signal fileSuccess
-
-  minimumWidth: 800
-  minimumHeight: 600
-
-
   property bool isExiting: true
 
-  onClosing: {
-      if (isExiting) {
-          Qt.quit()
-      }
-  }
+  //onClosing: {
+  //    if (isExiting) {
+  //        Qt.quit()
+  //    }
+  //}
 
   /*
   ListModel {

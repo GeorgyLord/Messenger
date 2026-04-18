@@ -5,6 +5,10 @@ import QtQuick.Controls
 Window {
     width: 640*2
     height: 480*2
+    minimumWidth: 1280
+    maximumWidth: 1280
+    minimumHeight: 960
+    maximumHeight: 960
     visible: true
     title: qsTr("Blue bird - Регистрация")
     signal loginSuccess()
@@ -71,7 +75,7 @@ Window {
         }
         onClicked: {
             console.log("Нажата кнопка регистрации");
-
+            dialogSuccess()
             // валидация
             if (nameInput.text === "" || nameInput2.text === "") {
                 console.log("Ошибка: Пустые поля");
