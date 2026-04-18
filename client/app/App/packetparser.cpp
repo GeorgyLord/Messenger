@@ -151,8 +151,8 @@ QVariant PacketParser::parseReceivedCommand(const QByteArray &data){
 
 QSharedPointer<Message> PacketParser::parseReceivedMessage(const QString &data){
     QStringList params = data.split('\t');
+    int id = params[0].toInt();
     QString senderName = params[1];
-    QString text = params.mid(1).join('\t');
-    int id = 1; //будем получать айди в будущем
+    QString text = params.mid(2).join('\t');
     return QSharedPointer<Message>::create(id, text, senderName, QDateTime::currentDateTime(), false, 2);
 }
