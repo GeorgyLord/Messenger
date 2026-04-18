@@ -27,14 +27,15 @@ int main(int argc, char *argv[])
 
     // создание моделей
     CoreConnector coreConnector;
-    MessageModel messageModel;
+    MessageModel *messageModel = new MessageModel(&app);
     NetworkManager *client = new NetworkManager(&app);
 
     coreConnector.setNetworkManager(client);
+    coreConnector.setMessageModel(messageModel);
 
     // регистрация объектов в qml, чтобы стали доступен в любом qml
     engine.rootContext()->setContextProperty("coreConnector", &coreConnector);
-    engine.rootContext()->setContextProperty("messageModel", &messageModel);
+    engine.rootContext()->setContextProperty("messageModel", messageModel);
     engine.rootContext()->setContextProperty("networkManager", client);
     engine.rootContext()->setContextProperty("databaseManager", &databaseManager);
 
@@ -58,6 +59,22 @@ int main(int argc, char *argv[])
     qint32 port = 8000;
 
     client->connectToServer(host, port);
+
+
+    // ТЕСТ
+    /*
+    QTimer::singleShot(5000, client, [client]() {
+        // qDebug() << "[Main] Имитация ответа сервера через 5 секунд";
+        emit client->loginResponse(1, "logged in");
+        // messageModel->addMessage("New", "NoneName", "Me", true);
+    });
+
+    QTimer::singleShot(10000, messageModel, [messageModel]() {
+        // qDebug() << "[Main] Имитация ответа сервера через 5 секунд";
+        // emit client->loginResponse(1, "logged in");
+        messageModel->addMessage("New", "NoneName", "Me", true);
+    });
+    */
 
     return app.exec();
 }

@@ -1,6 +1,7 @@
 #include "coreconnector.h"
 #include "networkmanager.h"
 #include <QDebug>
+#include "messagemodel.h"
 
 CoreConnector::CoreConnector(QObject *parent)
     : QObject{parent}
@@ -18,6 +19,11 @@ void CoreConnector::setNetworkManager(NetworkManager *nm)
     /*connect(m_networkManager, &NetworkManager::loginFailed, this, [this](const QString &err){
         emit loginFailed(err);
     });*/
+}
+
+void CoreConnector::setMessageModel(MessageModel *mm)
+{
+    m_messageModel = mm;
 }
 
 
@@ -61,4 +67,11 @@ void CoreConnector::onLoginResponse(int userID, const QString &message) {
     emit loginSuccess();
     emit connectionStatusChanged();
     qDebug() << "[core connector] Login successful";
+}
+
+
+void CoreConnector::onMessageReceived(const QString &sender, const QString &text)
+{
+    qDebug() << "[CoreConnector] Получено новое сообщение от:" << sender << "текст:" << text;
+
 }

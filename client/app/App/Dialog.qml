@@ -237,52 +237,61 @@ Window {
       }
     }
 
-    delegate: Rectangle {
-      width: {
-        var textWidth = msgText.implicitWidth
-        var maxWidth = parent.width - 100
-        if (textWidth + 40 > maxWidth) {
-          return maxWidth
-        }
-        return Math.max(textWidth + 40, 60)
-      }
-      height: msgText.height + 30
-      color: model.isOutgoing ? "#478CFC" : "lightgray"
-      radius: 12
-      anchors.right: model.isOutgoing ? parent.right : undefined
-      anchors.left: model.isOutgoing ? undefined : parent.left
-      anchors.margins: 8
+    delegate: Item {
+      id: delegateRoot
+      width: messageList.width
+      height: bubble.height + 15
 
-      Text {
-        id: msgText
-        text: model.text
-        color: model.isOutgoing ? "white" : "black"
-        anchors.centerIn: parent
-        font.pointSize: 13
-        wrapMode: Text.WordWrap
-        width: parent.width - 24
-        maximumLineCount: 100
-        onImplicitHeightChanged: {
-          parent.height = implicitHeight + 30
-        }
-      }
+      Rectangle {
+        id: bubble
+        property bool isMe: model.sender === "Me"
 
-      Text {
-        visible: model.isOutgoing
-        text: {
-          if (model.status === 0)
-            return "..."
-          if (model.status === 1)
-            return "R"
-          return ""
+        anchors.right: isMe ? parent.right : undefined
+        anchors.left: isMe ? undefined : parent.left
+        anchors.rightMargin: 15
+        anchors.leftMargin: 15
+
+        width: {
+          var textWidth = msgText.implicitWidth
+          var maxWidth = delegateRoot.width - 100
+          if (textWidth + 40 > maxWidth) {
+            return maxWidth
+          }
+          return Math.max(textWidth + 40, 70)
         }
-        font.pixelSize: 11
-        color: "white"
-        anchors.bottom: parent.bottom
-        anchors.right: parent.right
-        anchors.rightMargin: 8
-        anchors.bottomMargin: 6
-        opacity: 0.7
+
+        height: msgText.implicitHeight + 30
+
+        color: isMe ? "#478CFC" : "lightgray"
+        radius: 12
+
+        Text {
+          id: msgText
+          text: model.text
+          color: bubble.isMe ? "white" : "black"
+          anchors.centerIn: parent
+          font.pointSize: 13
+          wrapMode: Text.WordWrap
+          width: parent.width - 24
+        }
+
+        Text {
+          visible: bubble.isMe
+          text: {
+            if (model.status === 0)
+              return "..."
+            if (model.status === 1)
+              return "R"
+            return ""
+          }
+          font.pixelSize: 11
+          color: "white"
+          anchors.bottom: parent.bottom
+          anchors.right: parent.right
+          anchors.rightMargin: 8
+          anchors.bottomMargin: 6
+          opacity: 0.7
+        }
       }
     }
   }

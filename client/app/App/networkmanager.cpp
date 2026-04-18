@@ -109,6 +109,7 @@ void NetworkManager::emitCommandSignals(const QVariant &command){
     if (command.canConvert<QSharedPointer<Message>>()) {
         QSharedPointer<Message> message = command.value<QSharedPointer<Message>>();
         emit receivedMess(message->sender, message->text);
+        // MessageModel::addMessage(message->text, message->sender, "Me", true);
     }
 }
 

@@ -3,6 +3,7 @@
 
 #include <QObject>
 class NetworkManager;
+class MessageModel;
 
 class CoreConnector : public QObject
 {
@@ -14,6 +15,7 @@ public:
     explicit CoreConnector(QObject *parent = nullptr);
 
     void setNetworkManager(NetworkManager *nm);
+    void setMessageModel(MessageModel *mm);
 
     Q_INVOKABLE void login(const QString &username, const QString &password);
     Q_INVOKABLE void logout();
@@ -35,10 +37,12 @@ private:
     QString m_lastError;
     QString m_currentUser;
     NetworkManager *m_networkManager = nullptr;
+    MessageModel *m_messageModel = nullptr;
     int m_currentUserID;
 
 private slots:
     void onLoginResponse(int userID, const QString &message);
+    void onMessageReceived(const QString &sender, const QString &text);
 
 signals:
     void loginSuccess();
