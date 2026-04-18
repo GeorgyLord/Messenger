@@ -32,6 +32,7 @@ void CoreConnector::login(const QString &username, const QString &password)
         return;
     }
     if (username.length() >= 3 && password.length() >= 8) {
+        qDebug() << "[core connector] Логин и пароль соответствуют требованиям";
         m_networkManager->sendLogin(username, password);
     }
     else {

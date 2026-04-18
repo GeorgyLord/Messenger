@@ -30,6 +30,7 @@ Window {
             fillMode: Image.PreserveAspectCrop  // Как заполнять фон
         }
         signal loginSuccess()
+        signal loginProcessed()
 
 
         Rectangle{
@@ -64,13 +65,11 @@ Window {
                     }
                 }
                 onClicked: {
-                    isExiting = false;
-                    loginSuccess()
+                    //loginSuccess()
                     if (!loginButton.isLoading) {
                         loginButton.isLoading = true;
                         coreConnector.login(nameInput.text, nameInput2.text);
                     }
-                    isExiting = true;
                 }
             }
             Rectangle{
@@ -124,16 +123,14 @@ Window {
         }
 
         Connections {
-            target: coreConnector
+            target: networkManager
 
-            function onLoginSuccess() {
-                loginButton.isLoading = false;
+            function onLoginResponse(userID, message) {
                 console.log("Успешный вход!");
-            }
-
-            function onLoginFailed(error) {
+                isExiting = false;
                 loginButton.isLoading = false;
-                console.log("Ошибка:", error);
+                showDialog();
+                isExiting = true;
             }
         }
     }
