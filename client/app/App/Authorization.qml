@@ -7,21 +7,23 @@ Window {
     height: 480*2
     visible: true
     title: qsTr("Blue bird - Регистрация")
+    signal loginSuccess()
+    signal dialogSuccess()
     Image {
         anchors.fill: parent
         source: "file:../../images/gradient_1440_1024.png"  // Абсолютный путь к файлу
         fillMode: Image.PreserveAspectCrop  // Как заполнять фон
     }
     Rectangle{
-        width: 355
-        height: 370
+        width: 352
+        height: 397
         anchors.centerIn: parent
         color: "gray"
         radius:5
     }
     Rectangle{
         width: 350
-        height: 365
+        height: 395
         anchors.centerIn: parent
         color: "whitesmoke"
         radius:5
@@ -30,6 +32,25 @@ Window {
             font.pixelSize: 30
             anchors.horizontalCenter: parent.horizontalCenter
             y: 20
+        }
+        Button{
+            hoverEnabled: false
+            height: 20
+            width: 300
+            anchors.horizontalCenter: parent.horizontalCenter
+            onClicked: {
+                loginSuccess()
+            }
+            y:370
+            background: Rectangle{
+                color:"whitesmoke"
+                Text{
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    text: "Назад"
+                    font.pointSize: 10
+                    color:"gray"
+                }
+            }
         }
     }
 

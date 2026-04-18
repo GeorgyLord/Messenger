@@ -23,9 +23,25 @@ ApplicationWindow {
         if (component.status === Component.Ready) {
             currentWindow = component.createObject(mainWindow)
             currentWindow.onLoginSuccess.connect(showDialog)
+            currentWindow.onAuthSuccess.connect(showAuth)
             currentWindow.show()
         }
     }
+
+    function showAuth() {
+            if (currentWindow) {
+                currentWindow.close()
+                currentWindow.destroy()
+            }
+
+            var component = Qt.createComponent("Authorization.qml")
+            if (component.status === Component.Ready) {
+                currentWindow = component.createObject(mainWindow)
+                currentWindow.onLoginSuccess.connect(showLogin)
+                currentWindow.onDialogSuccess.connect(showDialog)
+                currentWindow.show()
+            }
+        }
 
     function showDialog() {
         if (currentWindow) {

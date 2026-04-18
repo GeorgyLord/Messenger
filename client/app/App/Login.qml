@@ -11,11 +11,11 @@ Window {
 
         property bool isExiting: true
 
-        onClosing: {
-            if (isExiting) {
-                Qt.quit()
-            }
-        }
+        //onClosing: {
+        //    if (isExiting) {
+        //        Qt.quit()
+        //    }
+        //}
 
         Rectangle{
             width: 355
@@ -31,11 +31,11 @@ Window {
         }
         signal loginSuccess()
         signal loginProcessed()
-
+        signal authSuccess()
 
         Rectangle{
             width: 350
-            height: 300
+            height: 330
             anchors.centerIn: parent
             color: "whitesmoke"
             radius:5
@@ -71,6 +71,7 @@ Window {
                         coreConnector.login(nameInput.text, nameInput2.text);
                     }
                 }
+
             }
             Rectangle{
                 color: "gainsboro"
@@ -119,6 +120,25 @@ Window {
                 x:-50
                 y:-80
                 fillMode: Image.PreserveAspectCrop  // Как заполнять фон
+            }
+            Button{
+                hoverEnabled: false
+                height: 20
+                width: 300
+                anchors.horizontalCenter: parent.horizontalCenter
+                onClicked: {
+                    authSuccess()
+                }
+                y:290
+                background: Rectangle{
+                    color:"whitesmoke"
+                    Text{
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        text: "Нет аккаунта? нажмите сюда"
+                        font.pointSize: 10
+                        color:"gray"
+                    }
+                }
             }
         }
 
