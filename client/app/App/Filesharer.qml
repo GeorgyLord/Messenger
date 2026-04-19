@@ -6,10 +6,6 @@ Window {
     id:filasharer
     width: 1280
     height: 960
-    minimumWidth: 1280
-    maximumWidth: 1280
-    minimumHeight: 960
-    maximumHeight: 960
     visible: true
     title: qsTr("Blue bird - Файлообменник")
     signal dialogSuccess()
