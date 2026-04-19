@@ -7,10 +7,6 @@ Window {
         width: 640*2
         height: 480*2
         visible: true
-        minimumWidth: 640*2
-        maximumWidth: 640*2
-        minimumHeight: 480*2
-        maximumHeight: 480*2
         title: qsTr("Blue bird - Логин")
 
         property bool isExiting: true
