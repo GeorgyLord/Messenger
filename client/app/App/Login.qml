@@ -73,6 +73,7 @@ Window {
                     if (!loginButton.isLoading) {
                         loginButton.isLoading = true;
                         coreConnector.login(nameInput.text, nameInput2.text);
+                        loginButton.isLoading = false;
                     }
                 }
 
