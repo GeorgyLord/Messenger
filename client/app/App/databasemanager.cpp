@@ -146,3 +146,64 @@ void DatabaseManager::updatePartners() {
         qDebug() << "[DB] Список чатов обновлен:" << m_chatPartners;
     }
 }
+
+QList<DBMessage> DatabaseManager::getMessagesForContact(const QString &username)
+{
+    QList<DBMessage> list;
+    QSqlQuery query;
+    query.prepare(R"(
+        SELECT id, text, sender, recipient, timestamp, is_outgoing, status
+        FROM local_messages
+        WHERE (sender = :contact AND recipient = 'Me')
+           OR (sender = 'Me' AND recipient = :contact)
+        ORDER BY timestamp ASC
+    )");
+    query.bindValue(":contact", username);
+
+    if (query.exec()) {
+        while (query.next()) {
+            DBMessage m;
+            m.id = query.value(0).toInt();
+            m.text = query.value(1).toString();
+            m.sender = query.value(2).toString();
+            m.recipient = query.value(3).toString();
+            m.timestamp = query.value(4).toLongLong();
+            m.isOutgoing = query.value(5).toBool();
+            m.status = query.value(6).toInt();
+            list.append(m);
+        }
+    }
+    return list;
+}
+
+
+
+
+QList<DBMessage> DatabaseManager::getHistoryForContact(const QString &contactName)
+{
+    QList<DBMessage> list;
+    QSqlQuery query;
+    query.prepare(R"(
+        SELECT id, text, sender, recipient, timestamp, is_outgoing, status
+        FROM local_messages
+        WHERE (sender = :contact AND recipient = 'Me')
+           OR (sender = 'Me' AND recipient = :contact)
+        ORDER BY timestamp ASC
+    )");
+    query.bindValue(":contact", contactName);
+
+    if (query.exec()) {
+        while (query.next()) {
+            DBMessage m;
+            m.id = query.value(0).toInt();
+            m.text = query.value(1).toString();
+            m.sender = query.value(2).toString();
+            m.recipient = query.value(3).toString();
+            m.timestamp = query.value(4).toLongLong();
+            m.isOutgoing = query.value(5).toBool();
+            m.status = query.value(6).toInt();
+            list.append(m);
+        }
+    }
+    return list;
+}

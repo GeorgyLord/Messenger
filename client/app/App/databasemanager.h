@@ -35,6 +35,8 @@ public:
         return m_chatPartners;
     }
     Q_INVOKABLE void updatePartners();
+    QList<DBMessage> getMessagesForContact(const QString &username);
+    static QList<DBMessage> getHistoryForContact(const QString &contactName);
 
 signals:
     void chatPartnersChanged();

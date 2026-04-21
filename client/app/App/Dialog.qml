@@ -107,13 +107,9 @@ Window {
       }
 
       onAccepted: {
-        if (teee.text !== "") {
-          networkManager.sendMess(1, teee.text)
-          messageModel.addSentMessage(teee.text, "UserName")
-          var lastIndex = messageModel.count - 1
-          if (lastIndex >= 0) {
-            messageModel.setProperty(lastIndex, "status", 1)
-          }
+        if (teee.text !== "" && currentChatPartner !== "") {
+          networkManager.sendMess(currentChatPartner, teee.text)
+          messageModel.addSentMessage(teee.text, currentChatPartner)
           teee.text = ""
         }
       }
@@ -724,6 +720,7 @@ Window {
           anchors.fill: parent
           onClicked: {
             currentChatPartner = modelData
+            messageModel.loadMessagesForContact(modelData)
             console.log("Клик по чату: " + modelData)
           }
         }

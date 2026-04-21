@@ -55,18 +55,19 @@ void MessageModel::addMessage(const QString &text, const QString &sender, const 
 {
     qint64 currentTime = QDateTime::currentSecsSinceEpoch();
     int initialStatus = isOutgoing ? StatusSending : StatusRead;
-
     int dbId = DatabaseManager::saveMessage(text, sender, recipient, isOutgoing, initialStatus, currentTime);
+    bool isRelevant = (isOutgoing && recipient == m_activeContact) || (!isOutgoing && sender == m_activeContact);
 
-    Message msg;
-    msg.dbId = dbId;
-    msg.text = text;
-    msg.sender = sender;
-    msg.timestamp = QDateTime::fromSecsSinceEpoch(currentTime);
-    msg.isOutgoing = isOutgoing;
-    msg.status = initialStatus;
-
-    appendMessage(msg);
+    if (isRelevant) {
+        Message msg;
+        msg.dbId = dbId;
+        msg.text = text;
+        msg.sender = sender;
+        msg.timestamp = QDateTime::fromSecsSinceEpoch(currentTime);
+        msg.isOutgoing = isOutgoing;
+        msg.status = initialStatus;
+        appendMessage(msg);
+    }
 }
 
 void MessageModel::addReceivedMessage(const QString &text, const QString &sender)
@@ -137,4 +138,30 @@ void MessageModel::appendMessage(Message &message)
     endInsertRows();
     emit countChanged();
     emit newMessageAdded(m_messages.size() - 1);
+}
+
+
+void MessageModel::loadMessagesForContact(const QString &contactName)
+{
+    m_activeContact = contactName;
+
+    beginResetModel();
+    m_messages.clear();
+
+    QList<DBMessage> dbHistory = DatabaseManager::getHistoryForContact(contactName);
+
+    for(const DBMessage &dbMsg : dbHistory) {
+        Message msg;
+        msg.dbId = dbMsg.id;
+        msg.text = dbMsg.text;
+        msg.sender = dbMsg.sender;
+        msg.timestamp = QDateTime::fromSecsSinceEpoch(dbMsg.timestamp);
+        msg.isOutgoing = dbMsg.isOutgoing;
+        msg.status = dbMsg.status;
+        m_messages.append(msg);
+    }
+
+    endResetModel();
+    emit countChanged();
+    qDebug() << "[MM] Обнокление списка сообщений";
 }

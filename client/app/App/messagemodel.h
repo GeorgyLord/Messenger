@@ -55,6 +55,8 @@ public:
     Q_INVOKABLE void loadHistory();
 
     Q_INVOKABLE void setStatus(int index, int status);
+
+    Q_INVOKABLE void loadMessagesForContact(const QString &contactName);
 signals:
     void countChanged();
     void newMessageAdded(int index);
@@ -64,6 +66,8 @@ private:
 
     QString formatTime(const QDateTime &time) const;
     void appendMessage(Message &message);
+
+    QString m_activeContact;
 };
 
 Q_DECLARE_METATYPE(Message)
