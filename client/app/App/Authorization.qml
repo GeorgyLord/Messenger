@@ -64,7 +64,7 @@ Window {
             radius:5
             Text{
                 color:"white"
-                text:"Авторизоваться"
+                text:"Зарегистрироваться"
                 anchors.centerIn: parent
                 font.pixelSize: 20
             }
