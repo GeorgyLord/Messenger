@@ -14,26 +14,6 @@ Window {
   signal fileSuccess
   property bool isExiting: true
 
-  //onClosing: {
-  //    if (isExiting) {
-  //        Qt.quit()
-  //    }
-  //}
-
-  /*
-  ListModel {
-    id: messageModel
-
-    function addSentMessage(text, userName) {
-      append({
-               "text": text,
-               "isOutgoing": true,
-               "status": 0,
-               "userName": userName
-             })
-    }
-  }
-  */
   // Имя текущего собеседника
   property string currentChatPartner: ""
 
@@ -79,102 +59,137 @@ Window {
   Image {
     x: 290
     y: 50
-    height: parent.height - 240
+    height: parent.height - 101
     width: parent.width - 290
     source: "file:../../images/fon2.jpg"
     fillMode: Image.PreserveAspectCrop
   }
 
-  Rectangle {
-    id: inputContainer
-    color: "gainsboro"
-    radius: 5
-    width: parent.width - 430
-    height: 40
-    x: 350
-    y: parent.height - 100
+  Row {
+    id: inputRow
+    x: 310
+    y: parent.height - 46
+    spacing: 8
 
-    TextField {
-      id: teee
-      placeholderText: "Text there"
-      anchors.fill: parent
-      anchors.leftMargin: 10
-      anchors.rightMargin: 10
-      color: "black"
-      font.pixelSize: 16
-      background: Rectangle {
-        color: "transparent"
+    Rectangle {
+      width: 40
+      height: 40
+      radius: 20
+      color: "#e0e0e0"
+
+      Image {
+        anchors.centerIn: parent
+        width: 24
+        height: 24
+        source: "file:../../images/attach_file.png"
+        fillMode: Image.PreserveAspectFit
+        opacity: 0.7
       }
 
-      onAccepted: {
-        if (teee.text !== "" && currentChatPartner !== "") {
-          networkManager.sendMess(currentChatPartner, teee.text)
-          messageModel.addSentMessage(teee.text, currentChatPartner)
-          teee.text = ""
+      MouseArea {
+        anchors.fill: parent
+        onClicked: {
+          console.log("Прикрепление файла")
+        }
+      }
+    }
+
+    Rectangle {
+      id: inputContainer
+      color: "gainsboro"
+      radius: 5
+      width: parent.parent.width - 430 - 48
+      height: 40
+
+      TextField {
+        id: teee
+        placeholderText: "Text there"
+        anchors.fill: parent
+        anchors.leftMargin: 10
+        anchors.rightMargin: 10
+        color: "black"
+        font.pixelSize: 16
+        background: Rectangle {
+          color: "transparent"
+        }
+
+        onAccepted: {
+          if (teee.text !== "" && currentChatPartner !== "") {
+            networkManager.sendMess(currentChatPartner, teee.text)
+            messageModel.addSentMessage(teee.text, currentChatPartner)
+            teee.text = ""
+          }
+        }
+      }
+    }
+
+    Rectangle {
+      width: 40
+      height: 40
+      radius: 20
+      color: "#478CFC"
+
+      Text {
+        anchors.centerIn: parent
+        //source:
+        font.pixelSize: 20
+        color: "white"
+      }
+
+      MouseArea {
+        anchors.fill: parent
+        onClicked: {
+          if (teee.text !== "") {
+            networkManager.sendMess(1, teee.text)
+            messageModel.addSentMessage(teee.text, "UserName")
+            teee.text = ""
+          }
         }
       }
     }
   }
 
   Button {
-      id: menuButton
-      x: parent.width - 40
-      y: 10
-      width: 30
-      height: 30
-      flat: true
-
-      contentItem: Text {
-          text: "⋮"
-          font.pixelSize: 24
-          color: "dimgray"
-          horizontalAlignment: Text.AlignHCenter
-          verticalAlignment: Text.AlignVCenter
-      }
-
-      background: Rectangle {
-          color: menuButton.hovered ? "#eeeeee" : "transparent"
-          radius: 15
-      }
-
-      onClicked: optionsMenu.open()
-  }
-
-  // выпадающее окно для настройки чата
-  Menu {
-      id: optionsMenu
-      x: menuButton.x - width + menuButton.width
-      y: menuButton.y + menuButton.height
-
-      MenuItem {
-          text: "Очистить чат"
-          contentItem: Text {
-              text: parent.text
-              color: "red"
-              font.pixelSize: 14
-              leftPadding: 10
-          }
-
-          onTriggered: {
-            databaseManager.deleteMessagesBySender("Me")
-            messageModel.clear()
-          }
-      }
-  }
-
-  Image {
-    x: 310
-    y: parent.height - 95
-    height: 30
+    id: menuButton
+    x: parent.width - 40
+    y: 10
     width: 30
-    source: "file:../../images/attach_file.png"
-    fillMode: Image.PreserveAspectCrop
-    opacity: 0.7
+    height: 30
+    flat: true
 
-    MouseArea {
-      anchors.fill: parent
-      onClicked: {
-        console.log("Прикрепление файла")
+    contentItem: Text {
+      text: "⋮"
+      font.pixelSize: 24
+      color: "dimgray"
+      horizontalAlignment: Text.AlignHCenter
+      verticalAlignment: Text.AlignVCenter
+    }
+
+    background: Rectangle {
+      color: menuButton.hovered ? "#eeeeee" : "transparent"
+      radius: 15
+    }
+
+    onClicked: optionsMenu.open()
+  }
+
+  Menu {
+    id: optionsMenu
+    x: menuButton.x - width + menuButton.width
+    y: menuButton.y + menuButton.height
+
+    MenuItem {
+      text: "Очистить чат"
+      contentItem: Text {
+        text: parent.text
+        color: "red"
+        font.pixelSize: 14
+        leftPadding: 10
+      }
+
+      onTriggered: {
+        databaseManager.deleteMessagesBySender("Me")
+        messageModel.clear()
       }
     }
   }
@@ -290,39 +305,6 @@ Window {
     }
   }
 
-  Button {
-    x: parent.width - 50
-    y: parent.height - 95
-    height: 30
-    width: 30
-    property var saved_messages: []
-
-    background: Rectangle {
-      color: "#478CFC"
-      radius: 15
-
-      Text {
-        anchors.centerIn: parent
-        font.pixelSize: 16
-        color: "white"
-      }
-    }
-
-    onClicked: {
-      if (teee.text !== "") {
-        networkManager.sendMess(1, teee.text)
-        messageModel.addSentMessage(teee.text, "UserName")
-        var lastIndex = messageModel.count - 1
-        /*
-        if (lastIndex >= 0) {
-          messageModel.setProperty(lastIndex, "status", 1)
-        }*/
-        teee.text = ""
-      }
-      saved_messages.push(teee.text)
-    }
-  }
-
   Rectangle {
     color: "gainsboro"
     radius: 20
@@ -360,8 +342,6 @@ Window {
     radius: 15
   }
 
-
-
   Button {
     x: 0
     y: 133
@@ -384,39 +364,14 @@ Window {
 
   Button {
     x: 0
-    y: parent.height - 180
+    y: parent.height - 320
     width: 290
     height: 80
+    z: 2
     onClicked: {
-      isExiting = false;
+      isExiting = false
       fileSuccess()
-      isExiting = true;
-    }
-    Rectangle {
-      x: 0
-      y: 0
-      height: 1
-      width: 290
-      color: "dimgray"
-    }
-    Rectangle {
-      x: 0
-      y: 79
-      height: 1
-      width: 290
-      color: "dimgray"
-    }
-  }
-
-  Button {
-    x: 0
-    y: parent.height - 100
-    width: 290
-    height: 80
-    onClicked: {
-      isExiting = false;
-      settingsSuccess()
-      isExiting = true;
+      isExiting = true
     }
     Rectangle {
       x: 0
@@ -438,32 +393,63 @@ Window {
     text: "Передача файлов"
     font.pixelSize: 20
     x: 50
-    y: parent.height - 155
+    y: parent.height - 295
+    z: 2
+  }
+
+  Image {
+    x: 20
+    y: parent.height - 290
+    height: 20
+    width: 20
+    source: "file:../../images/swap_horiz.png"
+    fillMode: Image.PreserveAspectCrop
+    z: 2
+  }
+
+  Button {
+    x: 0
+    y: parent.height - 240
+    width: 290
+    height: 80
+    z: 2
+    onClicked: {
+      isExiting = false
+      settingsSuccess()
+      isExiting = true
+    }
+    Rectangle {
+      x: 0
+      y: 0
+      height: 1
+      width: 290
+      color: "dimgray"
+    }
+    Rectangle {
+      x: 0
+      y: 79
+      height: 1
+      width: 290
+      color: "dimgray"
+    }
   }
 
   Text {
     text: "Настройки"
     font.pixelSize: 20
     x: 50
-    y: parent.height - 75
+    y: parent.height - 215
+    z: 2
   }
 
   Image {
     x: 20
-    y: parent.height - 150
-    height: 20
-    width: 20
-    source: "file:../../images/swap_horiz.png"
-    fillMode: Image.PreserveAspectCrop
-  }
-
-  Image {
-    x: 20
-    y: parent.height - 70
+    y: parent.height - 210
     height: 20
     width: 20
     source: "file:../../images/Settings.png"
     fillMode: Image.PreserveAspectCrop
+    z: 2
   }
 
   Window {
@@ -678,6 +664,7 @@ Window {
       }
     }
   }
+
   ListView {
     id: chatList
     x: 0
@@ -698,8 +685,11 @@ Window {
 
         Rectangle {
           id: av
-          x: 10; anchors.verticalCenter: parent.verticalCenter
-          width: 40; height: 40; radius: 20
+          x: 10
+          anchors.verticalCenter: parent.verticalCenter
+          width: 40
+          height: 40
+          radius: 20
           color: "blue"
           Text {
             anchors.centerIn: parent
