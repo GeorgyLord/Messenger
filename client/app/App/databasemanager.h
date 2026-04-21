@@ -22,6 +22,7 @@ struct DBMessage {
 class DatabaseManager : public QObject
 {
     Q_OBJECT
+    Q_PROPERTY(QStringList chatPartners READ getChatPartnersList NOTIFY chatPartnersChanged)
 public:
     explicit DatabaseManager(QObject *parent = nullptr) : QObject(parent) {}
     static bool initialize(const QString &dbPath = "client.db");
@@ -30,9 +31,16 @@ public:
     static QList<DBMessage> getHistory();
     static bool updateMessageStatus(int msgId, int newStatus);
     Q_INVOKABLE static bool deleteMessagesBySender(const QString &senderName);
+    QStringList getChatPartnersList() {
+        return m_chatPartners;
+    }
+    Q_INVOKABLE void updatePartners();
 
+signals:
+    void chatPartnersChanged();
 
 private:
+    QStringList m_chatPartners;
     //DatabaseManager() = default;
 };
 

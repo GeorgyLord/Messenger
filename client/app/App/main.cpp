@@ -13,14 +13,9 @@
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
-    DatabaseManager databaseManager;
 
     qRegisterMetaType<Message>();
     qRegisterMetaType<QSharedPointer<Message>>();
-
-    if (!databaseManager.initialize()) {
-        qWarning() << "Failed to initialize database!";
-    }
 
     QQmlApplicationEngine engine;
 
@@ -29,6 +24,11 @@ int main(int argc, char *argv[])
     CoreConnector coreConnector;
     MessageModel *messageModel = new MessageModel(&app);
     NetworkManager *client = new NetworkManager(&app);
+    DatabaseManager *databaseManager = new DatabaseManager(&app);
+
+    if (!databaseManager->initialize()) {
+        qWarning() << "Failed to initialize database!";
+    }
 
     coreConnector.setNetworkManager(client);
     coreConnector.setMessageModel(messageModel);
@@ -37,7 +37,7 @@ int main(int argc, char *argv[])
     engine.rootContext()->setContextProperty("coreConnector", &coreConnector);
     engine.rootContext()->setContextProperty("messageModel", messageModel);
     engine.rootContext()->setContextProperty("networkManager", client);
-    engine.rootContext()->setContextProperty("databaseManager", &databaseManager);
+    engine.rootContext()->setContextProperty("databaseManager", databaseManager);
 
 
     QObject::connect(
@@ -61,6 +61,9 @@ int main(int argc, char *argv[])
     client->connectToServer(host, port);
 
 
+    emit client->loginResponse(1, "logged in");
+    databaseManager->updatePartners();
+    qDebug() << databaseManager->getChatPartnersList();
     // ТЕСТ
     /*
     QTimer::singleShot(5000, client, [client]() {

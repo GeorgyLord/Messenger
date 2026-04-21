@@ -120,3 +120,29 @@ bool DatabaseManager::deleteMessagesBySender(const QString &userName)
     }
     return true;
 }
+
+
+void DatabaseManager::updatePartners() {
+    QStringList partners;
+    QSqlQuery query;
+
+    QString sql = R"(
+        SELECT DISTINCT contact FROM (
+            SELECT recipient AS contact FROM local_messages WHERE recipient != 'Me'
+            UNION
+            SELECT sender AS contact FROM local_messages WHERE sender != 'Me'
+        ) WHERE contact IS NOT NULL ORDER BY contact COLLATE NOCASE
+    )";
+
+    if (query.exec(sql)) {
+        while (query.next()) {
+            partners.append(query.value(0).toString());
+        }
+    }
+
+    if (m_chatPartners != partners) {
+        m_chatPartners = partners;
+        emit chatPartnersChanged();
+        qDebug() << "[DB] Список чатов обновлен:" << m_chatPartners;
+    }
+}

@@ -34,6 +34,8 @@ Window {
     }
   }
   */
+  // Имя текущего собеседника
+  property string currentChatPartner: ""
 
   Text {
     text: "PTP MESSENGER          +"
@@ -65,8 +67,9 @@ Window {
     height: 40
     width: 40
     radius: 30
+    visible: currentChatPartner !== ""
     Text {
-      text: "НН"
+      text: currentChatPartner.substring(0, 2).toUpperCase()
       anchors.centerIn: parent
       font.pixelSize: 15
       color: "white"
@@ -360,6 +363,8 @@ Window {
     color: "black"
     radius: 15
   }
+
+
 
   Button {
     x: 0
@@ -674,6 +679,54 @@ Window {
         anchors.centerIn: parent
         font.pixelSize: 11
         color: "#999999"
+      }
+    }
+  }
+  ListView {
+    id: chatList
+    x: 0
+    y: 185
+    width: 289
+    height: parent.height - 185 - 180
+    clip: true
+    model: databaseManager.chatPartners
+
+    delegate: Item {
+      width: 289
+      height: 70
+      Rectangle {
+        anchors.fill: parent
+        color: currentChatPartner === modelData ? "#eeeeee" : "white"
+        border.color: "black"
+        border.width: 1
+
+        Rectangle {
+          id: av
+          x: 10; anchors.verticalCenter: parent.verticalCenter
+          width: 40; height: 40; radius: 20
+          color: "blue"
+          Text {
+            anchors.centerIn: parent
+            text: modelData ? modelData.charAt(0).toUpperCase() : "?"
+            color: "white"
+          }
+        }
+
+        Text {
+          text: modelData
+          x: 60
+          anchors.verticalCenter: parent.verticalCenter
+          font.pixelSize: 18
+          color: "black"
+        }
+
+        MouseArea {
+          anchors.fill: parent
+          onClicked: {
+            currentChatPartner = modelData
+            console.log("Клик по чату: " + modelData)
+          }
+        }
       }
     }
   }
