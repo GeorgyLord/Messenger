@@ -41,6 +41,7 @@ Window {
   }
 
   Rectangle {
+    id: chatAvatar
     x: 315
     y: 5
     color: "#3A76F0"
@@ -55,6 +56,18 @@ Window {
       color: "white"
     }
   }
+
+  Text {
+      id: chatPartnerName
+      text: currentChatPartner
+      anchors.left: chatAvatar.right
+      anchors.leftMargin: 12
+      anchors.verticalCenter: chatAvatar.verticalCenter
+      font.pixelSize: 18
+      font.weight: Font.Medium
+      color: "#333333"
+      visible: currentChatPartner !== ""
+    }
 
   Image {
     x: 290
@@ -642,9 +655,10 @@ Window {
 
       onClicked: {
         if (findMe.text !== "") {
-          console.log("Добавлен пользователь:", findMe.text)
-          newUser.visible = false
-          findMe.text = ""
+          console.log("[Dialog.qml] Поиск пользователя");
+          networkManager.sendFindUser(findMe.text);
+          // newUser.visible = false
+          // findMe.text = ""
         }
       }
     }
