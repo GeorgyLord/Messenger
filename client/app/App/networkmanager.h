@@ -37,6 +37,7 @@ signals:
     void historyResponse(int code, const QString &message, const QList<Message> &messages);
     void errorResponse(int code, const QString &message);
     void receivedMess(const QString &senderName, const QString &text);
+    void findUserResponse(const QList<int> uid);
     void waitingResponseTimeout();
 
 private slots:
