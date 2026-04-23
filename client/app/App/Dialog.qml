@@ -70,18 +70,18 @@ Window {
     }
 
   Image {
-    x: 290
-    y: 50
-    height: parent.height - 101
-    width: parent.width - 290
-    source: "file:../../images/fon2.jpg"
-    fillMode: Image.PreserveAspectCrop
+      x:290
+      y:50
+      height: 670
+      width: 1000
+      source: "file:../../images/fon2.jpg"  // Абсолютный путь к файлу
+      fillMode: Image.PreserveAspectCrop  // Как заполнять фон
   }
 
   Row {
     id: inputRow
     x: 310
-    y: parent.height - 46
+    y: parent.height - 106
     spacing: 8
 
     Rectangle {
@@ -141,7 +141,11 @@ Window {
       height: 40
       radius: 20
       color: "#478CFC"
-
+      Image {
+          anchors.fill: parent
+          source: "file:../../images/Group 1.png"  // Абсолютный путь к файлу
+          fillMode: Image.PreserveAspectCrop  // Как заполнять фон
+      }
       Text {
         anchors.centerIn: parent
         //source:
@@ -151,6 +155,8 @@ Window {
 
       MouseArea {
         anchors.fill: parent
+        hoverEnabled: true
+        cursorShape: Qt.PointingHandCursor
         onClicked: {
           if (teee.text !== "") {
             networkManager.sendMess(1, teee.text)
@@ -376,15 +382,19 @@ Window {
   }
 
   Button {
-    x: 0
-    y: parent.height - 320
+    x:0
+    y:640
     width: 290
     height: 80
     z: 2
-    onClicked: {
-      isExiting = false
-      fileSuccess()
-      isExiting = true
+    MouseArea {
+        anchors.fill: parent
+        cursorShape: Qt.PointingHandCursor
+        onClicked:{
+            isExiting = false
+            fileSuccess()
+            isExiting = true
+        }
     }
     Rectangle {
       x: 0
@@ -400,70 +410,75 @@ Window {
       width: 290
       color: "dimgray"
     }
-  }
-
-  Text {
-    text: "Передача файлов"
-    font.pixelSize: 20
-    x: 50
-    y: parent.height - 295
-    z: 2
-  }
-
-  Image {
-    x: 20
-    y: parent.height - 290
-    height: 20
-    width: 20
-    source: "file:../../images/swap_horiz.png"
-    fillMode: Image.PreserveAspectCrop
-    z: 2
-  }
-
-  Button {
-    x: 0
-    y: parent.height - 240
-    width: 290
-    height: 80
-    z: 2
-    onClicked: {
-      isExiting = false
-      settingsSuccess()
-      isExiting = true
+    Text {
+      text: "Передача файлов"
+      font.pixelSize: 20
+      anchors.verticalCenter: parent.verticalCenter
+      x:50
     }
-    Rectangle {
-      x: 0
-      y: 0
-      height: 1
-      width: 290
-      color: "dimgray"
-    }
-    Rectangle {
-      x: 0
-      y: 79
-      height: 1
-      width: 290
-      color: "dimgray"
+    Image {
+      x: 20
+      anchors.verticalCenter: parent.verticalCenter
+      height: 20
+      width: 20
+      source: "file:../../images/swap_horiz.png"
+      fillMode: Image.PreserveAspectCrop
     }
   }
 
-  Text {
-    text: "Настройки"
-    font.pixelSize: 20
-    x: 50
-    y: parent.height - 215
-    z: 2
+
+
+
+
+  Button{
+      x:0
+      y:720
+      width:290
+      height:80
+      MouseArea {
+          anchors.fill: parent
+          hoverEnabled: true
+          cursorShape: Qt.PointingHandCursor
+          onClicked:{
+              isExiting=false
+              settingsSuccess()
+              isExiting=true
+          }
+      }
+      Rectangle{
+          x:0
+          y:0
+          height: 1
+          width: 290
+          color:"dimgray"
+      }
+      Rectangle{
+          x:0
+          y:79
+          height: 1
+          width: 290
+          color:"dimgray"
+      }
+      Text {
+        text: "Настройки"
+        font.pixelSize: 20
+        anchors.verticalCenter: parent.verticalCenter
+        x:50
+      }
+      Image {
+        x: 20
+        anchors.verticalCenter: parent.verticalCenter
+        height: 20
+        width: 20
+        source: "file:../../images/Settings.png"
+        fillMode: Image.PreserveAspectCrop
+        z: 2
+      }
   }
 
-  Image {
-    x: 20
-    y: parent.height - 210
-    height: 20
-    width: 20
-    source: "file:../../images/Settings.png"
-    fillMode: Image.PreserveAspectCrop
-    z: 2
-  }
+
+
+
 
   Window {
     id: newUser
