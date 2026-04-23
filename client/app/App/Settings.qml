@@ -38,55 +38,69 @@ Window {
         color:"dimgray"
     }
     Button{
-        x:0
-        y:640
-        width:290
-        height:80
-        onClicked:{
-            isExiting = false;
-            fileSuccess()
-            isExiting = true;
-        }
-        Rectangle{
             x:0
-            y:0
-            height: 1
-            width: 290
-            color:"dimgray"
+            y:640
+            width:290
+            height:80
+            MouseArea {
+                anchors.fill: parent
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+                onClicked:{
+                    isExiting = false;
+                    fileSuccess()
+                    isExiting = true;
+                }
+            }
+            Rectangle{
+                x:0
+                y:0
+                height: 1
+                width: 290
+                color:"dimgray"
+            }
+            Rectangle{
+                x:0
+                y:79
+                height: 1
+                width: 290
+                color:"dimgray"
+            }
         }
-        Rectangle{
-            x:0
-            y:79
-            height: 1
-            width: 290
-            color:"dimgray"
-        }
-    }
     Button{
-        x:0
-        y:720
-        width:290
-        height:80
-        onClicked:{
-            isExiting = false;
-            dialogSuccess()
-            isExiting = true;
-        }
-        Rectangle{
             x:0
-            y:0
-            height: 1
-            width: 290
-            color:"dimgray"
+            y:720
+            width:290
+            height:80
+            MouseArea {
+                anchors.fill: parent
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+                onClicked:{
+                    isExiting = false;
+                    dialogSuccess()
+                    isExiting = true;
+                }
+            }
+            Image {
+                source: "file:../../images/gradient_1440_1024.png"
+                anchors.fill: parent
+            }
+            Rectangle{
+                x:0
+                y:0
+                height: 1
+                width: 290
+                color:"dimgray"
+            }
+            Rectangle{
+                x:0
+                y:79
+                height: 1
+                width: 290
+                color:"dimgray"
+            }
         }
-        Rectangle{
-            x:0
-            y:79
-            height: 1
-            width: 290
-            color:"dimgray"
-        }
-    }
     Rectangle{
         x:0
         y:720
@@ -95,7 +109,7 @@ Window {
         color:"dimgray"
     }
     Text{
-        text:"Настройки"
+        text:"Чат"
         font.pixelSize: 20
         x:50
         y:745
@@ -127,7 +141,7 @@ Window {
         y:750
         height: 20
         width: 20
-        source: "file:../../images/Settings.png"  // Абсолютный путь к файлу
+        source: "file:../../images/4644327-200.png"  // Абсолютный путь к файлу
         fillMode: Image.PreserveAspectCrop  // Как заполнять фон
     }
     Rectangle{
