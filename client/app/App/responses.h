@@ -4,6 +4,14 @@
 #include <QString>
 #include <messagemodel.h>
 
+struct User{
+    int uid;
+    QString username;
+    QString description;
+    User() = default;
+    User(int uid, QString username, QString description): uid(uid), username(username), description(description) {}
+};
+
 struct Response
 {
 public:
@@ -55,6 +63,11 @@ struct FileDelResponse : public Response {
 struct HistoryResponse : public Response {
     QList<Message> messages;
     HistoryResponse() : Response(false, 226, "List of messages has been received") {}
+};
+
+struct FindUserResponse : public Response {
+    QList<User> users;
+    FindUserResponse() : Response(false, 226, "List of users has been received") {}
 };
 
 struct ErrorResponse : public Response {

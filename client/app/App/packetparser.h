@@ -21,6 +21,7 @@ public:
     static QSharedPointer<FileShareResponse> parseFileShare(const QString& message);
     static QSharedPointer<FileDelResponse> parseFileDel(const QString& message);
     static QSharedPointer<HistoryResponse> parseHistory(const QStringList& data);
+    static QSharedPointer<FindUserResponse> parseFindUser(const QStringList& data);
     static QVariant parseReceivedCommand(const QByteArray& data);
     static QSharedPointer<Message> parseReceivedMessage(const QString& data);
 };
