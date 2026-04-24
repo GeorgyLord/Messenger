@@ -4,6 +4,7 @@
 #include <QDateTime>
 #include <QList>
 #include <QAbstractListModel>
+#include "databasemanager.h"
 
 struct Message {
     int dbId;
@@ -40,13 +41,13 @@ public:
     };
     Q_ENUM(MessageStatus)
 
-    explicit MessageModel(QObject *parent = nullptr);
+    explicit MessageModel(DatabaseManager *db, QObject *parent = nullptr);
 
     int rowCount(const QModelIndex &parent = QModelIndex()) const override;
     QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
     QHash<int, QByteArray> roleNames() const override;
 
-    Q_INVOKABLE void addMessage(const QString &text, const QString &sender, const QString &recipient, bool isOutgoing);
+    Q_INVOKABLE void addMessage(const QString &text, const QString &sender, const QString &recipient);
     Q_INVOKABLE void addReceivedMessage(const QString &text, const QString &sender);
     Q_INVOKABLE void addSentMessage(const QString &text, const QString &recipient);
 
@@ -62,6 +63,7 @@ signals:
     void newMessageAdded(int index);
 
 private:
+    DatabaseManager *m_db;
     QList<Message> m_messages;
 
     QString formatTime(const QDateTime &time) const;

@@ -34,43 +34,117 @@ bool DatabaseManager::createTables()
     QString createMsgTable = R"(
         CREATE TABLE IF NOT EXISTS local_messages (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id_chat INTEGER,
             text TEXT,
             sender TEXT,
             recipient TEXT,
             timestamp INTEGER,
-            is_outgoing INTEGER,
             status INTEGER
         )
     )";
 
+    QString createChatsTable = R"(
+        CREATE TABLE IF NOT EXISTS local_chats (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            partner TEXT,
+            last_message TEXT,
+            timestamp INTEGER
+        )
+    )";
+
     if (!query.exec(createMsgTable)) {
-        qDebug() << "DatabaseManager: Ошибка создания таблицы local_messages:" << query.lastError().text();
+        qDebug() << "[DatabaseManager] Ошибка создания таблицы local_messages:" << query.lastError().text();
+        return false;
+    }
+    if (!query.exec(createChatsTable)) {
+        qDebug() << "[DatabaseManager] Ошибка создания таблицы local_chats:" << query.lastError().text();
         return false;
     }
 
     return true;
 }
 
-int DatabaseManager::saveMessage(const QString &text, const QString &sender, const QString &recipient, bool isOutgoing, int status, qint64 time)
+
+int DatabaseManager::getChatIdByPartner(const QString &partnerName) {
+    QSqlQuery query;
+    query.prepare("SELECT id FROM local_chats WHERE partner = :p");
+    query.bindValue(":p", partnerName);
+    if (query.exec() && query.next()) {
+        return query.value(0).toInt();
+    }
+    return -1;
+}
+
+bool DatabaseManager::createChat(const QString &partnerName)
+{
+    qDebug() << "[DB] Начинаем создание чата";
+    if (partnerName.isEmpty() || partnerName == "Me") {
+        qDebug() << "[DB] Ошибка: Неверное имя партнера для создания чата";
+        return false;
+    }
+
+    QSqlQuery query;
+    query.prepare("INSERT OR IGNORE INTO local_chats (partner, last_message, timestamp) "
+                  "VALUES (:partner, :last_msg, :time)");
+
+    query.bindValue(":partner", partnerName);
+    query.bindValue(":last_msg", "Чат создан");
+    query.bindValue(":time", QDateTime::currentSecsSinceEpoch());
+
+    if (!query.exec()) {
+        qDebug() << "DatabaseManager: Ошибка при создании чата:" << query.lastError().text();
+        return false;
+    }
+
+    if (query.numRowsAffected() > 0) {
+        qDebug() << "[DB] Создан новый чат с:" << partnerName;
+        updatePartners();
+    } else {
+        qDebug() << "[DB] Чат с" << partnerName << "уже существует.";
+    }
+
+    return true;
+}
+
+
+int DatabaseManager::saveMessage(const QString &text, const QString &sender, const QString &recipient, int status, qint64 time)
 {
     qDebug() << "[DB] Сохранение сообщения от" << sender << ":" << text;
 
-    QSqlQuery query;
-    query.prepare("INSERT INTO local_messages (text, sender, recipient, timestamp, is_outgoing, status) "
-                  "VALUES (:text, :sender, :recipient, :time, :is_outgoing, :status)");
+    QString partner = (sender == "Me") ? recipient : sender;
+    int chatId = getChatIdByPartner(partner);
+    if (chatId == -1) {
+        qDebug() << "[DB] Чат не найден, создаем новый для:" << partner;
+        if (createChat(partner)) {
+            chatId = getChatIdByPartner(partner);
+        } else {
+            return -1;
+        }
+    }
 
+    QSqlQuery query;
+    query.prepare("INSERT INTO local_messages (id_chat, text, sender, recipient, timestamp, status) "
+                  "VALUES (:id_chat, :text, :sender, :recipient, :time, :status)");
+    query.bindValue(":id_chat", chatId);
     query.bindValue(":text", text);
     query.bindValue(":sender", sender);
     query.bindValue(":recipient", recipient);
     query.bindValue(":time", time);
-    query.bindValue(":is_outgoing", isOutgoing ? 1 : 0);
     query.bindValue(":status", status);
 
-    if (!query.exec()) {
-        qDebug() << "DatabaseManager: Ошибка сохранения сообщения:" << query.lastError().text();
-        return -1;
+    if (query.exec()) {
+        QSqlQuery chatUpdate;
+        chatUpdate.prepare("UPDATE local_chats SET last_message = :m, timestamp = :t WHERE id = :id");
+        chatUpdate.bindValue(":m", text);
+        chatUpdate.bindValue(":t", time);
+        chatUpdate.bindValue(":id", chatId);
+        chatUpdate.exec();
+
+        updatePartners();
+        return query.lastInsertId().toInt();
     }
-    return query.lastInsertId().toInt();
+    qDebug() << "43290rtu290tr8342095";
+    return -1;
 }
 
 QList<DBMessage> DatabaseManager::getHistory()
@@ -78,7 +152,7 @@ QList<DBMessage> DatabaseManager::getHistory()
     qDebug() << "[DB] Загрузка истории сообщений...";
 
     QList<DBMessage> list;
-    QSqlQuery query("SELECT id, text, sender, recipient, timestamp, is_outgoing, status FROM local_messages ORDER BY timestamp ASC");
+    QSqlQuery query("SELECT id, text, sender, recipient, timestamp, status FROM local_messages ORDER BY timestamp ASC");
 
     while (query.next()) {
         DBMessage m;
@@ -87,8 +161,7 @@ QList<DBMessage> DatabaseManager::getHistory()
         m.sender = query.value(2).toString();
         m.recipient = query.value(3).toString();
         m.timestamp = query.value(4).toLongLong();
-        m.isOutgoing = query.value(5).toBool();
-        m.status = query.value(6).toInt();
+        m.status = query.value(5).toInt();
         list.append(m);
     }
     return list;
@@ -125,14 +198,7 @@ bool DatabaseManager::deleteMessagesBySender(const QString &userName)
 void DatabaseManager::updatePartners() {
     QStringList partners;
     QSqlQuery query;
-
-    QString sql = R"(
-        SELECT DISTINCT contact FROM (
-            SELECT recipient AS contact FROM local_messages WHERE recipient != 'Me'
-            UNION
-            SELECT sender AS contact FROM local_messages WHERE sender != 'Me'
-        ) WHERE contact IS NOT NULL ORDER BY contact COLLATE NOCASE
-    )";
+    QString sql = "SELECT partner FROM local_chats ORDER BY timestamp DESC";
 
     if (query.exec(sql)) {
         while (query.next()) {
@@ -143,7 +209,7 @@ void DatabaseManager::updatePartners() {
     if (m_chatPartners != partners) {
         m_chatPartners = partners;
         emit chatPartnersChanged();
-        qDebug() << "[DB] Список чатов обновлен:" << m_chatPartners;
+        qDebug() << "[DB] Список чатов обновлен";
     }
 }
 
@@ -152,7 +218,7 @@ QList<DBMessage> DatabaseManager::getMessagesForContact(const QString &username)
     QList<DBMessage> list;
     QSqlQuery query;
     query.prepare(R"(
-        SELECT id, text, sender, recipient, timestamp, is_outgoing, status
+        SELECT id, text, sender, recipient, timestamp, status
         FROM local_messages
         WHERE (sender = :contact AND recipient = 'Me')
            OR (sender = 'Me' AND recipient = :contact)
@@ -177,14 +243,12 @@ QList<DBMessage> DatabaseManager::getMessagesForContact(const QString &username)
 }
 
 
-
-
 QList<DBMessage> DatabaseManager::getHistoryForContact(const QString &contactName)
 {
     QList<DBMessage> list;
     QSqlQuery query;
     query.prepare(R"(
-        SELECT id, text, sender, recipient, timestamp, is_outgoing, status
+        SELECT id, text, sender, recipient, timestamp, status
         FROM local_messages
         WHERE (sender = :contact AND recipient = 'Me')
            OR (sender = 'Me' AND recipient = :contact)

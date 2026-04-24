@@ -22,13 +22,13 @@ int main(int argc, char *argv[])
 
     // создание моделей
     CoreConnector coreConnector;
-    MessageModel *messageModel = new MessageModel(&app);
     NetworkManager *client = new NetworkManager(&app);
     DatabaseManager *databaseManager = new DatabaseManager(&app);
 
     if (!databaseManager->initialize()) {
         qWarning() << "Failed to initialize database!";
     }
+    MessageModel *messageModel = new MessageModel(databaseManager, &app);
 
     coreConnector.setNetworkManager(client);
     coreConnector.setMessageModel(messageModel);
@@ -52,7 +52,6 @@ int main(int argc, char *argv[])
         Qt::QueuedConnection);
 
     engine.loadFromModule("App", "Main");
-    // Создаем клиент в куче, чтобы он не уничтожился после выхода из блока
 
 
     QString host = "192.168.1.12";
@@ -62,8 +61,13 @@ int main(int argc, char *argv[])
 
 
     emit client->loginResponse(1, "logged in");
+
+    // databaseManager->createChat("My friend");
+    //messageModel->addReceivedMessage("12", "My friend 2");
+    emit client->findUserResponse({111, 112, 113, 114, 115});
+    //messageModel->clear();
     databaseManager->updatePartners();
-    qDebug() << databaseManager->getChatPartnersList();
+    // qDebug() << databaseManager->getChatPartnersList();
     // ТЕСТ
     /*
     QTimer::singleShot(5000, client, [client]() {

@@ -80,6 +80,7 @@ Window {
 
   Row {
     id: inputRow
+    visible: currentChatPartner !== ""
     x: 310
     y: parent.height - 106
     spacing: 8
@@ -157,12 +158,20 @@ Window {
         anchors.fill: parent
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
+        // onClicked: {
+        //   if (teee.text !== "") {
+        //     networkManager.sendMess(1, teee.text)
+        //     messageModel.addSentMessage(teee.text, "UserName")
+        //     teee.text = ""
+        //   }
+        // }
         onClicked: {
-          if (teee.text !== "") {
-            networkManager.sendMess(1, teee.text)
-            messageModel.addSentMessage(teee.text, "UserName")
-            teee.text = ""
-          }
+            if (teee.text !== "" && currentChatPartner !== "") {
+                var partnerId = parseInt(currentChatPartner)
+                networkManager.sendMess(partnerId, teee.text)
+                messageModel.addSentMessage(teee.text, currentChatPartner)
+                teee.text = ""
+            }
         }
       }
     }
@@ -215,6 +224,7 @@ Window {
 
   ListView {
     id: messageList
+    visible: currentChatPartner !== ""
     width: parent.width - 290
     height: parent.height - 150
     x: 290
@@ -478,8 +488,6 @@ Window {
 
 
 
-
-
   Window {
     id: newUser
     visible: false
@@ -488,6 +496,8 @@ Window {
     color: "white"
     title: "ДОБАВИТЬ ПОЛЬЗОВАТЕЛЯ"
     modality: Qt.ApplicationModal
+    minimumWidth: 420
+    minimumHeight: 470
 
     Rectangle {
       width: parent.width
@@ -510,42 +520,6 @@ Window {
         color: "#333333"
         font.family: "Arial"
       }
-
-      Button {
-        width: 30
-        height: 30
-        anchors.right: parent.right
-        anchors.rightMargin: 10
-        anchors.verticalCenter: parent.verticalCenter
-        background: Rectangle {
-          color: "transparent"
-          radius: 4
-        }
-        Text {
-          text: "✕"
-          anchors.centerIn: parent
-          font.pixelSize: 18
-          color: "#999999"
-        }
-        onClicked: {
-          newUser.visible = false
-          findMe.text = ""
-        }
-      }
-    }
-
-    Rectangle {
-      width: 80
-      height: 80
-      radius: 40
-      color: "#e0e0e0"
-      anchors.horizontalCenter: parent.horizontalCenter
-      y: 80
-
-      Text {
-        anchors.centerIn: parent
-        font.pixelSize: 45
-      }
     }
 
     Text {
@@ -554,7 +528,7 @@ Window {
       font.pixelSize: 14
       font.weight: Font.Medium
       color: "#666666"
-      y: 185
+      y: 88
     }
 
     Rectangle {
@@ -562,7 +536,7 @@ Window {
       height: 50
       width: 380
       anchors.horizontalCenter: parent.horizontalCenter
-      y: 215
+      y: 120
       radius: 4
       border.width: 1
       border.color: findMe.activeFocus ? "#3b6e9b" : "#d0d0d0"
@@ -593,8 +567,8 @@ Window {
         Rectangle {
           height: 30
           width: 30
-          y: 10
-          x: 295
+          y: 5
+          x: 292
           radius: 4
           color: findMe.text !== "" ? "#3b6e9b" : "#e0e0e0"
           visible: findMe.text !== ""
@@ -616,38 +590,74 @@ Window {
       }
     }
 
-    Button {
-      height: 36
-      width: 160
-      anchors.horizontalCenter: parent.horizontalCenter
-      y: 290
-      background: Rectangle {
-        color: "#f0f0f0"
-        radius: 4
-        border.width: 1
-        border.color: "#d0d0d0"
-      }
+    ListModel {
+          id: searchResultsModel
+       }
+       Connections {
+         target: networkManager
+         function onFindUserResponse(uides) {
+             searchResultsModel.clear()
+             for (var i = 0; i < uides.length; i++) {
+                 searchResultsModel.append({ "userId": uides[i].toString() })
+             }
+             console.log("Результаты поиска обновлены, найдено: " + uides.length)
+         }
+       }
 
-      Text {
-        text: "ОЧИСТИТЬ"
-        font.pixelSize: 13
-        font.weight: Font.Medium
-        anchors.centerIn: parent
-        color: "#666666"
-      }
+       ListView {
+         id: resultsList
+         x: 40
+         y: 210
+         width: 480
+         height: 150
+         anchors.left: parent.left
+         anchors.right: parent.right
+         anchors.margins: 20
+         clip: true
+         model: searchResultsModel
 
-      onClicked: {
-        findMe.text = ""
-      }
-    }
+         delegate: Rectangle {
+             width: parent.width
+             height: 50
+             color: "#f9f9f9"
+             border.color: "#eeeeee"
+             radius: 4
 
-    Rectangle {
-      width: parent.width - 80
-      height: 1
-      color: "#e0e0e0"
-      anchors.horizontalCenter: parent.horizontalCenter
-      y: 360
-    }
+             Text {
+                 text: "Пользователь ID: " + model.userId
+                 anchors.left: parent.left
+                 anchors.leftMargin: 15
+                 anchors.verticalCenter: parent.verticalCenter
+                 font.pixelSize: 14
+             }
+
+             Button {
+                 text: "ДОБАВИТЬ"
+                 anchors.right: parent.right
+                 anchors.rightMargin: 10
+                 anchors.verticalCenter: parent.verticalCenter
+
+                 contentItem: Text {
+                     text: parent.text
+                     color: "white"
+                     horizontalAlignment: Text.AlignHCenter
+                     verticalAlignment: Text.AlignVCenter
+                 }
+
+                 background: Rectangle {
+                     color: "#3b6e9b"
+                     radius: 4
+                 }
+
+                 onClicked: {
+                     databaseManager.createChat(model.userId)
+                     newUser.visible = false
+                     searchResultsModel.clear()
+                     findMe.text = ""
+                 }
+             }
+           }
+       }
 
     Button {
       y: 390
@@ -661,7 +671,7 @@ Window {
       }
 
       Text {
-        text: "ДОБАВИТЬ ПОЛЬЗОВАТЕЛЯ"
+        text: "НАЙТИ ПОЛЬЗОВАТЕЛЯ"
         anchors.centerIn: parent
         font.pixelSize: 14
         font.weight: Font.Bold
@@ -671,6 +681,7 @@ Window {
       onClicked: {
         if (findMe.text !== "") {
           console.log("[Dialog.qml] Поиск пользователя");
+          searchResultsModel.clear()
           networkManager.sendFindUser(findMe.text);
           // newUser.visible = false
           // findMe.text = ""
@@ -745,5 +756,16 @@ Window {
         }
       }
     }
+  }
+  Connections {
+      target: databaseManager
+
+      function onChatPartnersChanged() {
+          console.log("Список чатов обновился в базе данных!")
+          if (currentChatPartner === "" && databaseManager.chatPartners.length > 0) {
+              currentChatPartner = databaseManager.chatPartners[0]
+              messageModel.loadMessagesForContact(currentChatPartner)
+          }
+      }
   }
 }
