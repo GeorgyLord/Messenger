@@ -5,7 +5,7 @@ import QtQuick.Controls 2.15
 Window {
   id: dialog
   width: 1280
-  height: 960
+  height: 800
   visible: true
   property int heiword: 100
   title: qsTr("Blue bird - Разговаривайте и общайтесь")
@@ -73,7 +73,7 @@ Window {
       x:290
       y:50
       height: 670
-      width: 1000
+      width: 1400
       source: "file:../../images/fon2.jpg"  // Абсолютный путь к файлу
       fillMode: Image.PreserveAspectCrop  // Как заполнять фон
   }
@@ -81,7 +81,7 @@ Window {
   Row {
     id: inputRow
     x: 310
-    y: parent.height - 106
+    y: parent.height - 60
     spacing: 8
 
     Rectangle {
@@ -511,27 +511,7 @@ Window {
         font.family: "Arial"
       }
 
-      Button {
-        width: 30
-        height: 30
-        anchors.right: parent.right
-        anchors.rightMargin: 10
-        anchors.verticalCenter: parent.verticalCenter
-        background: Rectangle {
-          color: "transparent"
-          radius: 4
-        }
-        Text {
-          text: "✕"
-          anchors.centerIn: parent
-          font.pixelSize: 18
-          color: "#999999"
-        }
-        onClicked: {
-          newUser.visible = false
-          findMe.text = ""
-        }
-      }
+
     }
 
     Rectangle {
@@ -588,30 +568,6 @@ Window {
         placeholderTextColor: "#999999"
         background: Rectangle {
           color: "transparent"
-        }
-
-        Rectangle {
-          height: 30
-          width: 30
-          y: 10
-          x: 295
-          radius: 4
-          color: findMe.text !== "" ? "#3b6e9b" : "#e0e0e0"
-          visible: findMe.text !== ""
-
-          Text {
-            text: "✕"
-            anchors.centerIn: parent
-            font.pixelSize: 14
-            color: findMe.text !== "" ? "white" : "#999999"
-          }
-
-          MouseArea {
-            anchors.fill: parent
-            onClicked: {
-              findMe.text = ""
-            }
-          }
         }
       }
     }
