@@ -59,3 +59,21 @@ install(TARGETS appApp
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
+
+qt_generate_deploy_app_script(
+    TARGET appApp
+    OUTPUT_SCRIPT deploy_script
+)
+
+install(SCRIPT ${deploy_script})
+
+set(CPACK_PACKAGE_NAME "BlueBird")
+set(CPACK_PACKAGE_VERSION "1.0.0")
+set(CPACK_PACKAGE_VENDOR "BlueBirdTeam")
+set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "p2p файлообменник и мессенджер")
+set(CPACK_GENERATOR "NSIS")
+set(CPACK_NSIS_MUI_ICON "${CMAKE_SOURCE_DIR}/images/BlueBirdIcon.ico")
+set(CPACK_NSIS_MUI_UNIICON "${CMAKE_SOURCE_DIR}/images/BlueBirdIcon.ico")
+
+include(CPack)
+

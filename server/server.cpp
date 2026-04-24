@@ -1,28 +1,50 @@
 #include "server.h"
 
-void send_bytes(int receiver_sd, const char* text, size_t len) 
+string get_IPv4_client_address(int sd)
 {
-    send(receiver_sd, text, len, 0);
+    struct sockaddr_in address;
+    int addrlen = sizeof(address);
+
+    getpeername(sd, (struct sockaddr*)&address, (socklen_t*)&addrlen);
+
+    return string(inet_ntoa(address.sin_addr));
 }
 
-Server::Server(int port, DataBase* pdb)
+int get_TCP_client_port(int sd)
 {
-    command_channel_port = port;
-    data_channel_port = port + 1;
+    struct sockaddr_in address;
+    int addrlen = sizeof(address);
 
-    system = Controller(pdb);
+    getpeername(sd, (struct sockaddr*)&address, (socklen_t*)&addrlen);
+
+    return (int)ntohs(address.sin_port);
 }
 
-vector<string> Server::split_to_packets(string data, int packet_size)
+int send_message(int sd, const char* buffer, size_t len)
 {
-    vector<string> packets;
-
-    for(int i = 0; i < data.size(); i += packet_size)
+    while (len > 0)
     {
-        packets.push_back(data.substr(i, packet_size));
+        int sent = send(sd, buffer, len, 0);
+        if (sent == -1)
+        {
+            if (errno == EINTR) continue;
+            return -1; // Error
+        }
+
+        buffer += sent;
+        len -= sent;
     }
 
-    return packets;
+    return 0; // OK
+}
+
+void Server::create_tmp_dir(const char* dir_name)
+{
+    if (mkdir(dir_name, 0777) == -1 && errno != EEXIST)
+    {
+        cout << "Failed to create directory for temporary files!" << endl;
+        exit(EXIT_FAILURE);
+    }
 }
 
 void Server::bind_sockets()
@@ -70,14 +92,14 @@ void Server::create_sockets()
     int opt = 1;
 
     command_socket = socket(AF_INET, SOCK_STREAM, 0);
-    if (command_socket == 0)
+    if (command_socket < 0)
     {
         cout << "Command socket creation failed!" << endl;
         exit(EXIT_FAILURE);
     }
 
     data_socket = socket(AF_INET, SOCK_STREAM, 0);
-    if (data_socket == 0)
+    if (data_socket < 0)
     {
         cout << "Data socket creation failed!" << endl;
         exit(EXIT_FAILURE);
@@ -112,14 +134,20 @@ void Server::set_sockets(int& max_socket_descriptor, fd_set& readfds)
     {
         int sd = clients[i];
 
-        if (sd > 0)
+        if (sd >= 0)
         {
             FD_SET(sd, &readfds);
-        }
-                
-        if (sd > max_socket_descriptor)
-        {
-            max_socket_descriptor = sd;
+            FD_SET(clients_command_data[sd], &readfds);
+
+            if (sd > max_socket_descriptor)
+            {
+                max_socket_descriptor = sd;
+            }
+
+            if (clients_command_data[sd] > max_socket_descriptor)
+            {
+                max_socket_descriptor = clients_command_data[sd];
+            }
         }
     }
 }
@@ -130,13 +158,6 @@ void Server::accept_connections()
     int addrlen_data = sizeof(address_data);
     int addrlen_command = sizeof(address_command);
 
-    int new_socket_data = 0;//accept(data_socket, (struct sockaddr*)&address_data, (socklen_t*)&addrlen_data);
-    if (new_socket_data < 0)  
-    {  
-        cout << "Accept error for data socket!" << endl;  
-        exit(EXIT_FAILURE);  
-    }
-
     int new_socket_command = accept(command_socket, (struct sockaddr*)&address_command, (socklen_t*)&addrlen_command);
     if (new_socket_command < 0)
     {  
@@ -144,20 +165,25 @@ void Server::accept_connections()
         exit(EXIT_FAILURE);
     }
 
-    cout << "New connection for command socket, socket fd is " << new_socket_command
-         << ", ip is : " << inet_ntoa(address_command.sin_addr) <<  ", port : "
+    int new_socket_data = accept(data_socket, (struct sockaddr*)&address_data, (socklen_t*)&addrlen_data);
+    if (new_socket_data < 0)
+    {
+        cout << "Accept error for data socket!" << endl;
+        exit(EXIT_FAILURE);
+    }
+
+    cout << endl << "New connection for command socket, socket fd is " << new_socket_command
+         << ", IPv4 = " << inet_ntoa(address_command.sin_addr) <<  " port "
          << ntohs(address_command.sin_port) << endl;
-/*
-    cout << "New connection for data socket, socket fd is " << new_socket_data
-         << ", ip is : " << inet_ntoa(address_data.sin_addr) <<  ", port : "
+
+    cout << "New connection for data socket,    socket fd is " << new_socket_data
+         << ", IPv4 = " << inet_ntoa(address_data.sin_addr) <<  " port "
          << ntohs(address_data.sin_port) << endl;
-*/
+
     string prompt(PROMPT_STR);
-
     prompt += to_string(new_socket_command);
-    prompt += "\n";
 
-    if (send(new_socket_command, prompt.c_str(), prompt.size(), 0) != prompt.size())
+    if (send_message(new_socket_command, prompt.c_str(), prompt.size() + 1))
     {
         cout << "Send failed!" << endl;
     }
@@ -166,7 +192,7 @@ void Server::accept_connections()
 
     for (int i = 0; i < clients.size(); i++)
     {
-        if (clients[i] == 0)
+        if (clients[i] < 0)
         {
             clients[i] = new_socket_command;
             is_set = true;
@@ -184,62 +210,152 @@ void Server::accept_connections()
 
 void Server::handle_clients_requests(fd_set& readfds)
 {
-    char buffer[PACKET_SIZE + 1];
-    int valread;
-    struct sockaddr_in address;
-    int addrlen = sizeof(address);
-
+    // Цикл по всем соединениям (клиентам)
     for (int i = 0; i < clients.size(); i++)  
     {
         int sd = clients[i];
-            
-        if (FD_ISSET(sd , &readfds))
-        {  
-            if ((valread = read(sd , buffer, PACKET_SIZE)) == 0)
+
+        if (sd < 0) continue;
+
+        // Сначала принимаем файл (если есть)...
+        if (FD_ISSET(clients_command_data[sd], &readfds))
+        {
+            char* data_buffer = new char[PACKET_SIZE_DATA];
+
+            int valread = read(clients_command_data[sd], data_buffer, PACKET_SIZE_DATA);
+            if (valread > 0) // Если valread <= 0, то это разрыв соединения, который будет обработан ниже
             {
-                getpeername(sd , (struct sockaddr*)&address, (socklen_t*)&addrlen);  
+                string data;
 
-                cout << "Guest disconnected, IP = " << inet_ntoa(address.sin_addr)
-                     << " : port " << ntohs(address.sin_port) << endl;
+                data.append(data_buffer, (size_t)valread);
+                system.set_input_data(sd, data);
+            }
 
-                system.remove_session(sd);
+            delete[] data_buffer;
+        }
+
+        // ... а затем запрос от клиента
+        if (FD_ISSET(sd, &readfds))
+        {
+            char buffer[PACKET_SIZE + 1];
+
+            int valread = read(sd, buffer, PACKET_SIZE);
+            if (valread <= 0) // Разрыв соединения со стороны клиента?
+            {
+                // Если ранее был выполнен корректный exit (или не был выполнен login),
+                // IP-адрес будет пустой, т.к. сессии клиента нет
+                cout << "User disconnected, IP = " << system.get_user_address(sd) << endl;
+
+                system.remove_session(sd); // Если сессии нет, данный метод ничего не делает
+
+                // Закрываем сокеты клиента
                 close(sd);
                 close(clients_command_data[sd]);
-                clients[i] = 0;
+
+                clients[i] = -1; // Для оптимизации быстродействия элемент из вектора не удаляем, а только помечаем, что он не используется
+                clients_command_data[sd] = -1; // Для порядка, хотя если ключ нулевой, к значению элемента словаря обращений нет
+                continue; // Переходим к следующему соединению (клиенту)
             }
-            else
-            {
-                send_and_receive_data(valread, buffer, sd);
-            }
-        }  
+
+            buffer[valread] = '\0';
+            send_and_receive_data(buffer, sd);
+        }
     }
 }
 
-void Server::send_and_receive_data(int valread, char* buffer, int sd)
+void Server::send_and_receive_data(char* buffer, int sd)
 {
-    buffer[valread] = '\0';
     string response = system.handle_command(buffer, sd);
 
     if (fork() == 0)
     {
-        if (system.has_user_data(sd))
+        if (!response.empty())
         {
-            vector<string> packets = split_to_packets(system.get_user_data(sd), PACKET_SIZE);
+            // Передача ответа
+            send_message(sd, response.c_str(), response.size() + 1);
+        }
 
-            string header = string(DATA_SENDING_MESSAGE) + to_string(packets.size());
+        int mess_id, cmd_sock = system.has_user_data(sd);
+        if (cmd_sock >= 0)
+        {
+            int data_sock = clients_command_data[cmd_sock];
+            string data_str(system.get_user_data(sd));
+            size_t i = 0, len = data_str.size(); // Для блока файла длина может быть меньше 10МБ, если блок последний
 
-            send(sd, header.c_str(), header.size(), 0);
-            usleep(500);
-
-            for(int i = 0; i < packets.size(); i++)
+            // Цикл передачи файла или блока файла другому клиенту (не тому, которому выше передали ответ)
+            while (len > 0)
             {
-                send(clients_command_data[sd], packets[i].c_str(), packets[i].size(), 0);
-                usleep(500);
+                size_t n = (len > PACKET_SIZE_DATA ? PACKET_SIZE_DATA : len);
+
+                // Передача файла или блока файла порциями по 1МБ (последняя может быть меньше)
+                if (send_message(data_sock, data_str.c_str() + i, n))
+                {
+                    break; // Выход из цикла передачи файла, если разрыв соединения со стороны клиента
+                }
+
+                i += n;
+                len -= n;
+                usleep(1000); // Задержка 1мс
+            }
+
+            // Файл передан полностью и это файл, прикрепленный к сообщению?
+            if (len == 0 && response.substr(0, sizeof(MESSAGE_DELIVERED) - 1) == MESSAGE_DELIVERED)
+            {
+                mess_id = stoi(response.substr(sizeof(MESSAGE_DELIVERED) - 1));
+                system.change_mess_status(mess_id);
             }
         }
 
-        send(sd, response.c_str(), response.size() + 1, 0);
-        usleep(500);
+        usleep(100000); // Задержка 100мс
+
+        // Цикл передачи ранее не доставленных сообщений (работает после успешной аутентификации - login)
+        string cmd, data;
+
+        mess_id = system.get_awaiting_message(sd, cmd, data); // Выборка 1-го сообщения
+        while (mess_id > 0)
+        {
+            // Передача команды на прием сообщения
+            if (send_message(sd, cmd.c_str(), cmd.size() + 1))
+            {
+                break; // Прерываем цикл, если разрыв соединения со стороны клиента
+            }
+
+            if (data.empty()) // Сообщение без файла?
+            {
+                system.change_mess_status(mess_id);
+            }
+            else
+            {
+                int data_sock = clients_command_data[sd];
+                size_t i = 0, len = data.size();
+
+                // Цикл передачи файла, прикрепленного к сообщению
+                while (len > 0)
+                {
+                    size_t n = (len > PACKET_SIZE_DATA ? PACKET_SIZE_DATA : len);
+
+                    // Передача файла порциями по 1МБ (последняя может быть меньше)
+                    if (send_message(data_sock, data.c_str() + i, n))
+                    {
+                        break; // Выход из цикла передачи файла, если разрыв соединения со стороны клиента
+                    }
+
+                    i += n;
+                    len -= n;
+                    usleep(1000); // Задержка 1мс
+                }
+
+                if (len == 0) // Файл передан полностью?
+                {
+                    system.change_mess_status(mess_id);
+                }
+                else break; // Прерываем цикл, если разрыв соединения со стороны клиента
+            }
+
+            usleep(100000); // Задержка 100мс
+            mess_id = system.get_awaiting_message(sd, cmd, data); // Выборка следующего сообщения
+        }
+
         exit(EXIT_SUCCESS);
     }
 }
@@ -251,10 +367,11 @@ void Server::run()
     fd_set readfds;
     int max_socket_descriptor, activity;
 
-    while (true) // TODO:                                                  
+    while (true) // TODO: выход из цикла при останове демона
     {
         set_sockets(max_socket_descriptor, readfds);
 
+        // TODO: для поддержки большого числа соединений заменить select() на poll() или epoll()
         activity = select(max_socket_descriptor + 1, &readfds, nullptr, nullptr, nullptr);
 
         if (activity < 0)
@@ -264,7 +381,7 @@ void Server::run()
             exit(EXIT_FAILURE);
         }
 
-        if (FD_ISSET(command_socket, &readfds) /*&& FD_ISSET(data_socket, &readfds)*/)
+        if (FD_ISSET(command_socket, &readfds) && FD_ISSET(data_socket, &readfds))
         {
             accept_connections();
         }
@@ -272,3 +389,4 @@ void Server::run()
         handle_clients_requests(readfds);
     }
 }
+

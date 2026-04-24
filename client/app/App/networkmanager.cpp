@@ -95,12 +95,20 @@ void NetworkManager::emitResponseSignals(QSharedPointer<Response> response){
             emit fileShareResponse(shareFileResp->code, shareFileResp->message, shareFileResp->fileID);
         }
         if (response->message == "removed") {
-        QSharedPointer<FileDelResponse> delFileResp = response.staticCast<FileDelResponse>();
+            QSharedPointer<FileDelResponse> delFileResp = response.staticCast<FileDelResponse>();
             emit fileDelResponse(delFileResp->code, delFileResp->message, delFileResp->fileID);
         }
         if (response->message == "List of messages has been received") {
             QSharedPointer<HistoryResponse> historyResp = response.staticCast<HistoryResponse>();
             emit historyResponse(historyResp->code, historyResp->message, historyResp->messages);
+        }
+        if (response->message == "List of users has been received") {
+            QSharedPointer<FindUserResponse> findUserResp = response.staticCast<FindUserResponse>();
+            QList<int> uides;
+            for (const auto &user : findUserResp->users) {
+                uides.append(user.uid);
+            }
+            emit findUserResponse(uides);
         }
     }
 }

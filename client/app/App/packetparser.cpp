@@ -46,12 +46,10 @@ QSharedPointer<Response> PacketParser::parseCode(const QByteArray &data){
     case 221:
         return parseExit();
     case 226:
-        //if (messagePart.contains("users"))
-        //return parseFindUser(responseParams.mid(1));
-        //else if (messagePart.contains("files"))
+        if (responseMessage.contains("users")) return parseFindUser(responseParams.mid(1));
+        //else if (responseMessage.contains("files"))
         //return parseFindFile(responseParams.mid(1));
-        //else if (messagePart.contains("messages"))
-        return parseHistory(responseParams.mid(1));
+        else if (responseMessage.contains("messages")) return parseHistory(responseParams.mid(1));
         //else
         //return parseErrors(responseCode, "Unknown 226 response");
     case 230:
@@ -137,6 +135,19 @@ QSharedPointer<HistoryResponse> PacketParser::parseHistory(const QStringList &da
             return -1;
         }();
         response->messages.append(mess);
+    }
+    return response;
+}
+
+QSharedPointer<FindUserResponse> PacketParser::parseFindUser(const QStringList &data) {
+    auto response = QSharedPointer<FindUserResponse>::create();
+    for (const QString& line :data) {
+        QStringList parts = line.split('\t');
+        User user;
+        user.uid = parts[0].toInt();
+        user.username = parts[1];
+        user.description = parts[2];
+        response->users.append(user);
     }
     return response;
 }
