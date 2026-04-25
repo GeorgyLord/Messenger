@@ -60,11 +60,11 @@ int main(int argc, char *argv[])
     client->connectToServer(host, port);
 
 
-    emit client->loginResponse(1, "logged in");
+    //emit client->loginResponse(1, "logged in");
 
     // databaseManager->createChat("My friend");
     //messageModel->addReceivedMessage("12", "My friend 2");
-    emit client->findUserResponse({111, 112, 113, 114, 115});
+    //emit client->findUserResponse({111, 112, 113, 114, 115});
     //messageModel->clear();
     databaseManager->updatePartners();
     // qDebug() << databaseManager->getChatPartnersList();
