@@ -9,6 +9,12 @@ Window {
     title: qsTr("Blue bird - Регистрация")
     signal loginSuccess()
     signal dialogSuccess()
+    property bool isExiting: true
+    onClosing: {
+        if (isExiting) {
+            Qt.quit()
+        }
+    }
     Connections {
        target: networkManager
        function onRegisterResponse(message) {
@@ -61,7 +67,9 @@ Window {
             width: 300
             anchors.horizontalCenter: parent.horizontalCenter
             onClicked: {
+                isExiting = false;
                 loginSuccess()
+                isExiting = true;
             }
             y:370
             background: Rectangle{

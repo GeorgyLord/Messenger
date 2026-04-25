@@ -10,12 +10,11 @@ Window {
         title: qsTr("Blue bird - Логин")
 
         property bool isExiting: true
-
-        //onClosing: {
-        //    if (isExiting) {
-        //        Qt.quit()
-        //    }
-        //}
+        onClosing: {
+            if (isExiting) {
+                Qt.quit()
+            }
+        }
 
         Rectangle{
             width: 355
@@ -128,7 +127,9 @@ Window {
                 width: 300
                 anchors.horizontalCenter: parent.horizontalCenter
                 onClicked: {
+                    isExiting = false;
                     authSuccess()
+                    isExiting = true;
                 }
                 y:290
                 background: Rectangle{
