@@ -46,7 +46,7 @@ QSharedPointer<Response> PacketParser::parseCode(const QByteArray &data){
     case 221:
         return parseExit();
     case 226:
-        if (responseMessage.contains("users")) return parseFindUser(responseParams.mid(1));
+        if (responseMessage.contains("Found")) return parseFindUser(responseParams.mid(1));
         //else if (responseMessage.contains("files"))
         //return parseFindFile(responseParams.mid(1));
         else if (responseMessage.contains("messages")) return parseHistory(responseParams.mid(1));
@@ -143,11 +143,13 @@ QSharedPointer<FindUserResponse> PacketParser::parseFindUser(const QStringList &
     auto response = QSharedPointer<FindUserResponse>::create();
     for (const QString& line :data) {
         QStringList parts = line.split('\t');
-        User user;
-        user.uid = parts[0].toInt();
-        user.username = parts[1];
-        user.description = parts[2];
-        response->users.append(user);
+        if (parts.size() >= 3) {
+            User user;
+            user.uid = parts[0].toInt();
+            user.username = parts[1];
+            user.description = parts[2];
+            response->users.append(user);
+        }
     }
     return response;
 }
