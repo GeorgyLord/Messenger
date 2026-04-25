@@ -5,7 +5,7 @@ import QtQuick.Controls 2.15
 Window {
   id: dialog
   width: 1280
-  height: 960
+  height: 800
   visible: true
   property int heiword: 100
   title: qsTr("Blue bird - Разговаривайте и общайтесь")
@@ -73,7 +73,7 @@ Window {
       x:290
       y:50
       height: 670
-      width: 1000
+      width: 1400
       source: "file:../../images/fon2.jpg"  // Абсолютный путь к файлу
       fillMode: Image.PreserveAspectCrop  // Как заполнять фон
   }
@@ -82,7 +82,7 @@ Window {
     id: inputRow
     visible: currentChatPartner !== ""
     x: 310
-    y: parent.height - 106
+    y: parent.height - 60
     spacing: 8
 
     Rectangle {
@@ -519,6 +519,20 @@ Window {
         font.weight: Font.Bold
         color: "#333333"
         font.family: "Arial"
+      }
+    }
+
+    Rectangle {
+      width: 80
+      height: 80
+      radius: 40
+      color: "#e0e0e0"
+      anchors.horizontalCenter: parent.horizontalCenter
+      y: 80
+
+      Text {
+        anchors.centerIn: parent
+        font.pixelSize: 45
       }
     }
 
