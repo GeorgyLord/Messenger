@@ -522,19 +522,7 @@ Window {
       }
     }
 
-    Rectangle {
-      width: 80
-      height: 80
-      radius: 40
-      color: "#e0e0e0"
-      anchors.horizontalCenter: parent.horizontalCenter
-      y: 80
 
-      Text {
-        anchors.centerIn: parent
-        font.pixelSize: 45
-      }
-    }
 
     Text {
       anchors.horizontalCenter: parent.horizontalCenter
@@ -614,62 +602,146 @@ Window {
              for (var i = 0; i < uides.length; i++) {
                  searchResultsModel.append({ "userId": uides[i].toString() })
              }
-             console.log("Результаты поиска обновлены, найдено: " + uides.length)
+             console.log("Результаты поиска обновлены (только ID), найдено: " + uides.length)
          }
+         function onFindUserListReceived(users) {
+           console.log("=== Получен список пользователей с полными данными ===")
+           console.log("Количество пользователей: " + users.length)
+
+           searchResultsModel.clear()
+
+           if (!users || users.length === 0) {
+               console.log("Список пользователей пуст")
+               return
+           }
+
+           for (var i = 0; i < users.length; i++) {
+               var user = users[i]
+               console.log("Пользователь " + i + ": ID=" + user.uid +
+                          ", Имя=" + user.username +
+                          ", Описание=" + user.description)
+               searchResultsModel.append({
+                   "userId": user.uid.toString(),
+                   "username": user.username,
+                   "description": user.description,
+                   "displayText": user.username + " (ID: " + user.uid + ")"
+               })
+           }
+
+           console.log("Результаты поиска обновлены, добавлено записей: " + searchResultsModel.count)
+          }
        }
 
        ListView {
-         id: resultsList
-         x: 40
-         y: 210
-         width: 480
-         height: 150
-         anchors.left: parent.left
-         anchors.right: parent.right
-         anchors.margins: 20
-         clip: true
-         model: searchResultsModel
+           id: resultsList
+           x: 40
+           y: 210
+           width: 480
+           height: 150
+           anchors.left: parent.left
+           anchors.right: parent.right
+           anchors.margins: 20
+           clip: true
+           model: searchResultsModel
 
-         delegate: Rectangle {
-             width: parent.width
-             height: 50
-             color: "#f9f9f9"
-             border.color: "#eeeeee"
-             radius: 4
+           delegate: Rectangle {
+               width: parent.width
+               height: 70  // Увеличил высоту для отображения больше информации
+               color: "#f9f9f9"
+               border.color: "#eeeeee"
+               radius: 4
 
-             Text {
-                 text: "Пользователь ID: " + model.userId
-                 anchors.left: parent.left
-                 anchors.leftMargin: 15
-                 anchors.verticalCenter: parent.verticalCenter
-                 font.pixelSize: 14
-             }
+               // Аватар пользователя
+               Rectangle {
+                   id: userAvatar
+                   x: 10
+                   y: 10
+                   width: 40
+                   height: 40
+                   radius: 20
+                   color: "#3b6e9b"
 
-             Button {
-                 text: "ДОБАВИТЬ"
-                 anchors.right: parent.right
-                 anchors.rightMargin: 10
-                 anchors.verticalCenter: parent.verticalCenter
+                   Text {
+                       anchors.centerIn: parent
+                       text: model.username ? model.username.charAt(0).toUpperCase() : "?"
+                       color: "white"
+                       font.bold: true
+                   }
+               }
 
-                 contentItem: Text {
-                     text: parent.text
-                     color: "white"
-                     horizontalAlignment: Text.AlignHCenter
-                     verticalAlignment: Text.AlignVCenter
-                 }
+               // Имя пользователя
+               Text {
+                   text: model.username || "Пользователь"
+                   anchors.left: userAvatar.right
+                   anchors.leftMargin: 12
+                   anchors.top: parent.top
+                   anchors.topMargin: 12
+                   font.pixelSize: 16
+                   font.weight: Font.Bold
+                   color: "#333333"
+               }
 
-                 background: Rectangle {
-                     color: "#3b6e9b"
-                     radius: 4
-                 }
+               // ID пользователя
+               Text {
+                   text: "ID: " + (model.userId || "?")
+                   anchors.left: userAvatar.right
+                   anchors.leftMargin: 12
+                   anchors.top: parent.top
+                   anchors.topMargin: 35
+                   font.pixelSize: 11
+                   color: "#666666"
+               }
 
-                 onClicked: {
-                     databaseManager.createChat(model.userId)
-                     newUser.visible = false
-                     searchResultsModel.clear()
-                     findMe.text = ""
-                 }
-             }
+               // Описание пользователя (если есть)
+               Text {
+                   text: model.description || ""
+                   anchors.left: userAvatar.right
+                   anchors.leftMargin: 12
+                   anchors.top: parent.top
+                   anchors.topMargin: 52
+                   font.pixelSize: 10
+                   color: "#999999"
+                   width: parent.width - 120
+                   elide: Text.ElideRight
+                   visible: model.description && model.description !== ""
+               }
+
+               Button {
+                   text: "ДОБАВИТЬ"
+                   anchors.right: parent.right
+                   anchors.rightMargin: 10
+                   anchors.verticalCenter: parent.verticalCenter
+                   width: 90
+                   height: 32
+
+                   contentItem: Text {
+                       text: parent.text
+                       color: "white"
+                       horizontalAlignment: Text.AlignHCenter
+                       verticalAlignment: Text.AlignVCenter
+                       font.pixelSize: 12
+                       font.weight: Font.Bold
+                   }
+
+                   background: Rectangle {
+                       color: "#4c6b2f"
+                       radius: 4
+
+                       Rectangle {
+                           anchors.fill: parent
+                           color: parent.parent.hovered ? "#5d7f3a" : "transparent"
+                           radius: 4
+                       }
+                   }
+
+                   onClicked: {
+                       console.log("Добавление пользователя: " + model.username + " (ID: " + model.userId + ")")
+                       databaseManager.createChat(model.userId)
+                       newUser.visible = false
+                       searchResultsModel.clear()
+                       findMe.text = ""
+                   }
+               }
            }
        }
 

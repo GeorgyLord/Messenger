@@ -103,12 +103,24 @@ void NetworkManager::emitResponseSignals(QSharedPointer<Response> response){
             emit historyResponse(historyResp->code, historyResp->message, historyResp->messages);
         }
         if (response->message == "List of users has been received") {
+            // qDebug() << "33333!!!!!!!";
+            // QSharedPointer<FindUserResponse> findUserResp = response.staticCast<FindUserResponse>();
+            // QList<int> uides;
+            // for (const auto &user : findUserResp->users) {
+            //     uides.append(user.uid);
+            // }
+            // emit findUserResponse(uides);
             QSharedPointer<FindUserResponse> findUserResp = response.staticCast<FindUserResponse>();
-            QList<int> uides;
+            QVariantList usersList;
             for (const auto &user : findUserResp->users) {
-                uides.append(user.uid);
+                QVariantMap userMap;
+                userMap["uid"] = user.uid;
+                userMap["username"] = user.username;
+                userMap["description"] = user.description;
+                usersList.append(userMap);
             }
-            emit findUserResponse(uides);
+
+            emit findUserListReceived(usersList);
         }
     }
 }
@@ -187,4 +199,26 @@ void NetworkManager::onTimeout(){
 void NetworkManager::onError(){
     qDebug() << "ошибка соединения." << socket->errorString();
     responseWaitingTimer->stop();
+}
+
+void NetworkManager::testFindUserResponse() {
+    qDebug() << "=== Запуск тестового find_user ответа ===";
+
+    QSharedPointer<FindUserResponse> testResponse(new FindUserResponse());
+
+    QList<User> userList;
+
+    User user1;
+    user1.uid = 1001;
+    user1.username = "john_doe";
+    user1.description = "John Doe - Regular user";
+    userList.append(user1);
+
+    testResponse->users.append(user1);
+
+    testResponse->code = 226;
+    testResponse->message = "List of users has been received";
+    testResponse->isError = false;
+
+    emitResponseSignals(testResponse);
 }

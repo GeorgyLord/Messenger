@@ -7,6 +7,15 @@
 #include <QTimer>
 #include "packetparser.h"
 
+struct UserInfo {
+    int uid;
+    QString username;
+    QString description;
+};
+
+//Q_DECLARE_METATYPE(UserInfo)
+//Q_DECLARE_METATYPE(QList<UserInfo>)
+
 class NetworkManager : public QObject
 {
     Q_OBJECT
@@ -27,6 +36,8 @@ public:
     Q_INVOKABLE void sendMess(int userID, const QString &text);
     bool getState();
 
+    Q_INVOKABLE void testFindUserResponse();
+
 signals:
     void loginResponse(int userID, const QString &message);
     void registerResponse(const QString &message);
@@ -39,7 +50,9 @@ signals:
     void historyResponse(int code, const QString &message, const QList<Message> &messages);
     void errorResponse(int code, const QString &message);
     void receivedMess(const QString &senderName, const QString &text);
-    void findUserResponse(const QList<int> uid);
+    // void findUserResponse(const QList<int> uid);
+    //void findUserListReceived(const QList<UserInfo> &users);
+    void findUserListReceived(const QVariantList &users);
     void waitingResponseTimeout();
 
 private slots:

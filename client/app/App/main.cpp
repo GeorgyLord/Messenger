@@ -60,7 +60,13 @@ int main(int argc, char *argv[])
     client->connectToServer(host, port);
 
 
-    //emit client->loginResponse(1, "logged in");
+    // emit client->loginResponse(1, "logged in");
+    //client->emitResponseSignals();
+    // QTimer::singleShot(5000, client, [client]() {
+    //     qDebug() << "11111!!!!!!!";
+    //     client->testFindUserResponse(); // Вызываем тестовый метод
+    //     qDebug() << "22222!!!!!!!";
+    // });
 
     // databaseManager->createChat("My friend");
     //messageModel->addReceivedMessage("12", "My friend 2");
