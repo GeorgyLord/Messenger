@@ -5,8 +5,10 @@ build:
   stage: build
   image: ubuntu:22.04
   before_script:
-    - apt-get update && apt-get install -y qt6-base-dev build-essential
+    - apt-get update && apt-get install -y qt6-base-dev qt6-declarative-dev build-essential cmake
   script:
-    - qmake6 messenger.pro
+    - mkdir -p build
+    - cd build
+    - cmake ..
     - make
-    - echo ":) Собралось!"
+    - echo "Собралось!"
