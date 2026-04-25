@@ -9,6 +9,28 @@ Window {
     title: qsTr("Blue bird - Регистрация")
     signal loginSuccess()
     signal dialogSuccess()
+    Connections {
+       target: networkManager
+       function onRegisterResponse(message) {
+           if (message === "Created") {
+               console.log("Регистрация прошла успешно!");
+               dialogSuccess();
+           } else {
+               errorText.text = "Ошибка: " + message;
+           }
+       }
+       function onErrorResponse(code, message) {
+           errorText.text = "Ошибка сервера (" + code + "): " + message;
+       }
+    }
+    Text {
+        id: errorText
+        anchors.horizontalCenter: parent.horizontalCenter
+        y: 310
+        color: "red"
+        font.pixelSize: 14
+        text: ""
+    }
     Image {
         anchors.fill: parent
         source: "file:../../images/gradient_1440_1024.png"  // Абсолютный путь к файлу
@@ -71,9 +93,10 @@ Window {
         }
         onClicked: {
             console.log("Нажата кнопка регистрации");
-            dialogSuccess()
+            errorText.text = "";
+            //dialogSuccess()
             // валидация
-            if (nameInput.text === "" || nameInput2.text === "") {
+            if (nameInput.text === "" || nameInput2.text === "" || nameInput3.text === "") {
                 console.log("Ошибка: Пустые поля");
                 return;
             }
