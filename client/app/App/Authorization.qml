@@ -2,19 +2,12 @@ import QtQuick 2.15
 import QtQuick.Window 2.15
 import QtQuick.Controls
 
-Window {
-    width: 640*2
-    height: 480*2
-    visible: true
-    title: qsTr("Blue bird - Регистрация")
+Item {
+    anchors.fill: parent
     signal loginSuccess()
     signal dialogSuccess()
     property bool isExiting: true
-    onClosing: {
-        if (isExiting) {
-            Qt.quit()
-        }
-    }
+
     Connections {
        target: networkManager
        function onRegisterResponse(message) {
@@ -65,11 +58,11 @@ Window {
             hoverEnabled: false
             height: 20
             width: 300
-            anchors.horizontalCenter: parent.horizontalCenter
+            // anchors.horizontalCenter: parent.horizontalCenter
+            anchors.centerIn: parent
+            anchors.verticalCenterOffset: 160
             onClicked: {
-                isExiting = false;
                 loginSuccess()
-                isExiting = true;
             }
             y:370
             background: Rectangle{
@@ -87,7 +80,9 @@ Window {
     Button{
         width: 300
         height: 40
-        anchors.horizontalCenter: parent.horizontalCenter
+        // anchors.horizontalCenter: parent.horizontalCenter
+        anchors.centerIn: parent
+        anchors.verticalCenterOffset: 110
         y:550
         background:  Rectangle{
             color: "blue"
@@ -125,7 +120,9 @@ Window {
         radius:5
         width: 300
         height: 40
-        anchors.horizontalCenter: parent.horizontalCenter
+        //anchors.horizontalCenter: parent.horizontalCenter
+        anchors.centerIn: parent
+        anchors.verticalCenterOffset: -20
         y:410
         TextField {
             id: nameInput2
@@ -148,7 +145,9 @@ Window {
         radius:5
         width: 300
         height: 40
-        anchors.horizontalCenter: parent.horizontalCenter
+        // anchors.horizontalCenter: parent.horizontalCenter
+        anchors.centerIn: parent
+        anchors.verticalCenterOffset: 40
         y:480
         TextField {
             id: nameInput3
@@ -170,8 +169,10 @@ Window {
         radius:5
         width: 300
         height: 40
-        anchors.horizontalCenter: parent.horizontalCenter
-        y:340
+        // anchors.horizontalCenter: parent.horizontalCenter
+        anchors.centerIn: parent
+        anchors.verticalCenterOffset: -80
+        // y:340
         TextField {
             id: nameInput
             placeholderText: "Логин или почта"  // Текст-подсказка

@@ -39,6 +39,7 @@ public:
     static QList<DBMessage> getHistoryForContact(const QString &contactName);
     Q_INVOKABLE bool createChat(const QString &partnerName);
     static int getChatIdByPartner(const QString &partnerName);
+    bool deleteChat(const QString &partnerName);
 
 signals:
     void chatPartnersChanged();

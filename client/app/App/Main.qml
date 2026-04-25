@@ -4,10 +4,46 @@ import QtQuick.Window 2.15
 
 ApplicationWindow {
     id: mainWindow
-    visible: false
-    width: 0
-    height: 0
+    visible: true
+    width: 1280
+    height: 800
+    title: "Blue Bird Messenger"
 
+
+    Loader {
+        id: mainLoader
+        anchors.fill: parent
+        source: "Login.qml"
+    }
+    function showDialogPage() {
+        mainLoader.source = "Dialog.qml"
+    }
+    Connections {
+        target: mainLoader.item
+        ignoreUnknownSignals: true
+
+        function onLoginSuccess() {
+            mainLoader.source = "Login.qml"
+        }
+
+        function onAuthSuccess() {
+            mainLoader.source = "Authorization.qml"
+        }
+
+        function onSettingsSuccess() {
+            mainLoader.source = "Settings.qml"
+        }
+
+        function onFileSuccess() {
+            mainLoader.source = "Filesharer.qml"
+        }
+
+        function onDialogSuccess() {
+            mainLoader.source = "Dialog.qml"
+        }
+    }
+
+    /*
     property var currentWindow: null
 
     Component.onCompleted: {
@@ -100,4 +136,5 @@ ApplicationWindow {
             currentWindow.show()
         }
     }
+    */
 }

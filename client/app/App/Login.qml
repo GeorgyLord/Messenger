@@ -2,19 +2,11 @@ import QtQuick 2.15
 import QtQuick.Window 2.15
 import QtQuick.Controls
 
-Window {
+Item  {
         id:login
-        width: 640*2
-        height: 480*2
-        visible: true
-        title: qsTr("Blue bird - Логин")
-
+        anchors.fill: parent
         property bool isExiting: true
-        onClosing: {
-            if (isExiting) {
-                Qt.quit()
-            }
-        }
+
 
         Rectangle{
             width: 355

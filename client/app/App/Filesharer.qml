@@ -2,21 +2,18 @@ import QtQuick 2.15
 import QtQuick.Window 2.15
 import QtQuick.Controls
 
-Window {
+Item {
     id:filasharer
-    width: 1280
-    height: 960
-    visible: true
-    title: qsTr("Blue bird - Файлообменник")
+    anchors.fill: parent
     signal dialogSuccess()
     signal settingsSuccess()
 
     property bool isExiting: true
 
-    onClosing: {
-        if (isExiting) {
-            Qt.quit()
-        }
+    Rectangle {
+      anchors.fill: parent
+      color: "white"
+      z: -1
     }
 
     Text{

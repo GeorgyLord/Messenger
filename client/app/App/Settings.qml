@@ -2,20 +2,19 @@ import QtQuick 2.15
 import QtQuick.Window 2.15
 import QtQuick.Controls
 
-Window {
+Item {
     id:settings
-    width: 1280
-    height: 960
-    visible: true
-    title: qsTr("Blue bird - Настройки")
+    anchors.fill: parent
     signal fileSuccess()
     signal dialogSuccess()
     property bool isExiting: true
-    onClosing: {
-        if (isExiting) {
-            Qt.quit()
-        }
+
+    Rectangle {
+      anchors.fill: parent
+      color: "white"
+      z: -1
     }
+
     Text{
         text: "SETTINGS          +"
         x: 10

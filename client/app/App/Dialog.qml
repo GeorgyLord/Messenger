@@ -2,13 +2,10 @@ import QtQuick 2.15
 import QtQuick.Window 2.15
 import QtQuick.Controls 2.15
 
-Window {
+Item  {
   id: dialog
-  width: 1280
-  height: 800
-  visible: true
+  anchors.fill: parent
   property int heiword: 100
-  title: qsTr("Blue bird - Разговаривайте и общайтесь")
 
   signal settingsSuccess
   signal fileSuccess
@@ -16,6 +13,12 @@ Window {
 
   // Имя текущего собеседника
   property string currentChatPartner: ""
+
+  Rectangle {
+    anchors.fill: parent
+    color: "white"
+    z: -1
+  }
 
   Text {
     text: "PTP MESSENGER          +"
@@ -216,8 +219,27 @@ Window {
       }
 
       onTriggered: {
-        databaseManager.deleteMessagesBySender("Me")
+        databaseManager.deleteMessagesBySender("currentChatPartner")
         messageModel.clear()
+      }
+    }
+    MenuItem {
+      text: "Удалить чат"
+      contentItem: Text {
+        text: parent.text
+        color: "red"
+        font.pixelSize: 14
+        leftPadding: 10
+      }
+
+      onTriggered: {
+        if (currentChatPartner !== "") {
+            databaseManager.deleteChat(currentChatPartner)
+            messageModel.clear()
+            currentChatPartner = ""
+
+            console.log("Чат полностью удален")
+        }
       }
     }
   }
@@ -396,6 +418,8 @@ Window {
     y:640
     width: 290
     height: 80
+    anchors.bottom: parent.bottom
+    anchors.bottomMargin: 80
     z: 2
     MouseArea {
         anchors.fill: parent
@@ -445,6 +469,8 @@ Window {
       y:720
       width:290
       height:80
+      anchors.bottom: parent.bottom
+      anchors.bottomMargin: 0
       MouseArea {
           anchors.fill: parent
           hoverEnabled: true

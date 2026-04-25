@@ -9,6 +9,7 @@
 #include <QDebug>
 #include <QTimer>
 #include "networkmanager.h"
+#include <QQuickItem>
 
 int main(int argc, char *argv[])
 {
@@ -60,7 +61,13 @@ int main(int argc, char *argv[])
     client->connectToServer(host, port);
 
 
-    // emit client->loginResponse(1, "logged in");
+
+    QObject *rootObject = engine.rootObjects().first();
+
+    //QMetaObject::invokeMethod(rootObject, "showDialogPage");
+
+
+    //emit client->loginResponse(1, "logged in");
     //client->emitResponseSignals();
     // QTimer::singleShot(5000, client, [client]() {
     //     qDebug() << "11111!!!!!!!";

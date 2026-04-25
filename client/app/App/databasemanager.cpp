@@ -271,3 +271,25 @@ QList<DBMessage> DatabaseManager::getHistoryForContact(const QString &contactNam
     }
     return list;
 }
+
+
+bool DatabaseManager::deleteChat(const QString &partnerName)
+{
+    qDebug() << "[DB] Полное удаление чата с:" << partnerName;
+    QSqlQuery query;
+    query.prepare("DELETE FROM local_messages WHERE sender = :name OR recipient = :name");
+    query.bindValue(":name", partnerName);
+    if (!query.exec()) {
+        qDebug() << "[DatabaseManager] Ошибка удаления сообщений:" << query.lastError().text();
+    }
+    query.prepare("DELETE FROM local_chats WHERE partner = :name");
+    query.bindValue(":name", partnerName);
+
+    if (query.exec()) {
+        updatePartners();
+        return true;
+    }
+
+    qDebug() << "[DatabaseManager] Ошибка удаления чата:" << query.lastError().text();
+    return false;
+}
