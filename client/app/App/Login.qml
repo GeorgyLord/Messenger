@@ -59,6 +59,7 @@ Item  {
                     //loginSuccess()
                     if (!loginButton.isLoading) {
                         loginButton.isLoading = true;
+                        console.log("Попытка входа");
                         coreConnector.login(nameInput.text, nameInput2.text);
                         loginButton.isLoading = false;
                     }
@@ -143,7 +144,8 @@ Item  {
                 console.log("Успешный вход!");
                 isExiting = false;
                 loginButton.isLoading = false;
-                showDialog();
+                //showDialog();
+                mainWindow.showDialogPage();
                 isExiting = true;
             }
         }

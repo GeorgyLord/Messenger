@@ -139,6 +139,7 @@ void NetworkManager::sendRegister( const QString &username, const QString &passw
 }
 
 void NetworkManager::sendLogin(const QString &username, const QString &password){
+    qDebug() << "[NetworkManager] Отправка логина пользователя";
     QString message = "login\t" + username + "\t" + password;
     responseWaitingTimer->start(5000);
     return sendText(message);

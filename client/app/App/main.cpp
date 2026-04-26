@@ -62,12 +62,12 @@ int main(int argc, char *argv[])
 
 
 
-    QObject *rootObject = engine.rootObjects().first();
+    //QObject *rootObject = engine.rootObjects().first();
 
     //QMetaObject::invokeMethod(rootObject, "showDialogPage");
 
-
     //emit client->loginResponse(1, "logged in");
+
     //client->emitResponseSignals();
     // QTimer::singleShot(5000, client, [client]() {
     //     qDebug() << "11111!!!!!!!";
