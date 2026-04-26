@@ -124,8 +124,8 @@ QSharedPointer<HistoryResponse> PacketParser::parseHistory(const QStringList &da
         Message mess;
         mess.dbId = parts[0].toInt();
         mess.timestamp = QDateTime::fromString(parts[1], dateFormat);
-        mess.isOutgoing = (parts[2] == "true");
-        mess.sender = parts[3] + parts[4];
+        //mess.isOutgoing = (parts[2] == "true");
+        //mess.sender = parts[3] + parts[4];
         mess.text = parts[5];
         mess.status = [parts] {
             if (parts[7] == "Sending") return 0;
@@ -167,5 +167,5 @@ QSharedPointer<Message> PacketParser::parseReceivedMessage(const QString &data){
     int id = params[0].toInt();
     QString senderName = params[1];
     QString text = params.mid(2).join('\t');
-    return QSharedPointer<Message>::create(id, text, senderName, QDateTime::currentDateTime(), false, 2);
+    return QSharedPointer<Message>::create(id, senderName, text, QDateTime::currentDateTime(), 2);
 }

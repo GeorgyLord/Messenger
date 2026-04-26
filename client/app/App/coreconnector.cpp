@@ -7,7 +7,7 @@ CoreConnector::CoreConnector(QObject *parent)
     : QObject{parent}
 {
     // ТО ЧТО ПРОИСОДИТ ВО ВРЕМЯ ИНИЦИАЛИЗАЦИИ КЛАССА
-    qDebug() << "[!] Class 'CoreConnecter' is initialized";
+    qDebug() << "[CoreConnecter] Class 'CoreConnecter' is initialized";
 }
 
 void CoreConnector::setNetworkManager(NetworkManager *nm)

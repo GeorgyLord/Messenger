@@ -1,7 +1,8 @@
 #include "messagemodel.h"
-#include "databasemanager.h" // Подключаем менеджер БД
+#include "databasemanager.h"
 #include <QDebug>
 #include <QSqlQuery>
+#include <networkmanager.h>
 
 MessageModel::MessageModel(DatabaseManager *db, QObject *parent)
     : QAbstractListModel(parent), m_db(db)
@@ -27,13 +28,11 @@ QVariant MessageModel::data(const QModelIndex &index, int role) const
     case TextRole:
         return message.text;
     case SenderRole:
-        return message.sender;
+        return message.id_sender;
     case TimestampRole:
         return message.timestamp;
     case TimeStringRole:
         return formatTime(message.timestamp);
-    case IsOutgoingRole:
-        return (message.sender == "Me");
     case StatusRole:
         return message.status;
     default:
@@ -48,38 +47,35 @@ QHash<int, QByteArray> MessageModel::roleNames() const
     roles[SenderRole] = "sender";
     roles[TimestampRole] = "timestamp";
     roles[TimeStringRole] = "timeString";
-    roles[IsOutgoingRole] = "isOutgoing";
     roles[StatusRole] = "status";
     return roles;
 }
 
-void MessageModel::addMessage(const QString &text, const QString &sender, const QString &recipient)
+void MessageModel::addMessage(const QString &text, const int id_sender, const int &id_recipient)
 {
+    //int id_sender = m_networkManager->getCurrentUserId();
     qint64 currentTime = QDateTime::currentSecsSinceEpoch();
-    int initialStatus = (sender == "Me") ? StatusSending : StatusRead;
-    int dbId = m_db->saveMessage(text, sender, recipient, initialStatus, currentTime);
-    bool isRelevant = (sender == m_activeContact && recipient == "Me") ||
-                      (sender == "Me" && recipient == m_activeContact);
 
-    if (isRelevant) {
+    if (id_sender != id_recipient) {
+        int dbId = m_db->saveMessage(text, id_sender, id_recipient, 0, currentTime);
         Message msg;
         msg.dbId = dbId;
         msg.text = text;
-        msg.sender = sender;
+        msg.id_sender = id_sender;
         msg.timestamp = QDateTime::fromSecsSinceEpoch(currentTime);
-        msg.status = initialStatus;
+        msg.status = 0;
         appendMessage(msg);
     }
 }
 
-void MessageModel::addReceivedMessage(const QString &text, const QString &sender)
+void MessageModel::addReceivedMessage(const QString &text, const int &id_sender)
 {
-    addMessage(text, sender, "Me");
+    addMessage(text, id_sender, m_networkManager->getCurrentUserId());
 }
 
-void MessageModel::addSentMessage(const QString &text, const QString &recipient)
+void MessageModel::addSentMessage(const QString &text, const int &id_recipient)
 {
-    addMessage(text, "Me", recipient);
+    addMessage(text, m_networkManager->getCurrentUserId(), id_recipient);
 }
 
 void MessageModel::loadHistory()
@@ -93,9 +89,8 @@ void MessageModel::loadHistory()
         Message msg;
         msg.dbId = dbMsg.id;
         msg.text = dbMsg.text;
-        msg.sender = dbMsg.sender;
+        msg.id_sender = dbMsg.id_sender;
         msg.timestamp = QDateTime::fromSecsSinceEpoch(dbMsg.timestamp);
-        msg.isOutgoing = dbMsg.isOutgoing;
         msg.status = dbMsg.status;
         m_messages.append(msg);
     }
@@ -143,34 +138,40 @@ void MessageModel::appendMessage(Message &message)
 }
 
 
-void MessageModel::loadMessagesForContact(const QString &contactName)
+void MessageModel::loadMessagesForContact(const int &contactName)
 {
-    m_activeContact = contactName;
+    // m_activeContact = contactName;
 
-    int chatId = DatabaseManager::getChatIdByPartner(contactName);
+    // int chatId = DatabaseManager::getChatIdByPartner(contactName);
 
-    beginResetModel();
-    m_messages.clear();
-    if (chatId != -1) {
-        QSqlQuery query;
-        query.prepare("SELECT id, text, sender, recipient, timestamp, status FROM local_messages "
-                      "WHERE id_chat = :id ORDER BY timestamp ASC");
-        query.bindValue(":id", chatId);
+    // beginResetModel();
+    // m_messages.clear();
+    // if (chatId != -1) {
+    //     QSqlQuery query;
+    //     query.prepare("SELECT id, text, sender, recipient, timestamp, status FROM local_messages "
+    //                   "WHERE id_chat = :id ORDER BY timestamp ASC");
+    //     query.bindValue(":id", chatId);
 
-        if (query.exec()) {
-            while (query.next()) {
-                Message msg;
-                msg.dbId = query.value(0).toInt();
-                msg.text = query.value(1).toString();
-                msg.sender = query.value(2).toString();
-                msg.timestamp = QDateTime::fromSecsSinceEpoch(query.value(4).toLongLong());
-                msg.status = query.value(5).toInt();
-                m_messages.append(msg);
-            }
-        }
-    }
+    //     if (query.exec()) {
+    //         while (query.next()) {
+    //             Message msg;
+    //             msg.dbId = query.value(0).toInt();
+    //             msg.text = query.value(1).toString();
+    //             msg.id_sender = query.value(2).toInt();
+    //             msg.timestamp = QDateTime::fromSecsSinceEpoch(query.value(4).toLongLong());
+    //             msg.status = query.value(5).toInt();
+    //             m_messages.append(msg);
+    //         }
+    //     }
+    // }
 
-    endResetModel();
-    emit countChanged();
-    qDebug() << "[MM] Обнокление списка сообщений";
+    // endResetModel();
+    // emit countChanged();
+    // qDebug() << "[MM] Обнокление списка сообщений";
+}
+
+
+void MessageModel::set_networkManager(NetworkManager* nm){
+    m_networkManager = nm;
+    qDebug() << "[MessageModel] NetworkManager установлен";
 }

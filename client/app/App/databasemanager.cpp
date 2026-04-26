@@ -1,4 +1,5 @@
 #include "databasemanager.h"
+#include "networkmanager.h"
 #include <QSqlQuery>
 #include <QSqlError>
 #include <QDebug>
@@ -11,7 +12,7 @@ bool DatabaseManager::initialize(const QString &dbPath)
     QString path = dbPath;
 
     QFileInfo checkFile(path);
-    qDebug() << "[DB] Попытка инициализации БД по пути:" << checkFile.absoluteFilePath();
+    qDebug() << "[DatabaseManager] Попытка инициализации БД по пути:" << checkFile.absoluteFilePath();
 
     QSqlDatabase db = QSqlDatabase::addDatabase("QSQLITE");
     db.setDatabaseName(path);
@@ -20,13 +21,13 @@ bool DatabaseManager::initialize(const QString &dbPath)
         qDebug() << "DatabaseManager: Не удалось открыть базу данных:" << db.lastError().text();
         return false;
     }
-    qDebug() << "DatabaseManager: База данных открыта:" << path;
+    qDebug() << "[DatabaseManager] База данных открыта:" << path;
     return createTables();
 }
 
 bool DatabaseManager::createTables()
 {
-    qDebug() << "[DB] Проверка/создание таблиц...";
+    qDebug() << "[DatabaseManager] Проверка/создание таблиц...";
 
     QSqlQuery query;
 
@@ -46,9 +47,18 @@ bool DatabaseManager::createTables()
     QString createChatsTable = R"(
         CREATE TABLE IF NOT EXISTS local_chats (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            partner TEXT,
+            id_first_owner INTEGER,
+            id_second_owner INTEGER,
             last_message TEXT,
             timestamp INTEGER
+        )
+    )";
+
+    QString createUsersTable = R"(
+        CREATE TABLE IF NOT EXISTS local_users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            username TEXT,
+            is_online BOOLEAN
         )
     )";
 
@@ -60,34 +70,55 @@ bool DatabaseManager::createTables()
         qDebug() << "[DatabaseManager] Ошибка создания таблицы local_chats:" << query.lastError().text();
         return false;
     }
+    if (!query.exec(createUsersTable)) {
+        qDebug() << "[DatabaseManager] Ошибка создания таблицы local_users:" << query.lastError().text();
+        return false;
+    }
 
     return true;
 }
 
+int DatabaseManager::getChatIdByPartner(int &id_partnerName) {
+    int currentUserId = m_networkManager ? m_networkManager->getCurrentUserId() : -1;
 
-int DatabaseManager::getChatIdByPartner(const QString &partnerName) {
+    if (currentUserId == -1) {
+        qDebug() << "[DB] Не удалось получить ID текущего пользователя";
+        return -1;
+    }
+    return getChatIdByPartners(currentUserId, id_partnerName);
+}
+
+int DatabaseManager::getChatIdByPartners(int userId1, int userId2) {
     QSqlQuery query;
-    query.prepare("SELECT id FROM local_chats WHERE partner = :p");
-    query.bindValue(":p", partnerName);
+    query.prepare(R"(
+        SELECT id FROM local_chats
+        WHERE (id_first_owner = :user1 AND id_second_owner = :user2)
+           OR (id_first_owner = :user2 AND id_second_owner = :user1)
+    )");
+    query.bindValue(":user1", userId1);
+    query.bindValue(":user2", userId2);
+
     if (query.exec() && query.next()) {
         return query.value(0).toInt();
     }
     return -1;
 }
 
-bool DatabaseManager::createChat(const QString &partnerName)
+bool DatabaseManager::createChat(const int &id_partner)
 {
-    qDebug() << "[DB] Начинаем создание чата";
-    if (partnerName.isEmpty() || partnerName == "Me") {
-        qDebug() << "[DB] Ошибка: Неверное имя партнера для создания чата";
+    int current_user_id = m_networkManager->getCurrentUserId();
+    qDebug() << "[DB] Начинаем создание чата для"<<current_user_id <<"и" << id_partner;
+    if (id_partner == -1 || current_user_id == -1) {
+        qDebug() << "[DB] Ошибка: Неверные id для создания чата";
         return false;
     }
 
     QSqlQuery query;
-    query.prepare("INSERT OR IGNORE INTO local_chats (partner, last_message, timestamp) "
-                  "VALUES (:partner, :last_msg, :time)");
+    query.prepare("INSERT OR IGNORE INTO local_chats (id_first_owner, id_second_owner, last_message, timestamp) "
+                  "VALUES (:id_first_owner, :id_second_owner, :last_msg, :time)");
 
-    query.bindValue(":partner", partnerName);
+    query.bindValue(":id_first_owner", current_user_id);
+    query.bindValue(":id_second_owner", id_partner);
     query.bindValue(":last_msg", "Чат создан");
     query.bindValue(":time", QDateTime::currentSecsSinceEpoch());
 
@@ -97,29 +128,28 @@ bool DatabaseManager::createChat(const QString &partnerName)
     }
 
     if (query.numRowsAffected() > 0) {
-        qDebug() << "[DB] Создан новый чат с:" << partnerName;
+        qDebug() << "[DB] Создан новый чат с:" << current_user_id << "и" << id_partner;
         updatePartners();
     } else {
-        qDebug() << "[DB] Чат с" << partnerName << "уже существует.";
+        qDebug() << "[DB] Чат с" << current_user_id << "и" << id_partner << "уже существует.";
     }
 
     return true;
 }
 
 
-int DatabaseManager::saveMessage(const QString &text, const QString &sender, const QString &recipient, int status, qint64 time)
+int DatabaseManager::saveMessage(const QString &text, const int &id_sender, const int &id_recipient, int status, qint64 time)
 {
-    qDebug() << "[DB] Сохранение сообщения от" << sender << ":" << text;
+    qDebug() << "[DB] Сохранение сообщения от" << id_sender << ":" << text;
 
-    QString partner = (sender == "Me") ? recipient : sender;
-    int chatId = getChatIdByPartner(partner);
+    int chatId = getChatIdByPartners(id_sender, id_recipient);
     if (chatId == -1) {
-        qDebug() << "[DB] Чат не найден, создаем новый для:" << partner;
-        if (createChat(partner)) {
-            chatId = getChatIdByPartner(partner);
-        } else {
-            return -1;
-        }
+        //qDebug() << "[DB] Чат не найден, создаем новый для:" << partner;
+        // if (createChat(sender, recipient)) {
+        //     chatId = getChatIdByPartner(partner);
+        // } else {
+        //     return -1;
+        // }
     }
 
     QSqlQuery query;
@@ -127,8 +157,8 @@ int DatabaseManager::saveMessage(const QString &text, const QString &sender, con
                   "VALUES (:id_chat, :text, :sender, :recipient, :time, :status)");
     query.bindValue(":id_chat", chatId);
     query.bindValue(":text", text);
-    query.bindValue(":sender", sender);
-    query.bindValue(":recipient", recipient);
+    query.bindValue(":sender", id_sender);
+    query.bindValue(":recipient", id_recipient);
     query.bindValue(":time", time);
     query.bindValue(":status", status);
 
@@ -158,8 +188,8 @@ QList<DBMessage> DatabaseManager::getHistory()
         DBMessage m;
         m.id = query.value(0).toInt();
         m.text = query.value(1).toString();
-        m.sender = query.value(2).toString();
-        m.recipient = query.value(3).toString();
+        m.id_sender = query.value(2).toInt();
+        m.id_recipient = query.value(3).toInt();
         m.timestamp = query.value(4).toLongLong();
         m.status = query.value(5).toInt();
         list.append(m);
@@ -198,18 +228,48 @@ bool DatabaseManager::deleteMessagesBySender(const QString &userName)
 void DatabaseManager::updatePartners() {
     QStringList partners;
     QSqlQuery query;
-    QString sql = "SELECT partner FROM local_chats ORDER BY timestamp DESC";
 
-    if (query.exec(sql)) {
+    int currentUserId = m_networkManager ? m_networkManager->getCurrentUserId() : -1;
+
+    if (currentUserId == -1) {
+        qDebug() << "[DB] Не удалось получить ID текущего пользователя для обновления списка чатов";
+        return;
+    }
+
+    QString sql = R"(
+        SELECT
+            CASE
+                WHEN id_first_owner = :currentUserId THEN id_second_owner
+                ELSE id_first_owner
+            END as partner_id
+        FROM local_chats
+        WHERE id_first_owner = :currentUserId
+           OR id_second_owner = :currentUserId
+        ORDER BY timestamp DESC
+    )";
+
+    query.prepare(sql);
+    query.bindValue(":currentUserId", currentUserId);
+
+    if (query.exec()) {
         while (query.next()) {
-            partners.append(query.value(0).toString());
+            int partnerId = query.value(0).toInt();
+            QString partnerName = getUsernameById(partnerId);
+
+            if (partnerName.isEmpty()) {
+                partnerName = QString::number(partnerId);
+            }
+
+            partners.append(partnerName);
         }
+    } else {
+        qDebug() << "[DB] Ошибка получения списка чатов:" << query.lastError().text();
     }
 
     if (m_chatPartners != partners) {
         m_chatPartners = partners;
         emit chatPartnersChanged();
-        qDebug() << "[DB] Список чатов обновлен";
+        qDebug() << "[DB] Список чатов обновлен. Найдено чатов:" << partners.size();
     }
 }
 
@@ -231,8 +291,8 @@ QList<DBMessage> DatabaseManager::getMessagesForContact(const QString &username)
             DBMessage m;
             m.id = query.value(0).toInt();
             m.text = query.value(1).toString();
-            m.sender = query.value(2).toString();
-            m.recipient = query.value(3).toString();
+            m.id_sender = query.value(2).toInt();
+            m.id_recipient = query.value(3).toInt();
             m.timestamp = query.value(4).toLongLong();
             m.isOutgoing = query.value(5).toBool();
             m.status = query.value(6).toInt();
@@ -261,8 +321,8 @@ QList<DBMessage> DatabaseManager::getHistoryForContact(const QString &contactNam
             DBMessage m;
             m.id = query.value(0).toInt();
             m.text = query.value(1).toString();
-            m.sender = query.value(2).toString();
-            m.recipient = query.value(3).toString();
+            m.id_sender = query.value(2).toInt();
+            m.id_recipient = query.value(3).toInt();
             m.timestamp = query.value(4).toLongLong();
             m.isOutgoing = query.value(5).toBool();
             m.status = query.value(6).toInt();
@@ -292,4 +352,63 @@ bool DatabaseManager::deleteChat(const QString &partnerName)
 
     qDebug() << "[DatabaseManager] Ошибка удаления чата:" << query.lastError().text();
     return false;
+}
+
+
+QString DatabaseManager::getUsernameById(int userId){
+    if (userId == -1) {
+        qDebug() << "[DB] getUsernameById: Invalid user ID";
+        return QString();
+    }
+
+    QSqlQuery query;
+    query.prepare("SELECT username FROM local_users WHERE id = :id");
+    query.bindValue(":id", userId);
+
+    if (query.exec() && query.next()) {
+        return query.value(0).toString();
+    }
+
+    qDebug() << "[DB] User not found with ID:" << userId;
+    return QString();
+}
+
+
+int DatabaseManager::addUser(const QString &username)
+{
+    return addUser(username, false);
+}
+
+int DatabaseManager::addUser(const QString &username, bool isOnline)
+{
+    if (username.isEmpty()) {
+        qDebug() << "[DB] addUser: Ошибка - пустое имя пользователя";
+        return -1;
+    }
+    //int existingId = getUserIdByUsername(username);
+    // if (existingId != -1) {
+    //     qDebug() << "[DB] Пользователь" << username << "уже существует с ID:" << existingId;
+    //     return existingId;
+    // }
+
+    QSqlQuery query;
+    query.prepare("INSERT INTO local_users (username, is_online) VALUES (:username, :is_online)");
+    query.bindValue(":username", username);
+    query.bindValue(":is_online", isOnline ? 1 : 0);
+
+    if (!query.exec()) {
+        qDebug() << "[DB] Ошибка при добавлении пользователя:" << query.lastError().text();
+        return -1;
+    }
+
+    int newId = query.lastInsertId().toInt();
+    qDebug() << "[DB] Добавлен новый пользователь:" << username << "с ID:" << newId;
+
+    return newId;
+}
+
+
+void DatabaseManager::set_networkManager(NetworkManager* nm){
+    m_networkManager = nm;
+    qDebug() << "[DatabaseManager] NetworkManager установлен";
 }

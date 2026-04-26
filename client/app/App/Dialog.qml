@@ -284,7 +284,7 @@ Item  {
       }
 
       background: Rectangle {
-        color: "transparent"
+        color: "transparent";
         radius: 2
       }
 
@@ -370,7 +370,7 @@ Item  {
       font.pixelSize: 20
       height: 40
       background: Rectangle {
-        color: "gainsboro"
+        color: "gainsboro";
         radius: 20
       }
     }
@@ -399,8 +399,8 @@ Item  {
     height: 49
     width: 289
     background: Rectangle {
-      anchors.fill: parent
-      color: "lightgray"
+      anchors.fill: parent;
+      color: "lightgray";
       radius: 15
       Text {
         text: "Добавить нового пользователя"
@@ -672,12 +672,11 @@ Item  {
 
            delegate: Rectangle {
                width: parent.width
-               height: 70  // Увеличил высоту для отображения больше информации
+               height: 70
                color: "#f9f9f9"
                border.color: "#eeeeee"
                radius: 4
 
-               // Аватар пользователя
                Rectangle {
                    id: userAvatar
                    x: 10
@@ -695,7 +694,6 @@ Item  {
                    }
                }
 
-               // Имя пользователя
                Text {
                    text: model.username || "Пользователь"
                    anchors.left: userAvatar.right
@@ -706,8 +704,6 @@ Item  {
                    font.weight: Font.Bold
                    color: "#333333"
                }
-
-               // ID пользователя
                Text {
                    text: "ID: " + (model.userId || "?")
                    anchors.left: userAvatar.right
@@ -718,7 +714,6 @@ Item  {
                    color: "#666666"
                }
 
-               // Описание пользователя (если есть)
                Text {
                    text: model.description || ""
                    anchors.left: userAvatar.right
@@ -777,8 +772,8 @@ Item  {
       width: 280
       anchors.horizontalCenter: parent.horizontalCenter
       background: Rectangle {
-        color: "#4c6b2f"
-        radius: 4
+        color: "#4c6b2f";
+        radius: 4;
         opacity: findMe.text !== "" ? 1 : 0.5
       }
 

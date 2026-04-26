@@ -72,7 +72,10 @@ void NetworkManager::emitResponseSignals(QSharedPointer<Response> response){
             emit registerResponse(registerResp->message);
         }
         if (response->message == "logged in") {
+            //qDebug << response;
             QSharedPointer<LoginResponse> loginResp = response.staticCast<LoginResponse>();
+            m_current_user_id = loginResp->userID;
+            qDebug() << "Id текущего пользователя ="<< m_current_user_id;
             emit loginResponse(loginResp->userID, loginResp->message);
         }
         if (response->message == "No content") {
@@ -128,7 +131,7 @@ void NetworkManager::emitResponseSignals(QSharedPointer<Response> response){
 void NetworkManager::emitCommandSignals(const QVariant &command){
     if (command.canConvert<QSharedPointer<Message>>()) {
         QSharedPointer<Message> message = command.value<QSharedPointer<Message>>();
-        emit receivedMess(message->sender, message->text);
+        emit receivedMess(message->id_sender, message->text);
     }
 }
 
@@ -140,6 +143,7 @@ void NetworkManager::sendRegister( const QString &username, const QString &passw
 
 void NetworkManager::sendLogin(const QString &username, const QString &password){
     qDebug() << "[NetworkManager] Отправка логина пользователя";
+    m_current_username = username;
     QString message = "login\t" + username + "\t" + password;
     responseWaitingTimer->start(5000);
     return sendText(message);
@@ -211,15 +215,45 @@ void NetworkManager::testFindUserResponse() {
 
     User user1;
     user1.uid = 1001;
-    user1.username = "john_doe";
+    user1.username = "User1";
     user1.description = "John Doe - Regular user";
     userList.append(user1);
-
     testResponse->users.append(user1);
+
+    User user2;
+    user2.uid = 2002;
+    user2.username = "User2";
+    user2.description = "fwrwerwr";
+    userList.append(user2);
+    testResponse->users.append(user2);
+
+    User user3;
+    user3.uid = 3003;
+    user3.username = "User3";
+    user3.description = "qweqew";
+    userList.append(user3);
+    testResponse->users.append(user3);
+
 
     testResponse->code = 226;
     testResponse->message = "List of users has been received";
     testResponse->isError = false;
 
     emitResponseSignals(testResponse);
+}
+
+
+void NetworkManager::simulateLogin(int userId, const QString &username)
+{
+    qDebug() << "[SIMULATION] Имитация входа пользователя:" << username << "с ID:" << userId;
+    //m_current_user_id = userId;
+    //m_current_username = username;
+    QString responseString = "230: userID=" + QString::number(userId) + " logged in";
+    QSharedPointer<Response> response = PacketParser::parseCode(responseString.toUtf8());
+    emitResponseSignals(response);
+}
+
+void NetworkManager::simulateLoginSuccess()
+{
+    simulateLogin(1234, "TestUser");
 }

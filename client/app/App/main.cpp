@@ -10,10 +10,22 @@
 #include <QTimer>
 #include "networkmanager.h"
 #include <QQuickItem>
+#include <QtQuickControls2/QQuickStyle>
+#include <QSettings>
 
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
+    QSettings settings;
+    /*
+        СТИЛИ
+          Basic
+          Fusion
+          Material
+          Universal
+     */
+    settings.setValue("QtQuickControls/Style", "Universal");
+    qputenv("QT_QUICK_CONTROLS_STYLE", "Universal");
 
     qRegisterMetaType<Message>();
     qRegisterMetaType<QSharedPointer<Message>>();
@@ -39,6 +51,8 @@ int main(int argc, char *argv[])
     engine.rootContext()->setContextProperty("messageModel", messageModel);
     engine.rootContext()->setContextProperty("networkManager", client);
     engine.rootContext()->setContextProperty("databaseManager", databaseManager);
+    databaseManager->set_networkManager(client);
+    messageModel->set_networkManager(client);
 
 
     QObject::connect(
@@ -66,6 +80,10 @@ int main(int argc, char *argv[])
 
     //QMetaObject::invokeMethod(rootObject, "showDialogPage");
 
+    //client->simulateRawResponse("230: userID=11 logged in");
+
+    client->simulateLogin(12, "MYname");
+    qDebug() << client->getCurrentUserId();
     //emit client->loginResponse(1, "logged in");
 
     //client->emitResponseSignals();
@@ -75,9 +93,10 @@ int main(int argc, char *argv[])
     //     qDebug() << "22222!!!!!!!";
     // });
 
-    // databaseManager->createChat("My friend");
+    //databaseManager->createChat(1, 2);
+
     //messageModel->addReceivedMessage("12", "My friend 2");
-    //emit client->findUserResponse({111, 112, 113, 114, 115});
+    emit client->testFindUserResponse();
     //messageModel->clear();
     databaseManager->updatePartners();
     // qDebug() << databaseManager->getChatPartnersList();

@@ -10,12 +10,23 @@ struct Message {
     int dbId;
     QString text;
     QString sender;
+    QString recipient;
+    int id_sender;
+    int id_recipient;
     QDateTime timestamp;
-    bool isOutgoing;
     int status; // 0=Sending, 1=Read
     Message() = default;
-    Message(int id, QString sender, QString text, QDateTime time, bool isOutgoing, int status): dbId(id), text(text),
-        sender(sender), timestamp(time), isOutgoing(isOutgoing), status(status) {}
+    Message(int id, QString sender, QString text, QDateTime time, int status):
+        dbId(id),
+        text(text),
+        sender(sender),
+        timestamp(time),
+        status(status)
+    {
+        id_sender = 0;
+        id_recipient = 0;
+        recipient = "";
+    }
 
 
 };
@@ -47,9 +58,9 @@ public:
     QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
     QHash<int, QByteArray> roleNames() const override;
 
-    Q_INVOKABLE void addMessage(const QString &text, const QString &sender, const QString &recipient);
-    Q_INVOKABLE void addReceivedMessage(const QString &text, const QString &sender);
-    Q_INVOKABLE void addSentMessage(const QString &text, const QString &recipient);
+    Q_INVOKABLE void addMessage(const QString &text, const int id_sender, const int &id_recipient);
+    Q_INVOKABLE void addReceivedMessage(const QString &text, const int &id_sender);
+    Q_INVOKABLE void addSentMessage(const QString &text, const int &id_recipient);
 
     Q_INVOKABLE void clear();
 
@@ -57,7 +68,9 @@ public:
 
     Q_INVOKABLE void setStatus(int index, int status);
 
-    Q_INVOKABLE void loadMessagesForContact(const QString &contactName);
+    Q_INVOKABLE void loadMessagesForContact(const int &contactName);
+
+    void set_networkManager(NetworkManager* nm);
 signals:
     void countChanged();
     void newMessageAdded(int index);
@@ -65,6 +78,7 @@ signals:
 private:
     DatabaseManager *m_db;
     QList<Message> m_messages;
+    NetworkManager* m_networkManager;
 
     QString formatTime(const QDateTime &time) const;
     void appendMessage(Message &message);
