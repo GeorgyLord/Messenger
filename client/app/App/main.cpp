@@ -82,8 +82,9 @@ int main(int argc, char *argv[])
 
     //client->simulateRawResponse("230: userID=11 logged in");
 
-    client->simulateLogin(12, "MYname");
-    qDebug() << client->getCurrentUserId();
+    //client->simulateLogin(12, "MYname");
+    //qDebug() << client->getCurrentUserId();
+
     //emit client->loginResponse(1, "logged in");
 
     //client->emitResponseSignals();

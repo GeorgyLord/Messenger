@@ -35,8 +35,8 @@ public:
     Q_INVOKABLE void sendStatusMess(int messID);
     Q_INVOKABLE void sendMess(int userID, const QString &text);
     bool getState();
-    int getCurrentUserId() const { return m_current_user_id; }
-    QString getCurrentUsername() const { return m_current_username; }
+    Q_INVOKABLE int getCurrentUserId() const { return m_current_user_id; }
+    Q_INVOKABLE QString getCurrentUsername() const { return m_current_username; }
     Q_INVOKABLE void testFindUserResponse();
     void simulateLogin(int userId, const QString &username);
     void simulateLoginSuccess();

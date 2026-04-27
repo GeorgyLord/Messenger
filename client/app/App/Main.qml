@@ -6,7 +6,7 @@ ApplicationWindow {
     id: mainWindow
     visible: true
     width: 1280
-    height: 800
+    height: 700
     title: "Blue Bird Messenger"
 
 

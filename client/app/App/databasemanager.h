@@ -44,10 +44,14 @@ public:
     int getChatIdByPartner(int &id_partnerName);
     int getChatIdByPartners(int userId1, int userId2);
     bool deleteChat(const QString &partnerName);
-    QString getUsernameById(int userId);
+    Q_INVOKABLE QString getUsernameById(int userId);
+    Q_INVOKABLE int getUserIdByUsername(const QString &username);
     int addUser(const QString &username);
     int addUser(const QString &username, bool isOnline);
     void set_networkManager(NetworkManager* nm);
+    QList<DBMessage> getMessagesByChatId(int chatId);
+    bool userExists(const QString &username);
+    bool userExists(int userId);
 
 signals:
     void chatPartnersChanged();

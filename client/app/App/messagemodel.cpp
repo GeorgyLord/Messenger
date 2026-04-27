@@ -70,11 +70,14 @@ void MessageModel::addMessage(const QString &text, const int id_sender, const in
 
 void MessageModel::addReceivedMessage(const QString &text, const int &id_sender)
 {
+    //qDebug() << id_sender << "отправляет" << m_networkManager->getCurrentUserId() << text;
+    //m_db->addUser(id_sender);
     addMessage(text, id_sender, m_networkManager->getCurrentUserId());
 }
 
 void MessageModel::addSentMessage(const QString &text, const int &id_recipient)
 {
+    //qDebug() << m_networkManager->getCurrentUserId() << "отправляет" << id_recipient << text;
     addMessage(text, m_networkManager->getCurrentUserId(), id_recipient);
 }
 
@@ -138,36 +141,55 @@ void MessageModel::appendMessage(Message &message)
 }
 
 
-void MessageModel::loadMessagesForContact(const int &contactName)
+void MessageModel::loadMessagesForContact(const QString &contactName)
 {
-    // m_activeContact = contactName;
+    m_activeContact = contactName;
+    int currentUserId = m_networkManager ? m_networkManager->getCurrentUserId() : -1;
+    if (currentUserId == -1) {
+        qDebug() << "[MM] Не удалось получить ID текущего пользователя";
+        return;
+    }
 
-    // int chatId = DatabaseManager::getChatIdByPartner(contactName);
+    //bool ok;
+    //int partnerId = contactName.toInt(&ok);
+    int partnerId = m_db->getUserIdByUsername(contactName);
 
-    // beginResetModel();
-    // m_messages.clear();
-    // if (chatId != -1) {
-    //     QSqlQuery query;
-    //     query.prepare("SELECT id, text, sender, recipient, timestamp, status FROM local_messages "
-    //                   "WHERE id_chat = :id ORDER BY timestamp ASC");
-    //     query.bindValue(":id", chatId);
-
-    //     if (query.exec()) {
-    //         while (query.next()) {
-    //             Message msg;
-    //             msg.dbId = query.value(0).toInt();
-    //             msg.text = query.value(1).toString();
-    //             msg.id_sender = query.value(2).toInt();
-    //             msg.timestamp = QDateTime::fromSecsSinceEpoch(query.value(4).toLongLong());
-    //             msg.status = query.value(5).toInt();
-    //             m_messages.append(msg);
-    //         }
-    //     }
+    // if (!ok) {
+    //     qDebug() << "[MM] Неверный формат ID контакта:" << contactName;
+    //     return;
     // }
 
-    // endResetModel();
-    // emit countChanged();
-    // qDebug() << "[MM] Обнокление списка сообщений";
+    int chatId = m_db->getChatIdByPartners(currentUserId, partnerId);
+
+    if (chatId == -1) {
+        qDebug() << "[MM] Чат не найден для пользователей" << currentUserId << "и" << partnerId;
+        beginResetModel();
+        m_messages.clear();
+        endResetModel();
+        emit countChanged();
+        return;
+    }
+
+    QList<DBMessage> dbMessages = m_db->getMessagesByChatId(chatId);
+
+    beginResetModel();
+    m_messages.clear();
+
+    for (const DBMessage &dbMsg : dbMessages) {
+        Message msg;
+        msg.dbId = dbMsg.id;
+        msg.text = dbMsg.text;
+        msg.id_sender = dbMsg.id_sender;
+        msg.id_recipient = dbMsg.id_recipient;
+        msg.timestamp = QDateTime::fromSecsSinceEpoch(dbMsg.timestamp);
+        msg.status = dbMsg.status;
+        m_messages.append(msg);
+    }
+
+    endResetModel();
+    emit countChanged();
+
+    qDebug() << "[MM] Загружено" << m_messages.size() << "сообщений для контакта:" << contactName;
 }
 
 

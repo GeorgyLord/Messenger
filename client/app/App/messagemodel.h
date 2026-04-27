@@ -68,7 +68,7 @@ public:
 
     Q_INVOKABLE void setStatus(int index, int status);
 
-    Q_INVOKABLE void loadMessagesForContact(const int &contactName);
+    Q_INVOKABLE void loadMessagesForContact(const QString &contactName);
 
     void set_networkManager(NetworkManager* nm);
 signals:

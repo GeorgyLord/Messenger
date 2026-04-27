@@ -170,10 +170,12 @@ Item  {
         // }
         onClicked: {
             if (teee.text !== "" && currentChatPartner !== "") {
-                var partnerId = parseInt(currentChatPartner)
-                networkManager.sendMess(partnerId, teee.text)
-                messageModel.addSentMessage(teee.text, currentChatPartner)
-                teee.text = ""
+              //var partnerId = parseInt(currentChatPartner)
+              var partnerId = databaseManager.getUserIdByUsername(currentChatPartner)
+              networkManager.sendMess(partnerId, teee.text)
+              //console.log(currentChatPartner, partnerId)
+              messageModel.addSentMessage(teee.text, partnerId)
+              teee.text = ""
             }
         }
       }
@@ -304,7 +306,7 @@ Item  {
 
       Rectangle {
         id: bubble
-        property bool isMe: model.sender === "Me"
+        property bool isMe: model.sender === networkManager.getCurrentUserId();
 
         anchors.right: isMe ? parent.right : undefined
         anchors.left: isMe ? undefined : parent.left
@@ -859,6 +861,7 @@ Item  {
             currentChatPartner = modelData
             messageModel.loadMessagesForContact(modelData)
             console.log("Клик по чату: " + modelData)
+            console.log(currentChatPartner)
           }
         }
       }
@@ -869,10 +872,10 @@ Item  {
 
       function onChatPartnersChanged() {
           console.log("Список чатов обновился в базе данных!")
-          if (currentChatPartner === "" && databaseManager.chatPartners.length > 0) {
-              currentChatPartner = databaseManager.chatPartners[0]
-              messageModel.loadMessagesForContact(currentChatPartner)
-          }
+          // if (currentChatPartner === "" && databaseManager.chatPartners.length > 0) {
+          //     currentChatPartner = databaseManager.chatPartners[0]
+          //     messageModel.loadMessagesForContact(currentChatPartner)
+          // }
       }
   }
 }
