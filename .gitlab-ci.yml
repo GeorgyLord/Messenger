@@ -5,3 +5,5 @@ test:
     - qt6
   script:
     - Write-Host "Hello from CI"
+    - Write-Host "=== Проверка qmake ==="
+    - qmake --version
