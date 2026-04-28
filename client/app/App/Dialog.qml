@@ -769,12 +769,12 @@ Item  {
                    }
 
                    onClicked: {
-                       console.log("Добавление пользователя: " + model.username + " (ID: " + model.userId + ")")
-                       databaseManager.qcreateChat(model.username)
-                       newUser.visible = false
-                       searchResultsModel.clear()
-                       findMe.text = ""
-                      databaseManager.updatePartners()
+                     console.log("Добавление пользователя: " + model.username + " (ID: " + model.userId + ")")
+                     databaseManager.qcreateChat(model.username)
+                     newUser.visible = false
+                     searchResultsModel.clear()
+                     findMe.text = ""
+                     //databaseManager.updatePartners()
                    }
                }
            }
