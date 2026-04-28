@@ -1,37 +1,30 @@
 stages:
   - build
 
-variables:
-  QT_DIR: "C:\\Qt\\6.10.1\\mingw_64"
-  MINGW_DIR: "C:\\Qt\\Tools\\mingw1120_64"
-
 build:
   stage: build
   tags:
     - windows
     - mingw
     - qt6
+  only:
+    - 23_03_26_frontend        # <-- Указываем вашу ветку
+    - main
+    - master
   script:
     - echo "=== Сборка проекта ==="
     - cd client\app\App
     - echo "=== Текущая директория: %CD% ==="
     - dir
-    - echo "=== Настройка PATH для Qt и MinGW ==="
-    - set PATH=%MINGW_DIR%\bin;%QT_DIR%\bin;%PATH%
+    - echo "=== Настройка PATH ==="
+    - set PATH=C:\Qt\6.10.1\mingw_64\bin;C:\Qt\Tools\mingw1120_64\bin;%PATH%
     - echo "=== Проверка qmake ==="
-    - where qmake
     - qmake --version
     - echo "=== Запуск qmake ==="
     - qmake App.pro -spec win32-g++ CONFIG+=release
     - echo "=== Компиляция ==="
     - mingw32-make -j4
-    - echo "=== Проверка результата ==="
-    - dir release\*.exe
-    - dir debug\*.exe
     - echo "✅ Сборка завершена!"
   artifacts:
-    name: "messenger-windows"
     paths:
-      - client\app\App\release\*.exe
-      - client\app\App\debug\*.exe
-    expire_in: 1 week
+      - client\app\App\*.exe
