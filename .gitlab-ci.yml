@@ -1,32 +1,37 @@
 stages:
   - build
 
+variables:
+  QT_DIR: "C:\\Qt\\6.10.1\\mingw_64"
+  MINGW_DIR: "C:\\Qt\\Tools\\mingw1120_64"
+
 build:
   stage: build
-  image: ubuntu:22.04
-  before_script:
-    - apt-get update && apt-get install -y 
-      qt6-base-dev 
-      qt6-declarative-dev 
-      build-essential 
-      cmake
-      libgl1-mesa-dev
-      libglu1-mesa-dev
-      libxkbcommon-x11-0
-      libxcb-icccm4
-      libxcb-image0
-      libxcb-keysyms1
-      libxcb-randr0
-      libxcb-render-util0
-      libxcb-shape0
-      libxcb-xfixes0
-      libxcb-xinerama0
-      libxcb-xkb1
-      libxkbcommon-x11-0
+  tags:
+    - windows
+    - mingw
+    - qt6
   script:
-    - cd client/app/App
-    - mkdir -p build
-    - cd build
-    - cmake ..
-    - make -j$(nproc)
-    - echo "Собралось!"
+    - echo "=== Сборка проекта ==="
+    - cd client\app\App
+    - echo "=== Текущая директория: %CD% ==="
+    - dir
+    - echo "=== Настройка PATH для Qt и MinGW ==="
+    - set PATH=%MINGW_DIR%\bin;%QT_DIR%\bin;%PATH%
+    - echo "=== Проверка qmake ==="
+    - where qmake
+    - qmake --version
+    - echo "=== Запуск qmake ==="
+    - qmake App.pro -spec win32-g++ CONFIG+=release
+    - echo "=== Компиляция ==="
+    - mingw32-make -j4
+    - echo "=== Проверка результата ==="
+    - dir release\*.exe
+    - dir debug\*.exe
+    - echo "✅ Сборка завершена!"
+  artifacts:
+    name: "messenger-windows"
+    paths:
+      - client\app\App\release\*.exe
+      - client\app\App\debug\*.exe
+    expire_in: 1 week
