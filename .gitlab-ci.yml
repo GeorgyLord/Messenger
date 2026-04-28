@@ -4,11 +4,7 @@ test:
     - mingw
     - qt6
   script:
-    - Write-Host "=== Проверка qmake ==="
+    - Write-Host "Test"
     - qmake --version
-    - Write-Host "=== Переход в папку проекта ==="
-    - Set-Location client/app/App
-    - Write-Host "=== Текущая директория: $(Get-Location) ==="
-    - Get-ChildItem
-    - Write-Host "=== Запуск qmake ==="
-    - qmake App.pro -spec win32-g++ CONFIG+=release
+    - cd client/app/App
+    - qmake App.pro
