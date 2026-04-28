@@ -28,7 +28,7 @@ QVariant MessageModel::data(const QModelIndex &index, int role) const
     case TextRole:
         return message.text;
     case SenderRole:
-        return message.id_sender;
+        return message.sender;
     case TimestampRole:
         return message.timestamp;
     case TimeStringRole:
@@ -56,17 +56,22 @@ void MessageModel::addMessage(const QString &text, const int id_sender, const in
     //int id_sender = m_networkManager->getCurrentUserId();
     qint64 currentTime = QDateTime::currentSecsSinceEpoch();
 
-    if (id_sender != id_recipient) {
-        int dbId = m_db->saveMessage(text, id_sender, id_recipient, 0, currentTime);
-        Message msg;
-        msg.dbId = dbId;
-        msg.text = text;
-        msg.id_sender = id_sender;
-        msg.timestamp = QDateTime::fromSecsSinceEpoch(currentTime);
-        msg.status = 0;
-        appendMessage(msg);
-    }
+    // if (id_sender != id_recipient) {
+    //     int dbId = m_db->saveMessage(text, id_sender, id_recipient, 0, currentTime);
+    //     Message msg;
+    //     msg.id = dbId;
+    //     msg.text = text;
+    //     msg.id_sender = id_sender;
+    //     msg.timestamp = QDateTime::fromSecsSinceEpoch(currentTime);
+    //     msg.status = 0;
+    //     appendMessage(msg);
+    // }
 }
+
+// void MessageModel::addReceivedMessage(const Message message)
+// {
+
+// }
 
 void MessageModel::addReceivedMessage(const QString &text, const int &id_sender)
 {
@@ -90,9 +95,9 @@ void MessageModel::loadHistory()
 
     for(const DBMessage &dbMsg : dbHistory) {
         Message msg;
-        msg.dbId = dbMsg.id;
+        msg.id = dbMsg.id;
         msg.text = dbMsg.text;
-        msg.id_sender = dbMsg.id_sender;
+        msg.sender = dbMsg.sender;
         msg.timestamp = QDateTime::fromSecsSinceEpoch(dbMsg.timestamp);
         msg.status = dbMsg.status;
         m_messages.append(msg);
@@ -107,7 +112,7 @@ void MessageModel::setStatus(int index, int status)
     if (index >= 0 && index < m_messages.size()) {
         m_messages[index].status = status;
 
-        m_db->updateMessageStatus(m_messages[index].dbId, status);
+        m_db->updateMessageStatus(m_messages[index].id, status);
 
         emit dataChanged(this->index(index), this->index(index), {StatusRole});
     }
@@ -141,55 +146,24 @@ void MessageModel::appendMessage(Message &message)
 }
 
 
-void MessageModel::loadMessagesForContact(const QString &contactName)
-{
-    m_activeContact = contactName;
-    int currentUserId = m_networkManager ? m_networkManager->getCurrentUserId() : -1;
-    if (currentUserId == -1) {
-        qDebug() << "[MM] Не удалось получить ID текущего пользователя";
-        return;
-    }
+void MessageModel::loadMessagesForContact(const QString &contactName) {
+    beginResetModel(); // Сообщаем QML, что модель сейчас полностью изменится
 
-    //bool ok;
-    //int partnerId = contactName.toInt(&ok);
-    int partnerId = m_db->getUserIdByUsername(contactName);
-
-    // if (!ok) {
-    //     qDebug() << "[MM] Неверный формат ID контакта:" << contactName;
-    //     return;
-    // }
-
-    int chatId = m_db->getChatIdByPartners(currentUserId, partnerId);
-
-    if (chatId == -1) {
-        qDebug() << "[MM] Чат не найден для пользователей" << currentUserId << "и" << partnerId;
-        beginResetModel();
-        m_messages.clear();
-        endResetModel();
-        emit countChanged();
-        return;
-    }
-
-    QList<DBMessage> dbMessages = m_db->getMessagesByChatId(chatId);
-
-    beginResetModel();
     m_messages.clear();
+    QList<DBMessage> history = m_db->getMessagesForContact(contactName);
 
-    for (const DBMessage &dbMsg : dbMessages) {
+    for (const DBMessage &dbMsg : history) {
         Message msg;
-        msg.dbId = dbMsg.id;
+        msg.id = dbMsg.id;
         msg.text = dbMsg.text;
-        msg.id_sender = dbMsg.id_sender;
-        msg.id_recipient = dbMsg.id_recipient;
+        msg.sender = dbMsg.sender;
         msg.timestamp = QDateTime::fromSecsSinceEpoch(dbMsg.timestamp);
         msg.status = dbMsg.status;
         m_messages.append(msg);
     }
 
-    endResetModel();
+    endResetModel(); // Сообщаем QML, что можно перерисовывать список
     emit countChanged();
-
-    qDebug() << "[MM] Загружено" << m_messages.size() << "сообщений для контакта:" << contactName;
 }
 
 

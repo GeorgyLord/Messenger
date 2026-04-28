@@ -5,27 +5,36 @@
 #include <QList>
 #include <QAbstractListModel>
 #include "databasemanager.h"
+#include "sessionmanager.h"
+// #include "networkmanager.h"
 
 struct Message {
-    int dbId;
+    int id;
+    int id_chat;
     QString text;
     QString sender;
+    //int id_sender;
     QString recipient;
-    int id_sender;
-    int id_recipient;
+    //int id_recipient;
     QDateTime timestamp;
     int status; // 0=Sending, 1=Read
     Message() = default;
-    Message(int id, QString sender, QString text, QDateTime time, int status):
-        dbId(id),
+    Message(int id, QString sender, QString recipient, QString text, QDateTime time, int status):
+        id(id),
         text(text),
         sender(sender),
+        recipient(recipient),
         timestamp(time),
         status(status)
     {
-        id_sender = 0;
-        id_recipient = 0;
-        recipient = "";
+        id_chat = -1;
+        //id_sender = -1;
+        //id_recipient = -1;
+        //recipient = "";
+        if (recipient == ""){
+            recipient = SessionManager::instance()->username();
+            //recipient = NetworkManager::getCurrentUsername();
+        }
     }
 
 

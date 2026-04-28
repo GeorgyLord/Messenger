@@ -12,6 +12,8 @@
 #include <QQuickItem>
 #include <QtQuickControls2/QQuickStyle>
 #include <QSettings>
+#include "sessionmanager.h"
+
 
 int main(int argc, char *argv[])
 {
@@ -47,6 +49,7 @@ int main(int argc, char *argv[])
     coreConnector.setMessageModel(messageModel);
 
     // регистрация объектов в qml, чтобы стали доступен в любом qml
+    engine.rootContext()->setContextProperty("Session", SessionManager::instance());
     engine.rootContext()->setContextProperty("coreConnector", &coreConnector);
     engine.rootContext()->setContextProperty("messageModel", messageModel);
     engine.rootContext()->setContextProperty("networkManager", client);
@@ -82,7 +85,15 @@ int main(int argc, char *argv[])
 
     //client->simulateRawResponse("230: userID=11 logged in");
 
-    //client->simulateLogin(12, "MYname");
+    // СИМУЛЯЦИЯ ВХОДА В АККАУНТ
+    client->simulateLogin(12, "My");
+
+    // СОЗДАНИЕ ЧАТА
+    //databaseManager->createChat("My friend");
+
+    //databaseManager->saveMessage(1, 1, "textt", "from", "to", 0, 146654658);
+    //client->simulateIncomingMessage(1, "Friend", "dewqdd");
+
     //qDebug() << client->getCurrentUserId();
 
     //emit client->loginResponse(1, "logged in");
@@ -97,7 +108,7 @@ int main(int argc, char *argv[])
     //databaseManager->createChat(1, 2);
 
     //messageModel->addReceivedMessage("12", "My friend 2");
-    emit client->testFindUserResponse();
+    //emit client->testFindUserResponse();
     //messageModel->clear();
     databaseManager->updatePartners();
     // qDebug() << databaseManager->getChatPartnersList();

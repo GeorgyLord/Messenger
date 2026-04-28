@@ -174,7 +174,13 @@ Item  {
               var partnerId = databaseManager.getUserIdByUsername(currentChatPartner)
               networkManager.sendMess(partnerId, teee.text)
               //console.log(currentChatPartner, partnerId)
-              messageModel.addSentMessage(teee.text, partnerId)
+              //messageModel.addSentMessage(teee.text, partnerId)
+
+              var currentTime = Math.floor(Date.now() / 1000)
+              var myName = Session.username
+              var partnerName = currentChatPartner
+              var chatId = databaseManager.getChatId(myName, partnerName)
+              databaseManager.qsaveMessage(0,chatId,teee.text, myName, partnerName, 0, currentTime)
               teee.text = ""
             }
         }
@@ -304,9 +310,14 @@ Item  {
       width: messageList.width
       height: bubble.height + 15
 
+      Component.onCompleted: {
+          console.log("Отправитель в модели: " + model.sender)
+          console.log("Я: " + Session.username)
+      }
+
       Rectangle {
         id: bubble
-        property bool isMe: model.sender === networkManager.getCurrentUserId();
+        property bool isMe: model.sender === Session.username
 
         anchors.right: isMe ? parent.right : undefined
         anchors.left: isMe ? undefined : parent.left
@@ -759,7 +770,7 @@ Item  {
 
                    onClicked: {
                        console.log("Добавление пользователя: " + model.username + " (ID: " + model.userId + ")")
-                       databaseManager.createChat(model.userId)
+                       databaseManager.createChat(model.userId, model.username)
                        newUser.visible = false
                        searchResultsModel.clear()
                        findMe.text = ""

@@ -1,5 +1,7 @@
 #include "networkmanager.h"
 #include <QDebug>
+#include "sessionmanager.h"
+#include "databasemanager.h"
 
 NetworkManager::NetworkManager(QObject *parent)
     : QObject{parent},
@@ -72,10 +74,11 @@ void NetworkManager::emitResponseSignals(QSharedPointer<Response> response){
             emit registerResponse(registerResp->message);
         }
         if (response->message == "logged in") {
-            //qDebug << response;
             QSharedPointer<LoginResponse> loginResp = response.staticCast<LoginResponse>();
             m_current_user_id = loginResp->userID;
-            qDebug() << "Id текущего пользователя ="<< m_current_user_id;
+            SessionManager::instance()->login(loginResp->userID, m_current_username);
+            qDebug() << "Успешный вход. user_id ="<< m_current_user_id << "username ="<<m_current_username;
+            qDebug() << SessionManager::instance()->username();
             emit loginResponse(loginResp->userID, loginResp->message);
         }
         if (response->message == "No content") {
@@ -122,18 +125,80 @@ void NetworkManager::emitResponseSignals(QSharedPointer<Response> response){
                 userMap["description"] = user.description;
                 usersList.append(userMap);
             }
+            //updataListUsers(usersList);
 
             emit findUserListReceived(usersList);
         }
     }
 }
 
+// void NetworkManager::updataListUsers(const QVariantList &usersList){
+//     int userId = findUserIdByUsername(usersList, "User1");
+//     if (userId != -1) {
+//         qDebug() << "Найден ID пользователя:" << userId;
+//     } else {
+//         qDebug() << "Пользователь не найден";
+//     }
+// }
+
+// int NetworkManager::findUserIdByUsername(const QVariantList &usersList, const QString &targetUsername) {
+//     for (const QVariant &userVariant : usersList) {
+//         QVariantMap userMap = userVariant.toMap();
+//         if (userMap["username"].toString() == targetUsername) {
+//             return userMap["uid"].toInt();
+//         }
+//     }
+//     return -1;
+// }
+
 void NetworkManager::emitCommandSignals(const QVariant &command){
     if (command.canConvert<QSharedPointer<Message>>()) {
         QSharedPointer<Message> message = command.value<QSharedPointer<Message>>();
-        emit receivedMess(message->id_sender, message->text);
+        //qDebug() << "Получено сообщение: "<<message;
+        if (message) { // Проверка на нулевой указатель
+            // qDebug() << "========== НОВОЕ СООБЩЕНИЕ ==========";
+            // qDebug() << "ID отправителя:  " << message->id_sender;
+            // qDebug() << "Имя отправителя: " << message->sender;
+            // qDebug() << "Текст:           " << message->text;
+            // qDebug() << "ID получателя:   " << message->id_recipient;
+            // qDebug() << "Имя получателя:  " << message->recipient;
+            // qDebug() << "Время:           " << message->timestamp.toString("yyyy-MM-dd HH:mm:ss");
+            // qDebug() << "Статус:          " << message->status;
+            // qDebug() << "Id:              " << message->id;
+            // qDebug() << "=====================================";
+            //DatabaseManager::saveMessage(message->id,)
+            message->recipient = SessionManager::instance()->username();
+            int current_chat_id = DatabaseManager::getChatIdByUsernames(message->sender, message->recipient);
+            if (current_chat_id == -1){
+                current_chat_id = DatabaseManager::createChat(message->sender);
+            }
+
+            qDebug() << "[NM] Сохранение сообщения. Отправитель:" << message->sender << "Получатель:" << message->recipient;
+            DatabaseManager::saveMessage(message->id, current_chat_id, message->text,
+                                         message->sender, message->recipient,
+                                         message->status, QDateTime::currentDateTime().toSecsSinceEpoch());
+
+            emit receivedMess(message->sender, message->text);
+        }
     }
 }
+
+void NetworkManager::simulateIncomingMessage(int messId, const QString &senderName, const QString &text) {
+    qDebug() << "[SIMULATION] Входящее сообщение от сервера...";
+
+    QString rawMessage = QString("MESS\t%1\t%2\t%3")
+                             .arg(messId)
+                             .arg(senderName)
+                             .arg(text);
+
+    QByteArray data = rawMessage.toUtf8();
+
+    if (!PacketParser::isResponse(data)) {
+        QVariant command = PacketParser::parseReceivedCommand(data);
+        emitCommandSignals(command);
+    }
+}
+
 
 void NetworkManager::sendRegister( const QString &username, const QString &password, const QString &description){
     QString message = "register\t" + username + "\t" + password + "\t" + description;
@@ -242,12 +307,11 @@ void NetworkManager::testFindUserResponse() {
     emitResponseSignals(testResponse);
 }
 
-
 void NetworkManager::simulateLogin(int userId, const QString &username)
 {
     qDebug() << "[SIMULATION] Имитация входа пользователя:" << username << "с ID:" << userId;
     //m_current_user_id = userId;
-    //m_current_username = username;
+    m_current_username = username;
     QString responseString = "230: userID=" + QString::number(userId) + " logged in";
     QSharedPointer<Response> response = PacketParser::parseCode(responseString.toUtf8());
     emitResponseSignals(response);

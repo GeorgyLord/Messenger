@@ -1,6 +1,7 @@
 #include "packetparser.h"
 #include <QStringList>
 #include <QDebug>
+#include "sessionmanager.h"
 
 bool PacketParser::isResponse(const QByteArray& data) {
     QString message = QString::fromUtf8(data);
@@ -122,7 +123,7 @@ QSharedPointer<HistoryResponse> PacketParser::parseHistory(const QStringList &da
     for (const QString& line : data) {
         QStringList parts = line.split('\t');
         Message mess;
-        mess.dbId = parts[0].toInt();
+        mess.id = parts[0].toInt();
         mess.timestamp = QDateTime::fromString(parts[1], dateFormat);
         //mess.isOutgoing = (parts[2] == "true");
         //mess.sender = parts[3] + parts[4];
@@ -163,9 +164,22 @@ QVariant PacketParser::parseReceivedCommand(const QByteArray &data){
 }
 
 QSharedPointer<Message> PacketParser::parseReceivedMessage(const QString &data){
+    //qDebug() << "Строка = " <<data;
     QStringList params = data.split('\t');
-    int id = params[0].toInt();
-    QString senderName = params[1];
-    QString text = params.mid(2).join('\t');
-    return QSharedPointer<Message>::create(id, senderName, text, QDateTime::currentDateTime(), 2);
+    // qDebug() << "--- Получены данные для парсинга ---";
+    // for (int i = 0; i < params.size(); ++i) {
+    //     qDebug() << "Index" << i << ":" << params[i];
+    // }
+    // qDebug() << "------------------------------------";
+    int id = params[1].toInt();
+    QString senderName = params[2];
+    QString text = params.mid(3).join('\t');
+    //qDebug() << SessionManager::instance()->username();
+    return QSharedPointer<Message>::create(id, senderName, SessionManager::instance()->username(), text, QDateTime::currentDateTime(), 0);
+}
+
+
+void PacketParser::set_networkManager(NetworkManager* nm){
+    m_networkManager = nm;
+    qDebug() << "[PacketParser] NetworkManager установлен";
 }

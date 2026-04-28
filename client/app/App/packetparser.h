@@ -24,6 +24,8 @@ public:
     static QSharedPointer<FindUserResponse> parseFindUser(const QStringList& data);
     static QVariant parseReceivedCommand(const QByteArray& data);
     static QSharedPointer<Message> parseReceivedMessage(const QString& data);
+    NetworkManager* m_networkManager = nullptr;
+    void set_networkManager(NetworkManager* nm);
 };
 
 #endif // PACKETPARSER_H

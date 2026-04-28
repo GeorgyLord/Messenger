@@ -35,6 +35,9 @@ qt_add_qml_module(appApp
         packetparser.h
         packetparser.cpp
         QML_FILES Authorization.qml
+        SOURCES sessionmanager.h sessionmanager.cpp
+        SOURCES
+        SOURCES types.h types.cpp
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.

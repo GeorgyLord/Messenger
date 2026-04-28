@@ -35,11 +35,16 @@ public:
     Q_INVOKABLE void sendStatusMess(int messID);
     Q_INVOKABLE void sendMess(int userID, const QString &text);
     bool getState();
+
+    // Геттеры
     Q_INVOKABLE int getCurrentUserId() const { return m_current_user_id; }
     Q_INVOKABLE QString getCurrentUsername() const { return m_current_username; }
+
+
     Q_INVOKABLE void testFindUserResponse();
     void simulateLogin(int userId, const QString &username);
     void simulateLoginSuccess();
+    void simulateIncomingMessage(int messId, const QString &senderName, const QString &text);
 
 signals:
     void loginResponse(int userID, const QString &message);
@@ -52,12 +57,14 @@ signals:
     void fileDelResponse(int code, const QString &message, int fileID);
     void historyResponse(int code, const QString &message, const QList<Message> &messages);
     void errorResponse(int code, const QString &message);
-    void receivedMess(const int &senderName, const QString &text);
+    void receivedMess(const QString &senderName, const QString &text);
     // void findUserResponse(const QList<int> uid);
     //void findUserListReceived(const QList<UserInfo> &users);
     void findUserListReceived(const QVariantList &users);
     void waitingResponseTimeout();
     void simulateRawResponse(const QString &rawResponse);
+    void updataListUsers();
+    int findUserIdByUsername(const QVariantList &usersList, const QString &targetUsername);
 
 private slots:
     void onReadyRead();
@@ -73,8 +80,11 @@ private:
     void sendText(const QString &massege);
     void emitResponseSignals(QSharedPointer<Response> response);
     void emitCommandSignals(const QVariant& command);
+
+    // НАСТРОЙКИ ПОЛЬЗОВАТЕЛЯ
     int m_current_user_id = -1;
     QString m_current_username;
+    QString description;
 };
 
 #endif // NETWORKMANAGER_H
