@@ -10,15 +10,20 @@ build:
   only:
     - 23_03_26_frontend
   script:
-    - echo "=== Сборка проекта ==="
-    - cd client/app/App
-    - dir
-    - echo "=== Настройка PATH ==="
-    - set PATH=C:/Qt/6.10.1/mingw_64/bin;C:/Qt/Tools/mingw1120_64/bin;%PATH%
+    - Write-Host "=== Сборка проекта ==="
+    - Set-Location client\app\App
+    - Write-Host "=== Текущая директория: $(Get-Location) ==="
+    - Get-ChildItem
+    - Write-Host "=== Настройка PATH ==="
+    - $env:PATH = "C:/Qt/6.10.1/mingw_64/bin;C:/Qt/Tools/mingw1120_64/bin;$env:PATH"
+    - Write-Host "=== Проверка qmake ==="
     - qmake --version
+    - Write-Host "=== Запуск qmake ==="
     - qmake App.pro -spec win32-g++ CONFIG+=release
+    - Write-Host "=== Компиляция ==="
     - mingw32-make -j4
-    - dir *.exe
+    - Write-Host "=== Проверка результата ==="
+    - Get-ChildItem *.exe
   artifacts:
     paths:
       - client/app/App/*.exe
