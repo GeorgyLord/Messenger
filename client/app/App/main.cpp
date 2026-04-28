@@ -108,7 +108,7 @@ int main(int argc, char *argv[])
     //databaseManager->createChat(1, 2);
 
     //messageModel->addReceivedMessage("12", "My friend 2");
-    //emit client->testFindUserResponse();
+    emit client->testFindUserResponse();
     //messageModel->clear();
     databaseManager->updatePartners();
     // qDebug() << databaseManager->getChatPartnersList();

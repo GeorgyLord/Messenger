@@ -50,6 +50,9 @@ public:
     QList<DBMessage> getMessagesForContact(const QString &username);
     static QList<DBMessage> getHistoryForContact(const QString &contactName);
     static int createChat(const QString &partner);
+    Q_INVOKABLE int qcreateChat(const QString &partner){
+        return createChat(partner);
+    }
     int getChatIdByPartner(int &id_partnerName);
     int getChatIdByPartners(int userId1, int userId2);
     bool deleteChat(const QString &partnerName);

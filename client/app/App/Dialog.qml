@@ -770,10 +770,11 @@ Item  {
 
                    onClicked: {
                        console.log("Добавление пользователя: " + model.username + " (ID: " + model.userId + ")")
-                       databaseManager.createChat(model.userId, model.username)
+                       databaseManager.qcreateChat(model.username)
                        newUser.visible = false
                        searchResultsModel.clear()
                        findMe.text = ""
+                      databaseManager.updatePartners()
                    }
                }
            }
