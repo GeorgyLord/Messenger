@@ -29,27 +29,30 @@ class DatabaseManager : public QObject
     Q_OBJECT
     Q_PROPERTY(QStringList chatPartners READ getChatPartnersList NOTIFY chatPartnersChanged)
 public:
-    explicit DatabaseManager(QObject *parent = nullptr) : QObject(parent) {}
-    static bool initialize(const QString &dbPath = "client.db");
-    static bool createTables();
+    static DatabaseManager* instance();
+
+    //explicit DatabaseManager(QObject *parent = nullptr) : QObject(parent) {}
+    explicit DatabaseManager(QObject *parent = nullptr);
+    bool initialize(const QString &dbPath = "client.db");
+    bool createTables();
 
 
     //int saveMessage(const QString &text, const int &id_sender, const int &id_recipient, int status, qint64 time);
-    static int saveMessage(int id, int id_chat, const QString &text, const QString &sender, const QString &recipient, int status, qint64 timestamp);
+    int saveMessage(int id, int id_chat, const QString &text, const QString &sender, const QString &recipient, int status, qint64 timestamp);
     Q_INVOKABLE int qsaveMessage(int id, int id_chat, const QString &text, const QString &sender, const QString &recipient, int status, qint64 timestamp){
         return saveMessage(id, id_chat, text,sender, recipient, status, timestamp);
     }
 
-    static QList<DBMessage> getHistory();
-    static bool updateMessageStatus(int msgId, int newStatus);
+    QList<DBMessage> getHistory();
+    bool updateMessageStatus(int msgId, int newStatus);
     Q_INVOKABLE static bool deleteMessagesBySender(const QString &senderName);
     QStringList getChatPartnersList() {
         return m_chatPartners;
     }
     Q_INVOKABLE void updatePartners();
     QList<DBMessage> getMessagesForContact(const QString &username);
-    static QList<DBMessage> getHistoryForContact(const QString &contactName);
-    static int createChat(const QString &partner);
+    QList<DBMessage> getHistoryForContact(const QString &contactName);
+    int createChat(const QString &partner);
     Q_INVOKABLE int qcreateChat(const QString &partner){
         return createChat(partner);
     }
@@ -64,7 +67,7 @@ public:
     QList<DBMessage> getMessagesByChatId(int chatId);
     bool userExists(const QString &username);
     bool userExists(int userId);
-    static int getChatIdByUsernames(const QString &user1, const QString &user2);
+    int getChatIdByUsernames(const QString &user1, const QString &user2);
     Q_INVOKABLE int getChatId(const QString &u1, const QString &u2) {
         return getChatIdByUsernames(u1, u2);
     }

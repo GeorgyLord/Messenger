@@ -109,12 +109,9 @@ int main(int argc, char *argv[])
 
     //messageModel->addReceivedMessage("12", "My friend 2");
 
-    QTimer::singleShot(10000, client, [client]() {
-        // qDebug() << "[Main] Имитация ответа сервера через 5 секунд";
-        //emit client->loginResponse(1, "logged in");
-        // messageModel->addMessage("New", "NoneName", "Me", true);
-        emit client->testFindUserResponse();
-    });
+    // QTimer::singleShot(10000, client, [client]() {
+    //     emit client->testFindUserResponse();
+    // });
 
     //messageModel->clear();
     databaseManager->updatePartners();
