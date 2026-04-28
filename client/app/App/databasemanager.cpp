@@ -250,7 +250,6 @@ void DatabaseManager::updatePartners() {
     QStringList partners;
     QSqlQuery query;
 
-    // 1. Получаем имя ТЕКУЩЕГО пользователя
     QString me = SessionManager::instance()->username();
 
     if (me.isEmpty()) {
@@ -260,21 +259,21 @@ void DatabaseManager::updatePartners() {
         return;
     }
 
-    // 2. SQL запрос: выбираем только те чаты, где я - первый или второй владелец
-    // CASE проверяет: если я первый, берем имя второго. Если я второй, берем имя первого.
     QString sql = R"(
         SELECT
             CASE
-                WHEN first_owner = :me THEN second_owner
+                WHEN first_owner = :me1 THEN second_owner
                 ELSE first_owner
             END as partner_name
         FROM local_chats
-        WHERE first_owner = :me OR second_owner = :me
+        WHERE first_owner = :me2 OR second_owner = :me3
         ORDER BY timestamp DESC
     )";
 
     query.prepare(sql);
-    query.bindValue(":me", me);
+    query.bindValue(":me1", me);
+    query.bindValue(":me2", me);
+    query.bindValue(":me3", me);
 
     if (query.exec()) {
         while (query.next()) {
@@ -287,7 +286,6 @@ void DatabaseManager::updatePartners() {
         qDebug() << "[DB] Ошибка updatePartners SQL:" << query.lastError().text();
     }
 
-    // 3. Обновляем свойство только если список реально изменился
     if (m_chatPartners != partners) {
         m_chatPartners = partners;
         emit chatPartnersChanged();
