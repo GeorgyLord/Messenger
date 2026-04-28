@@ -24,7 +24,7 @@ build:
     - mingw32-make -j4
     - echo "=== Проверка результата ==="
     - dir *.exe
-    - echo "✅ Сборка завершена!"
+    - echo "Сборка завершена!"
   artifacts:
     paths:
       - client/app/App/*.exe
