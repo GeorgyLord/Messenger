@@ -1,32 +1,8 @@
-stages:
-  - build
-
-build:
-  stage: build
+test:
   tags:
     - windows
     - mingw
     - qt6
-  only:
-    - 23_03_26_frontend
-    - main
-    - master
   script:
-    - echo "=== Сборка проекта ==="
-    - cd client/app/App
-    - echo "=== Текущая директория: %CD% ==="
-    - dir
-    - echo "=== Настройка PATH ==="
-    - set PATH=C:/Qt/6.10.1/mingw_64/bin;C:/Qt/Tools/mingw1120_64/bin;%PATH%
-    - echo "=== Проверка qmake ==="
-    - qmake --version
-    - echo "=== Запуск qmake ==="
-    - qmake App.pro -spec win32-g++ CONFIG+=release
-    - echo "=== Компиляция ==="
-    - mingw32-make -j4
-    - echo "=== Проверка результата ==="
-    - dir *.exe
-    - echo "✅ Сборка завершена!"
-  artifacts:
-    paths:
-      - client/app/App/*.exe
+    - echo "Hello from GitLab CI"
+    - systeminfo | findstr /C:"OS Name"
