@@ -8,7 +8,7 @@ build:
     - mingw
     - qt6
   only:
-    - 23_03_26_frontend        # <-- Указываем вашу ветку
+    - 23_03_26_frontend
     - main
     - master
   script:
@@ -24,6 +24,8 @@ build:
     - qmake App.pro -spec win32-g++ CONFIG+=release
     - echo "=== Компиляция ==="
     - mingw32-make -j4
+    - echo "=== Проверка результата ==="
+    - dir *.exe
     - echo "✅ Сборка завершена!"
   artifacts:
     paths:
