@@ -4,7 +4,17 @@ test:
     - mingw
     - qt6
   script:
-    - Write-Host "Test"
-    - qmake --version
-    - cd client/app/App
-    - qmake App.pro
+    - Write-Host "=== Проверка компилятора ==="
+    - g++ --version
+    - Write-Host "=== Проверка cmake ==="
+    - cmake --version
+    - Write-Host "=== Попытка сборки ==="
+    - Set-Location client/app/App
+    - mkdir build -Force
+    - Set-Location build
+    - cmake .. -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release
+    - mingw32-make -j4
+  artifacts:
+    paths:
+      - client/app/App/build/appApp.exe
+    expire_in: 1 week
