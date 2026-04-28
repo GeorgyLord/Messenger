@@ -12,5 +12,3 @@ test:
     - Get-ChildItem
     - Write-Host "=== Запуск qmake ==="
     - qmake App.pro -spec win32-g++ CONFIG+=release
-    - Write-Host "=== Проверка созданных файлов ==="
-    - Get-ChildItem
