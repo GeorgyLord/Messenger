@@ -13,11 +13,11 @@ build:
     - master
   script:
     - echo "=== Сборка проекта ==="
-    - cd client\app\App
+    - cd client/app/App
     - echo "=== Текущая директория: %CD% ==="
     - dir
     - echo "=== Настройка PATH ==="
-    - set PATH=C:\Qt\6.10.1\mingw_64\bin;C:\Qt\Tools\mingw1120_64\bin;%PATH%
+    - set PATH=C:/Qt/6.10.1/mingw_64/bin;C:/Qt/Tools/mingw1120_64/bin;%PATH%
     - echo "=== Проверка qmake ==="
     - qmake --version
     - echo "=== Запуск qmake ==="
@@ -29,4 +29,4 @@ build:
     - echo "✅ Сборка завершена!"
   artifacts:
     paths:
-      - client\app\App\*.exe
+      - client/app/App/*.exe
