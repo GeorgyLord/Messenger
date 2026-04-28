@@ -168,13 +168,13 @@ void NetworkManager::emitCommandSignals(const QVariant &command){
             // qDebug() << "=====================================";
             //DatabaseManager::saveMessage(message->id,)
             message->recipient = SessionManager::instance()->username();
-            int current_chat_id = DatabaseManager::getChatIdByUsernames(message->sender, message->recipient);
+            int current_chat_id = DatabaseManager::instance()->getChatIdByUsernames(message->sender, message->recipient);
             if (current_chat_id == -1){
-                current_chat_id = DatabaseManager::createChat(message->sender);
+                current_chat_id = DatabaseManager::instance()->createChat(message->sender);
             }
 
             qDebug() << "[NM] Сохранение сообщения. Отправитель:" << message->sender << "Получатель:" << message->recipient;
-            DatabaseManager::saveMessage(message->id, current_chat_id, message->text,
+            DatabaseManager::instance()->saveMessage(message->id, current_chat_id, message->text,
                                          message->sender, message->recipient,
                                          message->status, QDateTime::currentDateTime().toSecsSinceEpoch());
 

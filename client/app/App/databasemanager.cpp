@@ -8,6 +8,17 @@
 #include <QFileInfo> // для вывода абсолютного пути
 #include "sessionmanager.h"
 
+
+static DatabaseManager* _instance = nullptr;
+
+DatabaseManager* DatabaseManager::instance() {
+    return _instance;
+}
+
+DatabaseManager::DatabaseManager(QObject *parent) : QObject(parent) {
+    _instance = this;
+}
+
 bool DatabaseManager::initialize(const QString &dbPath)
 {
     QString path = dbPath;
@@ -152,7 +163,7 @@ int DatabaseManager::createChat(const QString &partner)
     int newId = query.lastInsertId().toInt();
     qDebug() << "[DB] Создан новый чат с ID:" << newId;
 
-    //updatePartners();
+    updatePartners();
 
     return newId;
 }
@@ -529,12 +540,15 @@ int DatabaseManager::getChatIdByUsernames(const QString &user1, const QString &u
     QSqlQuery query;
     query.prepare(R"(
         SELECT id FROM local_chats
-        WHERE (first_owner = :u1 AND second_owner = :u2)
-           OR (first_owner = :u2 AND second_owner = :u1)
+        WHERE (first_owner = :u1_a AND second_owner = :u2_a)
+           OR (first_owner = :u2_b AND second_owner = :u1_b)
         LIMIT 1
     )");
-    query.bindValue(":u1", user1);
-    query.bindValue(":u2", user2);
+
+    query.bindValue(":u1_a", user1);
+    query.bindValue(":u2_a", user2);
+    query.bindValue(":u2_b", user2);
+    query.bindValue(":u1_b", user1);
 
     if (query.exec() && query.next()) {
         return query.value(0).toInt();

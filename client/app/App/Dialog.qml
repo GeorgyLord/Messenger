@@ -774,7 +774,7 @@ Item  {
                      newUser.visible = false
                      searchResultsModel.clear()
                      findMe.text = ""
-                     //databaseManager.updatePartners()
+                     databaseManager.updatePartners()
                    }
                }
            }
