@@ -167,6 +167,7 @@ void NetworkManager::emitCommandSignals(const QVariant &command){
             // qDebug() << "Id:              " << message->id;
             // qDebug() << "=====================================";
             //DatabaseManager::saveMessage(message->id,)
+            DatabaseManager::addUser(message->id_sender, message->sender, "", 0, 0);
             message->recipient = SessionManager::instance()->username();
             int current_chat_id = DatabaseManager::instance()->getChatIdByUsernames(message->sender, message->recipient);
             if (current_chat_id == -1){

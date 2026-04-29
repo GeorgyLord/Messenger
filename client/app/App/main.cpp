@@ -109,7 +109,7 @@ int main(int argc, char *argv[])
 
     //messageModel->addReceivedMessage("12", "My friend 2");
 
-    // QTimer::singleShot(10000, client, [client]() {
+    // QTimer::singleShot(1000, client, [client]() {
     //     emit client->testFindUserResponse();
     // });
 

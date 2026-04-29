@@ -495,7 +495,7 @@ bool DatabaseManager::userExists(int userId)
 //     return addUser(username, false);
 // }
 
-bool DatabaseManager::addUser(int userId, const QString &username, bool isOnline)
+bool DatabaseManager::addUser(int userId, const QString &username, const QString description, int isOnline, int last_seen)
 {
     if (userId <= 0) {
         qDebug() << "[DB] addUser: Ошибка - неверный ID пользователя:" << userId;
@@ -507,23 +507,27 @@ bool DatabaseManager::addUser(int userId, const QString &username, bool isOnline
         return false;
     }
 
-    // if (userExists(userId)) {
-    //     qDebug() << "[DB] Пользователь с ID" << userId << "уже существует, обновляем информацию";
-    //     return updateUserInfo(userId, username, isOnline);
-    // }
-
     QSqlQuery query;
-    query.prepare("INSERT INTO local_users (id, username, is_online) VALUES (:id, :username, :is_online)");
-    query.bindValue(":id", userId);
-    query.bindValue(":username", username);
-    query.bindValue(":is_online", isOnline ? 1 : 0);
+    query.prepare(R"(
+        INSERT OR REPLACE INTO local_users (user_id, username, description, is_online, last_seen_ts)
+        VALUES (:uid, :name, :desc, :online, :ts)
+    )");
+
+    query.bindValue(":uid", userId);
+    query.bindValue(":name", username);
+    query.bindValue(":desc", description);
+    query.bindValue(":online", isOnline);
+    query.bindValue(":ts", last_seen);
 
     if (!query.exec()) {
-        qDebug() << "[DB] Ошибка при добавлении пользователя:" << query.lastError().text();
+        qDebug() << "[DB] Ошибка при добавлении/обновлении пользователя:" << query.lastError().text();
         return false;
     }
 
-    qDebug() << "[DB] Добавлен новый пользователь:" << username << "с ID:" << userId << "online:" << isOnline;
+    qDebug() << "[DB] Пользователь успешно добавлен/обновлен:" << username
+             << "ID:" << userId
+             << "Online:" << (isOnline ? "Yes" : "No");
+
     return true;
 }
 

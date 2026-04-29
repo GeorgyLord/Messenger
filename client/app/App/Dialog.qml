@@ -770,6 +770,7 @@ Item  {
 
                    onClicked: {
                      console.log("Добавление пользователя: " + model.username + " (ID: " + model.userId + ")")
+                     databaseManager.qaddUser(model.userId, model.username, "", 0, 0);
                      databaseManager.qcreateChat(model.username)
                      newUser.visible = false
                      searchResultsModel.clear()

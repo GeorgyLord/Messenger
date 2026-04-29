@@ -13,17 +13,18 @@ struct Message {
     int id_chat;
     QString text;
     QString sender;
-    //int id_sender;
+    int id_sender;
     QString recipient;
-    //int id_recipient;
+    int id_recipient;
     QDateTime timestamp;
     int status; // 0=Sending, 1=Read
     Message() = default;
-    Message(int id, QString sender, QString recipient, QString text, QDateTime time, int status):
+    Message(int id, QString sender, int user_id_sender, QString recipient, QString text, QDateTime time, int status):
         id(id),
         text(text),
         sender(sender),
         recipient(recipient),
+        id_sender(user_id_sender),
         timestamp(time),
         status(status)
     {

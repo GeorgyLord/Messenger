@@ -62,7 +62,10 @@ public:
     Q_INVOKABLE QString getUsernameById(int userId);
     Q_INVOKABLE int getUserIdByUsername(const QString &username);
     //int addUser(const QString &username);
-    bool addUser(int userId, const QString &username, bool isOnline = false);
+    static bool addUser(int userId, const QString &username, const QString description, int isOnline, int last_seen);
+    Q_INVOKABLE bool qaddUser(int userId, const QString &username, const QString description, int isOnline, int last_seen){
+        return addUser(userId, username, description, isOnline, last_seen);
+    }
     void set_networkManager(NetworkManager* nm);
     QList<DBMessage> getMessagesByChatId(int chatId);
     bool userExists(const QString &username);

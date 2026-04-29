@@ -173,9 +173,10 @@ QSharedPointer<Message> PacketParser::parseReceivedMessage(const QString &data){
     // qDebug() << "------------------------------------";
     int id = params[1].toInt();
     QString senderName = params[2];
-    QString text = params.mid(3).join('\t');
+    int user_id = params[3].toInt();
+    QString text = params.mid(4).join('\t');
     //qDebug() << SessionManager::instance()->username();
-    return QSharedPointer<Message>::create(id, senderName, SessionManager::instance()->username(), text, QDateTime::currentDateTime(), 0);
+    return QSharedPointer<Message>::create(id, senderName, user_id, SessionManager::instance()->username(), text, QDateTime::currentDateTime(), 0);
 }
 
 
