@@ -460,13 +460,14 @@ QString DatabaseManager::getUsernameById(int userId){
 
 int DatabaseManager::getUserIdByUsername(const QString &username)
 {
+    qDebug() << "[DB] Ищем id пользователя:"<<username;
     if (username.isEmpty()) {
         qDebug() << "[DB] getUserIdByUsername: Пустое имя пользователя";
         return -1;
     }
 
     QSqlQuery query;
-    query.prepare("SELECT id FROM local_users WHERE username = :username");
+    query.prepare("SELECT user_id FROM local_users WHERE username = :username");
     query.bindValue(":username", username);
 
     if (query.exec() && query.next()) {

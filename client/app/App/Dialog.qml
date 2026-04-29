@@ -172,8 +172,9 @@ Item  {
             if (teee.text !== "" && currentChatPartner !== "") {
               //var partnerId = parseInt(currentChatPartner)
               var partnerId = databaseManager.getUserIdByUsername(currentChatPartner)
+
               networkManager.sendMess(partnerId, teee.text)
-              //console.log(currentChatPartner, partnerId)
+              console.log("AAAAAAAAAAAAAAA", currentChatPartner, partnerId)
               //messageModel.addSentMessage(teee.text, partnerId)
 
               var currentTime = Math.floor(Date.now() / 1000)
