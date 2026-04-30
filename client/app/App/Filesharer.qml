@@ -173,7 +173,7 @@ Item {
     color: "dimgray"
   }
 
-  =
+
   Rectangle {
     id: rightArea
     anchors.left: parent.left

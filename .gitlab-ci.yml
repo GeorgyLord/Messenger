@@ -1,20 +1,44 @@
-test:
+stages:
+  - build
+  - test
+
+# Переменные окружения
+variables:
+  QT_QPA_PLATFORM: offscreen
+
+build:
+  stage: build
   tags:
     - windows
     - mingw
     - qt6
   script:
-    - Write-Host "=== Проверка компилятора ==="
-    - g++ --version
-    - Write-Host "=== Проверка cmake ==="
-    - cmake --version
-    - Write-Host "=== Попытка сборки ==="
+    - Write-Host "=== Сборка проекта ==="
     - Set-Location client/app/App
     - mkdir build -Force
     - Set-Location build
-    - cmake .. -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release
+    - cmake .. -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=ON
     - mingw32-make -j4
   artifacts:
     paths:
       - client/app/App/build/appApp.exe
+      - client/app/App/build/db_test.exe
+    expire_in: 1 week
+
+test_db:
+  stage: test
+  tags:
+    - windows
+    - mingw
+    - qt6
+  script:
+    - Write-Host "=== Запуск тестов DatabaseManager ==="
+    - Set-Location client/app/App/build
+    - ./db_test.exe --gtest_output=xml:test_results.xml
+  artifacts:
+    when: always
+    reports:
+      junit: test_results.xml
+    paths:
+      - test_results.xml
     expire_in: 1 week
