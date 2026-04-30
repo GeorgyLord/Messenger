@@ -58,7 +58,7 @@ public:
     }
     int getChatIdByPartner(int &id_partnerName);
     int getChatIdByPartners(int userId1, int userId2);
-    bool deleteChat(const QString &partnerName);
+    Q_INVOKABLE bool deleteChat(const QString &partnerName);
     Q_INVOKABLE QString getUsernameById(int userId);
     Q_INVOKABLE int getUserIdByUsername(const QString &username);
     //int addUser(const QString &username);

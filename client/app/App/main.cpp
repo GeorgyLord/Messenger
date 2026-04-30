@@ -78,6 +78,13 @@ int main(int argc, char *argv[])
     client->connectToServer(host, port);
 
 
+    // QTimer timer;
+    // QObject::connect(&timer, &QTimer::timeout, []() {
+    //     qDebug() << "Прошло 5 секунд!";
+    // });
+    // timer.start(5000);
+
+
 
     //QObject *rootObject = engine.rootObjects().first();
 
@@ -109,12 +116,13 @@ int main(int argc, char *argv[])
 
     //messageModel->addReceivedMessage("12", "My friend 2");
 
+    // СИМУЛЯЦИЯ НАХОЖДЕНИЯ ПОЛЬЗОВАТЕЛЕй
     // QTimer::singleShot(1000, client, [client]() {
     //     emit client->testFindUserResponse();
     // });
 
     //messageModel->clear();
-    databaseManager->updatePartners();
+    //databaseManager->updatePartners();
     // qDebug() << databaseManager->getChatPartnersList();
     // ТЕСТ
     /*
