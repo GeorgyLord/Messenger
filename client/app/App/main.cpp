@@ -93,7 +93,7 @@ int main(int argc, char *argv[])
     //client->simulateRawResponse("230: userID=11 logged in");
 
     // СИМУЛЯЦИЯ ВХОДА В АККАУНТ
-    //client->simulateLogin(12, "My");
+    client->simulateLogin(12, "My");
 
     // СОЗДАНИЕ ЧАТА
     //databaseManager->createChat("My friend");
