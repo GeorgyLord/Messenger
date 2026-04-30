@@ -93,7 +93,7 @@ int main(int argc, char *argv[])
     //client->simulateRawResponse("230: userID=11 logged in");
 
     // СИМУЛЯЦИЯ ВХОДА В АККАУНТ
-    client->simulateLogin(12, "My");
+    //client->simulateLogin(12, "My");
 
     // СОЗДАНИЕ ЧАТА
     //databaseManager->createChat("My friend");
@@ -116,12 +116,13 @@ int main(int argc, char *argv[])
 
     //messageModel->addReceivedMessage("12", "My friend 2");
 
-    QTimer::singleShot(1000, client, [client]() {
-        emit client->testFindUserResponse();
-    });
+    // СИМУЛЯЦИЯ НАХОЖДЕНИЯ ПОЛЬЗОВАТЕЛЕй
+    // QTimer::singleShot(1000, client, [client]() {
+    //     emit client->testFindUserResponse();
+    // });
 
     //messageModel->clear();
-    databaseManager->updatePartners();
+    //databaseManager->updatePartners();
     // qDebug() << databaseManager->getChatPartnersList();
     // ТЕСТ
     /*

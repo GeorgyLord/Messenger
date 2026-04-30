@@ -79,6 +79,7 @@ void NetworkManager::emitResponseSignals(QSharedPointer<Response> response){
             SessionManager::instance()->login(loginResp->userID, m_current_username);
             qDebug() << "Успешный вход. user_id ="<< m_current_user_id << "username ="<<m_current_username;
             qDebug() << SessionManager::instance()->username();
+            DatabaseManager::instance()->updatePartners();
             emit loginResponse(loginResp->userID, loginResp->message);
         }
         if (response->message == "No content") {
@@ -119,6 +120,10 @@ void NetworkManager::emitResponseSignals(QSharedPointer<Response> response){
             QSharedPointer<FindUserResponse> findUserResp = response.staticCast<FindUserResponse>();
             QVariantList usersList;
             for (const auto &user : findUserResp->users) {
+                if (user.username == m_current_username) {
+                    continue;
+                }
+
                 QVariantMap userMap;
                 userMap["uid"] = user.uid;
                 userMap["username"] = user.username;
