@@ -131,11 +131,13 @@ Item  {
         }
 
         onAccepted: {
-          if (teee.text !== "" && currentChatPartner !== "") {
-            networkManager.sendMess(currentChatPartner, teee.text)
-            messageModel.addSentMessage(teee.text, currentChatPartner)
-            teee.text = ""
-          }
+          // ОТПРАВКА СООБЩЕНИЦ ПРИ НАЖАТИИ ENTER
+
+          // if (teee.text !== "" && currentChatPartner !== "") {
+          //   networkManager.sendMess(currentChatPartner, teee.text)
+          //   messageModel.addSentMessage(teee.text, currentChatPartner)
+          //   teee.text = ""
+          // }
         }
       }
     }
@@ -174,7 +176,7 @@ Item  {
               var partnerId = databaseManager.getUserIdByUsername(currentChatPartner)
 
               networkManager.sendMess(partnerId, teee.text)
-              console.log("AAAAAAAAAAAAAAA", currentChatPartner, partnerId)
+              console.log("Отпрвка сообщения (кому):", currentChatPartner, partnerId)
               //messageModel.addSentMessage(teee.text, partnerId)
 
               var currentTime = Math.floor(Date.now() / 1000)
@@ -183,6 +185,7 @@ Item  {
               var chatId = databaseManager.getChatId(myName, partnerName)
               databaseManager.qsaveMessage(0,chatId,teee.text, myName, partnerName, 0, currentTime)
               teee.text = ""
+              messageModel.loadMessagesForContact(currentChatPartner)
             }
         }
       }
@@ -196,6 +199,7 @@ Item  {
     width: 30
     height: 30
     flat: true
+    visible: currentChatPartner !== ""
 
     contentItem: Text {
       text: "⋮"
@@ -228,7 +232,7 @@ Item  {
       }
 
       onTriggered: {
-        databaseManager.deleteMessagesBySender("currentChatPartner")
+        databaseManager.deleteMessagesBySender(currentChatPartner)
         messageModel.clear()
       }
     }

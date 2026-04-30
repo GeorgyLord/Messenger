@@ -415,27 +415,36 @@ QList<DBMessage> DatabaseManager::getHistoryForContact(const QString &contactNam
 
 bool DatabaseManager::deleteChat(const QString &partnerName)
 {
+    this->deleteMessagesBySender(partnerName);
+
     QString me = SessionManager::instance()->username();
-    if (me.isEmpty()) return false;
 
-    qDebug() << "[DB] Удаление чата с:" << partnerName;
+    if (me.isEmpty() || partnerName.isEmpty()) {
+        qDebug() << "[DB] Ошибка удаления: пустые имена пользователей";
+        return false;
+    }
+
+    qDebug() << "[DB] Удаление записи чата с:" << partnerName << "(сообщения сохраняются)";
+
     QSqlQuery query;
+    query.prepare(R"(
+        DELETE FROM local_chats
+        WHERE (first_owner = :me1 AND second_owner = :p1)
+           OR (first_owner = :p2 AND second_owner = :me2)
+    )");
 
-    // 1. Удаляем сообщения
-    query.prepare("DELETE FROM local_messages WHERE (sender = :me AND recipient = :p) OR (sender = :p AND recipient = :me)");
-    query.bindValue(":me", me);
-    query.bindValue(":p", partnerName);
-    query.exec();
-
-    // 2. Удаляем сам чат
-    query.prepare("DELETE FROM local_chats WHERE (first_owner = :me AND second_owner = :p) OR (first_owner = :p AND second_owner = :me)");
-    query.bindValue(":me", me);
-    query.bindValue(":p", partnerName);
+    query.bindValue(":me1", me);
+    query.bindValue(":p1", partnerName);
+    query.bindValue(":p2", partnerName);
+    query.bindValue(":me2", me);
 
     if (query.exec()) {
+        qDebug() << "[DB] Запись чата удалена из списка";
         updatePartners();
         return true;
     }
+
+    qDebug() << "[DB] Ошибка SQL при удалении чата:" << query.lastError().text();
     return false;
 }
 
