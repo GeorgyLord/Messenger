@@ -161,16 +161,16 @@ void NetworkManager::emitCommandSignals(const QVariant &command){
         QSharedPointer<Message> message = command.value<QSharedPointer<Message>>();
         //qDebug() << "Получено сообщение: "<<message;
         if (message) { // Проверка на нулевой указатель
-            // qDebug() << "========== НОВОЕ СООБЩЕНИЕ ==========";
-            // qDebug() << "ID отправителя:  " << message->id_sender;
-            // qDebug() << "Имя отправителя: " << message->sender;
-            // qDebug() << "Текст:           " << message->text;
-            // qDebug() << "ID получателя:   " << message->id_recipient;
-            // qDebug() << "Имя получателя:  " << message->recipient;
-            // qDebug() << "Время:           " << message->timestamp.toString("yyyy-MM-dd HH:mm:ss");
-            // qDebug() << "Статус:          " << message->status;
-            // qDebug() << "Id:              " << message->id;
-            // qDebug() << "=====================================";
+            qDebug() << "========== НОВОЕ СООБЩЕНИЕ ==========";
+            qDebug() << "ID отправителя:  " << message->id_sender;
+            qDebug() << "Имя отправителя: " << message->sender;
+            qDebug() << "Текст:           " << message->text;
+            qDebug() << "ID получателя:   " << message->id_recipient;
+            qDebug() << "Имя получателя:  " << message->recipient;
+            qDebug() << "Время:           " << message->timestamp.toString("yyyy-MM-dd HH:mm:ss");
+            qDebug() << "Статус:          " << message->status;
+            qDebug() << "Id:              " << message->id;
+            qDebug() << "=====================================";
             //DatabaseManager::saveMessage(message->id,)
             DatabaseManager::addUser(message->id_sender, message->sender, "", 0, 0);
             message->recipient = SessionManager::instance()->username();
@@ -184,17 +184,18 @@ void NetworkManager::emitCommandSignals(const QVariant &command){
                                          message->sender, message->recipient,
                                          message->status, QDateTime::currentDateTime().toSecsSinceEpoch());
 
-            emit receivedMess(message->sender, message->text);
+            //emit receivedMess(message->sender, message->text);
         }
     }
 }
 
-void NetworkManager::simulateIncomingMessage(int messId, const QString &senderName, const QString &text) {
+void NetworkManager::simulateIncomingMessage(int messId, const QString &senderName, int id_user, const QString &text) {
     qDebug() << "[SIMULATION] Входящее сообщение от сервера...";
 
-    QString rawMessage = QString("MESS\t%1\t%2\t%3")
+    QString rawMessage = QString("MESS\t%1\t%2\t%3\t%4")
                              .arg(messId)
                              .arg(senderName)
+                             .arg(id_user)
                              .arg(text);
 
     QByteArray data = rawMessage.toUtf8();

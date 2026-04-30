@@ -166,11 +166,11 @@ QVariant PacketParser::parseReceivedCommand(const QByteArray &data){
 QSharedPointer<Message> PacketParser::parseReceivedMessage(const QString &data){
     //qDebug() << "Строка = " <<data;
     QStringList params = data.split('\t');
-    // qDebug() << "--- Получены данные для парсинга ---";
-    // for (int i = 0; i < params.size(); ++i) {
-    //     qDebug() << "Index" << i << ":" << params[i];
-    // }
-    // qDebug() << "------------------------------------";
+    qDebug() << "--- Получены данные для парсинга ---";
+    for (int i = 0; i < params.size(); ++i) {
+        qDebug() << "Index" << i << ":" << params[i];
+    }
+    qDebug() << "------------------------------------";
     int id = params[1].toInt();
     QString senderName = params[2];
     int user_id = params[3].toInt();

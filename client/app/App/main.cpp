@@ -93,13 +93,15 @@ int main(int argc, char *argv[])
     //client->simulateRawResponse("230: userID=11 logged in");
 
     // СИМУЛЯЦИЯ ВХОДА В АККАУНТ
-    client->simulateLogin(12, "My");
+    //client->simulateLogin(12, "My");
 
     // СОЗДАНИЕ ЧАТА
     //databaseManager->createChat("My friend");
 
     //databaseManager->saveMessage(1, 1, "textt", "from", "to", 0, 146654658);
-    //client->simulateIncomingMessage(1, "Friend", "dewqdd");
+
+    // СИМУЛЯЦИЯ ПОЛУЧЕНИЯ СООБЩЕНИЯ
+    //client->simulateIncomingMessage(1, "Friend", 1, "dewqdd");
 
     //qDebug() << client->getCurrentUserId();
 

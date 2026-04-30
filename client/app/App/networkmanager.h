@@ -44,7 +44,7 @@ public:
     Q_INVOKABLE void testFindUserResponse();
     void simulateLogin(int userId, const QString &username);
     void simulateLoginSuccess();
-    void simulateIncomingMessage(int messId, const QString &senderName, const QString &text);
+    void simulateIncomingMessage(int messId, const QString &senderName, int id_user, const QString &text);
 
 signals:
     void loginResponse(int userID, const QString &message);
@@ -57,7 +57,7 @@ signals:
     void fileDelResponse(int code, const QString &message, int fileID);
     void historyResponse(int code, const QString &message, const QList<Message> &messages);
     void errorResponse(int code, const QString &message);
-    void receivedMess(const QString &senderName, const QString &text);
+    //void receivedMess(const QString &senderName, const QString &text);
     // void findUserResponse(const QList<int> uid);
     //void findUserListReceived(const QList<UserInfo> &users);
     void findUserListReceived(const QVariantList &users);
