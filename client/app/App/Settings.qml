@@ -39,10 +39,12 @@ Item {
   }
 
   Button {
-    x: 0
-    y: 640
+    id: transferButton
     width: 290
     height: 80
+    anchors.bottom: chatButton.top
+    anchors.bottomMargin: 0
+
     MouseArea {
       anchors.fill: parent
       hoverEnabled: true
@@ -52,6 +54,10 @@ Item {
         fileSuccess()
         isExiting = true
       }
+    }
+    Image {
+      source: "file:../../images/gradient_1440_1024.png"
+      anchors.fill: parent
     }
     Rectangle {
       x: 0
@@ -67,13 +73,29 @@ Item {
       width: 290
       color: "dimgray"
     }
+    Text {
+      text: "Передача файлов"
+      font.pixelSize: 20
+      x: 50
+      y: 25
+    }
+    Image {
+      x: 20
+      y: 30
+      height: 20
+      width: 20
+      source: "file:../../images/swap_horiz.png"
+      fillMode: Image.PreserveAspectCrop
+    }
   }
 
   Button {
-    x: 0
-    y: 720
+    id: chatButton
     width: 290
     height: 80
+    anchors.bottom: parent.bottom
+    anchors.bottomMargin: 0
+
     MouseArea {
       anchors.fill: parent
       hoverEnabled: true
@@ -102,57 +124,22 @@ Item {
       width: 290
       color: "dimgray"
     }
+    Text {
+      text: "Чат"
+      font.pixelSize: 20
+      x: 50
+      y: 25
+    }
+    Image {
+      x: 20
+      y: 30
+      height: 20
+      width: 20
+      source: "file:../../images/4644327-200.png"
+      fillMode: Image.PreserveAspectCrop
+    }
   }
 
-  Rectangle {
-    x: 0
-    y: 720
-    height: 1
-    width: 290
-    color: "dimgray"
-  }
-
-  Text {
-    text: "Чат"
-    font.pixelSize: 20
-    x: 50
-    y: 745
-  }
-
-  Rectangle {
-    x: 0
-    y: 640
-    height: 1
-    width: 290
-    color: "dimgray"
-  }
-
-  Text {
-    text: "Передача файлов"
-    font.pixelSize: 20
-    x: 50
-    y: 665
-  }
-
-  Image {
-    x: 20
-    y: 670
-    height: 20
-    width: 20
-    source: "file:../../images/swap_horiz.png"
-    fillMode: Image.PreserveAspectCrop
-  }
-
-  Image {
-    x: 20
-    y: 750
-    height: 20
-    width: 20
-    source: "file:../../images/4644327-200.png"
-    fillMode: Image.PreserveAspectCrop
-  }
-
-  // Правый контейнер - теперь адаптивный
   Rectangle {
     id: rightContainer
     anchors.left: parent.left
@@ -315,7 +302,6 @@ Item {
     }
   }
 
-  // Второй блок - адаптивный
   Rectangle {
     id: secondContainer
     anchors.left: parent.left
