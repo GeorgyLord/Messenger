@@ -3,15 +3,31 @@ cmake_minimum_required(VERSION 3.16)
 project(App VERSION 0.1 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_AUTORCC ON)
+set(CMAKE_AUTOUIC ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Quick Sql)
+find_package(Qt6 REQUIRED COMPONENTS Core Quick Sql Network)
 
 qt_standard_project_setup(REQUIRES 6.8)
 
 qt_add_executable(appApp
     main.cpp
+    coreconnector.cpp
+    coreconnector.h
+    messagemodel.cpp
+    messagemodel.h
+    databasemanager.cpp
+    databasemanager.h
     networkmanager.cpp
     networkmanager.h
+    packetparser.cpp
+    packetparser.h
+    responses.h
+    sessionmanager.cpp
+    sessionmanager.h
+    types.cpp
+    types.h
 )
 
 qt_add_qml_module(appApp
@@ -22,27 +38,9 @@ qt_add_qml_module(appApp
         Filesharer.qml
         Settings.qml
         Dialog.qml
-    SOURCES
-        coreconnector.h
-        coreconnector.cpp
-        messagemodel.h
-        messagemodel.cpp
-        databasemanager.h
-        databasemanager.cpp
-        networkmanager.h
-        networkmanager.cpp
-        responses.h
-        packetparser.h
-        packetparser.cpp
-        QML_FILES Authorization.qml
-        SOURCES sessionmanager.h sessionmanager.cpp
-        SOURCES
-        SOURCES types.h types.cpp
+        Authorization.qml
 )
 
-# Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
-# If you are developing for iOS or macOS you should consider setting an
-# explicit, fixed bundle identifier manually though.
 set_target_properties(appApp PROPERTIES
     MACOSX_BUNDLE_GUI_IDENTIFIER com.example.appApp
     MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
@@ -52,8 +50,11 @@ set_target_properties(appApp PROPERTIES
 )
 
 target_link_libraries(appApp
-    PRIVATE Qt6::Quick
-    Qt6::Sql
+    PRIVATE 
+        Qt6::Core
+        Qt6::Quick
+        Qt6::Sql
+        Qt6::Network
 )
 
 include(GNUInstallDirs)
@@ -78,5 +79,34 @@ set(CPACK_GENERATOR "NSIS")
 set(CPACK_NSIS_MUI_ICON "${CMAKE_SOURCE_DIR}/images/BlueBirdIcon.ico")
 set(CPACK_NSIS_MUI_UNIICON "${CMAKE_SOURCE_DIR}/images/BlueBirdIcon.ico")
 
-include(CPack)
+# ============================================
+# ТЕСТЫ (ВКЛЮЧЕНЫ)
+# ============================================
 
+option(BUILD_TESTS "Build unit tests" ON)
+
+if(BUILD_TESTS)
+    enable_testing()
+    
+    find_package(GTest REQUIRED)
+    
+    add_executable(db_test
+        tests/test_databasemanager.cpp
+        databasemanager.cpp
+        sessionmanager.cpp
+    )
+    
+    target_link_libraries(db_test
+        PRIVATE 
+            Qt6::Core
+            Qt6::Sql
+            Qt6::Network
+            GTest::gtest_main
+    )
+    
+    target_include_directories(db_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+    add_test(NAME DatabaseManagerTest COMMAND db_test)
+    message(STATUS "Tests enabled. DatabaseManager test added.")
+endif()
+
+include(CPack)
