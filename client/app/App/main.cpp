@@ -101,7 +101,7 @@ int main(int argc, char *argv[])
     //databaseManager->saveMessage(1, 1, "textt", "from", "to", 0, 146654658);
 
     // СИМУЛЯЦИЯ ПОЛУЧЕНИЯ СООБЩЕНИЯ
-    //client->simulateIncomingMessage(1, "Friend", 1, "dewqdd");
+    //client->simulateIncomingMessage(1, "user1", 1, QString::fromUtf8("New test\n\0", 10));
 
     //qDebug() << client->getCurrentUserId();
 

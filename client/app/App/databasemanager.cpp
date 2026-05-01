@@ -45,9 +45,10 @@ bool DatabaseManager::createTables()
 
     //PRIMARY KEY AUTOINCREMENT
     // status: 0=Sending, 1=Read
+    // server_id INTEGER UNIQUE NOT NULL,
     QString createMsgTable = R"(
         CREATE TABLE IF NOT EXISTS local_messages (
-            id INTEGER,
+            id INTEGER PRIMARY KEY,
             id_chat INTEGER,
             text TEXT,
             sender TEXT,
@@ -173,40 +174,41 @@ int DatabaseManager::saveMessage(int id, int id_chat, const QString &text, const
 {
     qDebug() << "[DB] Сохранение сообщения с конкретным ID:" << id << "в id-чат" << id_chat;
 
-    if (id_chat <= 0) {
-        qDebug() << "[DB] Ошибка: Неверный id_chat";
-        return -1;
-    }
+    // if (id_chat <= 0) {
+    //     qDebug() << "[DB] Ошибка: Неверный id_chat";
+    //     return -1;
+    // }
 
-    QSqlQuery query;
-    query.prepare(R"(
-        INSERT INTO local_messages (id, id_chat, text, sender, recipient, timestamp, status)
-        VALUES (:id, :id_chat, :text, :sender, :recipient, :time, :status)
-    )");
+    // QSqlQuery query;
+    // query.prepare(R"(
+    //     INSERT OR IGNORE INTO local_messages (id, id_chat, text, sender, recipient, timestamp, status)
+    //     VALUES (:id, :id_chat, :text, :sender, :recipient, :time, :status)
+    // )");
 
-    query.bindValue(":id", id);
-    query.bindValue(":id_chat", id_chat);
-    query.bindValue(":text", text);
-    query.bindValue(":sender", sender);
-    query.bindValue(":recipient", recipient);
-    query.bindValue(":time", timestamp);
-    query.bindValue(":status", status);
+    // query.bindValue(":id", id);
+    // query.bindValue(":id_chat", id_chat);
+    // query.bindValue(":text", text);
+    // query.bindValue(":sender", sender);
+    // query.bindValue(":recipient", recipient);
+    // query.bindValue(":time", timestamp);
+    // query.bindValue(":status", status);
 
-    if (!query.exec()) {
-        qDebug() << "[DB] Ошибка вставки сообщения с ID" << id << ":" << query.lastError().text();
-        return -1;
-    }
+    // if (!query.exec()) {
+    //     qDebug() << "[DB] Ошибка вставки сообщения с ID" << id << ":" << query.lastError().text();
+    //     return -1;
+    // }
 
-    QSqlQuery chatUpdate;
-    chatUpdate.prepare("UPDATE local_chats SET last_message = :text, timestamp = :time WHERE id = :id_chat");
-    chatUpdate.bindValue(":text", text);
-    chatUpdate.bindValue(":time", timestamp);
-    chatUpdate.bindValue(":id_chat", id_chat);
-    chatUpdate.exec();
+    // QSqlQuery chatUpdate;
+    // chatUpdate.prepare("UPDATE local_chats SET last_message = :text, timestamp = :time WHERE id = :id_chat");
+    // chatUpdate.bindValue(":text", text);
+    // chatUpdate.bindValue(":time", timestamp);
+    // chatUpdate.bindValue(":id_chat", id_chat);
+    // chatUpdate.exec();
 
-    //updatePartners();
+    // //updatePartners();
 
-    return id;
+    // return id;
+    return -1;
 }
 
 QList<DBMessage> DatabaseManager::getHistory()
