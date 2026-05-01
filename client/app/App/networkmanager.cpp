@@ -17,6 +17,12 @@ NetworkManager::NetworkManager(QObject *parent)
     connect(responseWaitingTimer, &QTimer::timeout, this, &NetworkManager::onTimeout);
 }
 
+NetworkManager::~NetworkManager(){
+    if (getState()) {
+        disconnectFromServer();
+    }
+}
+
 bool NetworkManager::getState(){
     return is_connected;
 }
@@ -31,6 +37,7 @@ void NetworkManager::connectToServer(const QString &host, qint32 port) {
 
 void NetworkManager::disconnectFromServer(){
     if (is_connected) {
+        sendText("exit");
         socket->disconnectFromHost();
     } else {
         qDebug() << "вы не подключены к серверу.";
