@@ -2,7 +2,7 @@ import QtQuick 2.15
 import QtQuick.Window 2.15
 import QtQuick.Controls
 
-Item  {}/*
+Item  {
         id:login
         anchors.fill: parent
         property bool isExiting: true
