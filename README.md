@@ -40,6 +40,13 @@ make
 ./server
 ```
 
+### Клиент (Windows)
+В терминале MSYS2 64:
+
+```bash
+pacman -S mingw-w64-x86_64-gtest
+```
+
 ## Как работать с Git
 - Устанавливаем git bash по видеоролику
 - Через git clone в qt creator клонируем проект
