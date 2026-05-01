@@ -2,8 +2,7 @@ import QtQuick 2.15
 import QtQuick.Window 2.15
 import QtQuick.Controls 2.15
 
-Item  {}
-  /*
+Item  {
   id: dialog
   anchors.fill: parent
   property int heiword: 100
@@ -184,7 +183,7 @@ Item  {}
               var myName = Session.username
               var partnerName = currentChatPartner
               var chatId = databaseManager.getChatId(myName, partnerName)
-              databaseManager.qsaveMessage(0,chatId,teee.text, myName, partnerName, 0, currentTime)
+              //databaseManager.qsaveMessage(0,chatId,teee.text, myName, partnerName, 0, currentTime)
               teee.text = ""
               messageModel.loadMessagesForContact(currentChatPartner)
             }
