@@ -13,7 +13,7 @@ ApplicationWindow {
     Loader {
         id: mainLoader
         anchors.fill: parent
-        source: "Filesharer.qml"
+        source: "Login.qml"
     }
     function showDialogPage() {
         mainLoader.source = "Dialog.qml"
