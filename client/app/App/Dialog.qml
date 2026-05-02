@@ -214,7 +214,7 @@ Item  {
               var currentTime = Math.floor(Date.now() / 1000)
               var myName = Session.username
               var partnerName = currentChatPartner
-              var chatId = databaseManager.getChatIdByUsernames(myName, partnerName)
+              var chatId = databaseManager.getChatId(myName, partnerName)
               databaseManager.qsaveMessage(-1, chatId, teee.text, myName, partnerName, 0, currentTime)
               teee.text = ""
               messageModel.loadMessagesForContact(currentChatPartner)
