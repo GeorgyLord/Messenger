@@ -180,6 +180,20 @@ int DatabaseManager::saveMessage(int id_server, int id_chat, const QString &text
         return -1;
     }
 
+    if (id_server != -1) {
+        QSqlQuery checkQuery;
+        checkQuery.prepare("SELECT id_local FROM local_messages WHERE id_server = :sid");
+        checkQuery.bindValue(":sid", id_server);
+
+        if (checkQuery.exec() && checkQuery.next()) {
+            int existingLocalId = checkQuery.value(0).toInt();
+            qDebug() << "[DB] Сообщение с id_server =" << id_server << "уже существует id_local =" << existingLocalId;
+            return existingLocalId;
+        }
+    }
+
+    qDebug() << "[DB] Сохранение сообщения. Server ID:" << id_server << "в чат:" << id_chat;
+
     QSqlQuery query;
     query.prepare(R"(
         INSERT INTO local_messages (id_server, id_chat, text, sender, recipient, timestamp, status)
