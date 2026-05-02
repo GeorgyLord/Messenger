@@ -111,6 +111,7 @@ if(BUILD_TESTS)
     target_link_libraries(packetparser_test
         PRIVATE 
             Qt6::Core
+            Qt6::Sql
             GTest::gtest_main
     )
     
