@@ -20,12 +20,44 @@ Item  {
     z: -1
   }
 
-  Text {
-    text: "PTP MESSENGER          +"
+  Row {
     x: 10
     y: 10
-    font.pointSize: 18
-  }
+    spacing: 12
+
+    Text {
+      text: "PTP MESSENGER"
+      font.pointSize: 18
+      font.family: "Arial"
+      font.weight: Font.Bold
+      color: "#333333"
+    }
+
+    Rectangle {
+      id: connectionIndicator
+      width: 12
+      height: 12
+      radius: 6
+      anchors.verticalCenter: parent.verticalCenter
+
+      color: networkManager.getState() ? "#4CAF50" : "#F44336"
+
+      Behavior on color {
+        ColorAnimation {
+          duration: 300
+        }
+      }
+
+      ToolTip.visible: statusMouseArea.containsMouse
+      ToolTip.text: networkManager.isConnected ? "Подключено к серверу" : "Соединение разорвано"
+
+      MouseArea {
+       id: statusMouseArea
+       anchors.fill: parent
+       hoverEnabled: true
+      }
+    }
+   }
 
   Rectangle {
     x: 0
@@ -182,8 +214,8 @@ Item  {
               var currentTime = Math.floor(Date.now() / 1000)
               var myName = Session.username
               var partnerName = currentChatPartner
-              var chatId = databaseManager.getChatId(myName, partnerName)
-              //databaseManager.qsaveMessage(0,chatId,teee.text, myName, partnerName, 0, currentTime)
+              var chatId = databaseManager.getChatIdByUsernames(myName, partnerName)
+              databaseManager.qsaveMessage(-1, chatId, teee.text, myName, partnerName, 0, currentTime)
               teee.text = ""
               messageModel.loadMessagesForContact(currentChatPartner)
             }
@@ -535,19 +567,21 @@ Item  {
   Window {
     id: newUser
     visible: false
-    height: 520
-    width: 560
+    height: 550
+    width: 450
     color: "white"
     title: "ДОБАВИТЬ ПОЛЬЗОВАТЕЛЯ"
     modality: Qt.ApplicationModal
-    minimumWidth: 420
-    minimumHeight: 470
+    minimumWidth: 400
+    minimumHeight: 500
 
     Rectangle {
+      id: modalHeader
       width: parent.width
       height: 50
       color: "#f0f0f0"
       radius: 5
+      z:2
 
       Rectangle {
         width: parent.width
@@ -649,7 +683,7 @@ Item  {
              console.log("Результаты поиска обновлены (только ID), найдено: " + uides.length)
          }
          function onFindUserListReceived(users) {
-           console.log("=== Получен список пользователей с полными данными ===")
+           console.log("Получен список пользователей с полными данными")
            console.log("Количество пользователей: " + users.length)
 
            searchResultsModel.clear()
@@ -661,9 +695,9 @@ Item  {
 
            for (var i = 0; i < users.length; i++) {
                var user = users[i]
-               console.log("Пользователь " + i + ": ID=" + user.uid +
-                          ", Имя=" + user.username +
-                          ", Описание=" + user.description)
+               // console.log("Пользователь " + i + ": ID=" + user.uid +
+               //            ", Имя=" + user.username +
+               //            ", Описание=" + user.description)
                searchResultsModel.append({
                    "userId": user.uid.toString(),
                    "username": user.username,

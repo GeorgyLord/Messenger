@@ -95,7 +95,7 @@ void MessageModel::loadHistory()
 
     for(const DBMessage &dbMsg : dbHistory) {
         Message msg;
-        msg.id = dbMsg.id;
+        msg.id = dbMsg.id_server;
         msg.text = dbMsg.text;
         msg.sender = dbMsg.sender;
         msg.timestamp = QDateTime::fromSecsSinceEpoch(dbMsg.timestamp);
@@ -154,7 +154,7 @@ void MessageModel::loadMessagesForContact(const QString &contactName) {
 
     for (const DBMessage &dbMsg : history) {
         Message msg;
-        msg.id = dbMsg.id;
+        msg.id = dbMsg.id_server;
         msg.text = dbMsg.text;
         msg.sender = dbMsg.sender;
         msg.timestamp = QDateTime::fromSecsSinceEpoch(dbMsg.timestamp);

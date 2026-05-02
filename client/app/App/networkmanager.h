@@ -6,6 +6,7 @@
 #include <QTextStream>
 #include <QTimer>
 #include "packetparser.h"
+#include <QDebug>
 
 struct UserInfo {
     int uid;
@@ -32,7 +33,7 @@ public:
     Q_INVOKABLE void sendStatusUser(int userID);
     Q_INVOKABLE void sendStatusMess(int messID);
     Q_INVOKABLE void sendMess(int userID, const QString &text);
-    bool getState();
+    Q_INVOKABLE bool getState();
 
     // Геттеры
     Q_INVOKABLE int getCurrentUserId() const { return m_current_user_id; }

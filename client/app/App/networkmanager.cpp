@@ -18,12 +18,12 @@ NetworkManager::NetworkManager(QObject *parent)
 }
 
 NetworkManager::~NetworkManager(){
-    if (getState()) {
-        disconnectFromServer();
-    }
+    qDebug() << "[NM] Начинаю удаление NetworkManager";
+    disconnectFromServer();
 }
 
 bool NetworkManager::getState(){
+    // return true;
     return is_connected;
 }
 
@@ -36,6 +36,7 @@ void NetworkManager::connectToServer(const QString &host, qint32 port) {
 }
 
 void NetworkManager::disconnectFromServer(){
+    qDebug() << "[NM] Отключение от сервера";
     if (is_connected) {
         sendText("exit");
         socket->disconnectFromHost();
@@ -100,8 +101,13 @@ void NetworkManager::emitResponseSignals(QSharedPointer<Response> response){
             QSharedPointer<StatusUserResponse> userStatusResp = response.staticCast<StatusUserResponse>();
             emit statusUserResponse(userStatusResp->code, userStatusResp->message, userStatusResp->userID);
         }
-        if (response->message == "delivered") {
+        if (response->message == "delivered" || response->message == "awaiting") {
             QSharedPointer<StatusMessResponse> messStatusResp =  response.staticCast<StatusMessResponse>();
+            int status_message = 0;
+            if (response->message == "delivered"){
+                status_message = 1;
+            }
+            DatabaseManager::instance()->assignServerId(messStatusResp->messID, status_message);
             emit statusMessResponse(messStatusResp->code, messStatusResp->message, messStatusResp->messID);
         }
         if (response->message == "shared") {
@@ -187,9 +193,13 @@ void NetworkManager::emitCommandSignals(const QVariant &command){
             }
 
             qDebug() << "[NM] Сохранение сообщения. Отправитель:" << message->sender << "Получатель:" << message->recipient;
-            DatabaseManager::instance()->saveMessage(message->id, current_chat_id, message->text,
-                                         message->sender, message->recipient,
-                                         message->status, QDateTime::currentDateTime().toSecsSinceEpoch());
+            DatabaseManager::instance()->saveMessage(message->id,
+                                        current_chat_id,
+                                        message->text,
+                                        message->sender,
+                                        message->recipient,
+                                        1,
+                                        QDateTime::currentDateTime().toSecsSinceEpoch());
 
             //emit receivedMess(message->sender, message->text);
         }

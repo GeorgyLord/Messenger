@@ -48,7 +48,8 @@ bool DatabaseManager::createTables()
     // server_id INTEGER UNIQUE NOT NULL,
     QString createMsgTable = R"(
         CREATE TABLE IF NOT EXISTS local_messages (
-            id INTEGER PRIMARY KEY,
+            id_local INTEGER PRIMARY KEY AUTOINCREMENT,
+            id_server INTEGER DEFAULT -1,
             id_chat INTEGER,
             text TEXT,
             sender TEXT,
@@ -170,9 +171,9 @@ int DatabaseManager::createChat(const QString &partner)
 }
 
 
-int DatabaseManager::saveMessage(int id, int id_chat, const QString &text, const QString &sender, const QString &recipient, int status, qint64 timestamp)
+int DatabaseManager::saveMessage(int id_server, int id_chat, const QString &text, const QString &sender, const QString &recipient, int status, qint64 timestamp)
 {
-    qDebug() << "[DB] Сохранение сообщения с конкретным ID:" << id << "в id-чат" << id_chat;
+    qDebug() << "[DB] Сохранение сообщения с конкретным ID:" << id_server << "в id-чат" << id_chat;
 
     if (id_chat <= 0) {
         qDebug() << "[DB] Ошибка: Неверный id_chat";
@@ -181,11 +182,11 @@ int DatabaseManager::saveMessage(int id, int id_chat, const QString &text, const
 
     QSqlQuery query;
     query.prepare(R"(
-        INSERT OR IGNORE INTO local_messages (id, id_chat, text, sender, recipient, timestamp, status)
-        VALUES (:id, :id_chat, :text, :sender, :recipient, :time, :status)
+        INSERT INTO local_messages (id_server, id_chat, text, sender, recipient, timestamp, status)
+        VALUES (:id_server, :id_chat, :text, :sender, :recipient, :time, :status)
     )");
 
-    query.bindValue(":id", id);
+    query.bindValue(":id_server", id_server);
     query.bindValue(":id_chat", id_chat);
     query.bindValue(":text", text);
     query.bindValue(":sender", sender);
@@ -196,9 +197,11 @@ int DatabaseManager::saveMessage(int id, int id_chat, const QString &text, const
     qDebug() << "Время сохранения сообщения "<<timestamp;
 
     if (!query.exec()) {
-        qDebug() << "[DB] Ошибка вставки сообщения с ID" << id << ":" << query.lastError().text();
+        qDebug() << "[DB] Ошибка вставки сообщения с ID" << id_server << ":" << query.lastError().text();
         return -1;
     }
+
+    int localId = query.lastInsertId().toInt();
 
     QSqlQuery chatUpdate;
     chatUpdate.prepare("UPDATE local_chats SET last_message = :text, timestamp = :time WHERE id = :id_chat");
@@ -209,7 +212,38 @@ int DatabaseManager::saveMessage(int id, int id_chat, const QString &text, const
 
     //updatePartners();
 
-    return id;
+    return localId;
+}
+
+bool DatabaseManager::assignServerId(int serverId, int newStatus)
+{
+    qDebug() << "[DB] Привязка серверного ID" << serverId << "к ожидающему сообщению";
+
+    QSqlQuery findQuery;
+    findQuery.prepare(R"(
+        SELECT id_local FROM local_messages
+        WHERE id_server = -1
+        ORDER BY timestamp ASC
+        LIMIT 1
+    )");
+
+    if (findQuery.exec() && findQuery.next()) {
+        int localId = findQuery.value(0).toInt();
+
+        QSqlQuery updateQuery;
+        updateQuery.prepare("UPDATE local_messages SET id_server = :sid, status = :status WHERE id_local = :lid");
+        updateQuery.bindValue(":sid", serverId);
+        updateQuery.bindValue(":status", newStatus);
+        updateQuery.bindValue(":lid", localId);
+
+        if (updateQuery.exec()) {
+            qDebug() << "[DB] Сообщение id_local =" << localId << "теперь имеет id_server =" << serverId;
+            return true;
+        }
+    }
+
+    qDebug() << "[DB] Нет сообщений, ожидающих назначения id_server";
+    return false;
 }
 
 QList<DBMessage> DatabaseManager::getHistory()
@@ -221,12 +255,13 @@ QList<DBMessage> DatabaseManager::getHistory()
 
     while (query.next()) {
         DBMessage m;
-        m.id = query.value(0).toInt();
-        m.text = query.value(1).toString();
-        m.id_sender = query.value(2).toInt();
-        m.id_recipient = query.value(3).toInt();
-        m.timestamp = query.value(4).toLongLong();
-        m.status = query.value(5).toInt();
+        m.id_local  = query.value("id_local").toInt();
+        m.id_server = query.value("id_server").toInt();
+        m.text = query.value(2).toString();
+        m.id_sender = query.value(3).toInt();
+        m.id_recipient = query.value(4).toInt();
+        m.timestamp = query.value(5).toLongLong();
+        m.status = query.value(6).toInt();
         list.append(m);
     }
     return list;
@@ -317,7 +352,7 @@ QList<DBMessage> DatabaseManager::getMessagesByChatId(int chatId) {
 
     QSqlQuery query;
     query.prepare(R"(
-        SELECT id, text, sender, recipient, timestamp, status
+        SELECT id_local, id_server, text, sender, recipient, timestamp, status
         FROM local_messages
         WHERE id_chat = :chatId
         ORDER BY timestamp ASC
@@ -327,12 +362,13 @@ QList<DBMessage> DatabaseManager::getMessagesByChatId(int chatId) {
     if (query.exec()) {
         while (query.next()) {
             DBMessage m;
-            m.id = query.value(0).toInt();
-            m.text = query.value(1).toString();
-            m.id_sender = query.value(2).toInt();
-            m.id_recipient = query.value(3).toInt();
-            m.timestamp = query.value(4).toLongLong();
-            m.status = query.value(5).toInt();
+            m.id_local  = query.value(0).toInt();
+            m.id_server = query.value(1).toInt();
+            m.text = query.value(2).toString();
+            m.id_sender = query.value(3).toInt();
+            m.id_recipient = query.value(4).toInt();
+            m.timestamp = query.value(5).toLongLong();
+            m.status = query.value(6).toInt();
 
             int currentUserId = m_networkManager ? m_networkManager->getCurrentUserId() : -1;
             m.isOutgoing = (m.id_sender == currentUserId);
@@ -349,14 +385,15 @@ QList<DBMessage> DatabaseManager::getMessagesByChatId(int chatId) {
 QList<DBMessage> DatabaseManager::getMessagesForContact(const QString &contactName)
 {
     QList<DBMessage> list;
-    // Получаем имя ТЕКУЩЕГО пользователя из синглтона
     QString me = SessionManager::instance()->username();
 
-    if (me.isEmpty() || contactName.isEmpty()) return list;
+    if (me.isEmpty() || contactName.isEmpty()) {
+        return list;
+    }
 
     QSqlQuery query;
     query.prepare(R"(
-        SELECT id, text, sender, recipient, timestamp, status
+        SELECT id_local, id_server, text, sender, recipient, timestamp, status
         FROM local_messages
         WHERE (sender = :contact AND recipient = :me)
            OR (sender = :me AND recipient = :contact)
@@ -368,15 +405,12 @@ QList<DBMessage> DatabaseManager::getMessagesForContact(const QString &contactNa
     if (query.exec()) {
         while (query.next()) {
             DBMessage m;
-            m.id = query.value(0).toInt();
-            m.text = query.value(1).toString();
-
-            QString senderName = query.value(2).toString();
-            m.sender = senderName;
-            m.id_sender = getUserIdByUsername(senderName);
-
-            m.timestamp = query.value(4).toLongLong();
-            m.status = query.value(5).toInt();
+            m.id_local = query.value(0).toInt();
+            m.id_server = query.value(1).toInt();
+            m.text = query.value(2).toString();
+            m.sender = query.value(3).toString();
+            m.timestamp = query.value(5).toLongLong();
+            m.status = query.value(6).toInt();
             list.append(m);
         }
     } else {
@@ -402,14 +436,21 @@ QList<DBMessage> DatabaseManager::getHistoryForContact(const QString &contactNam
     if (query.exec()) {
         while (query.next()) {
             DBMessage m;
-            m.id = query.value(0).toInt();
-            m.text = query.value(1).toString();
-            m.id_sender = query.value(2).toInt();
-            m.id_recipient = query.value(3).toInt();
-            m.timestamp = query.value(4).toLongLong();
-            m.isOutgoing = query.value(5).toBool();
+            m.id_local = query.value("id_local").toInt();
+            m.id_server = query.value("id_server").toInt();
+            m.text = query.value(2).toString();
+            m.id_sender = query.value(3).toInt();
+            m.id_recipient = query.value(4).toInt();
+            m.timestamp = query.value(5).toLongLong();
             m.status = query.value(6).toInt();
-            list.append(m);
+
+            // m.text = query.value(1).toString();
+            // m.id_sender = query.value(2).toInt();
+            // m.id_recipient = query.value(3).toInt();
+            // m.timestamp = query.value(4).toLongLong();
+            // m.isOutgoing = query.value(5).toBool();
+            // m.status = query.value(6).toInt();
+            // list.append(m);
         }
     }
     return list;

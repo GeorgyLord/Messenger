@@ -13,7 +13,8 @@ class NetworkManager;
 
 
 struct DBMessage {
-    int id;
+    int id_local;
+    int id_server;
     QString text;
     QString sender;
     QString recipient;
@@ -74,6 +75,7 @@ public:
     Q_INVOKABLE int getChatId(const QString &u1, const QString &u2) {
         return getChatIdByUsernames(u1, u2);
     }
+    bool assignServerId(int serverId, int newStatus);
 
 signals:
     void chatPartnersChanged();
