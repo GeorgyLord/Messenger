@@ -106,6 +106,7 @@ if(BUILD_TESTS)
     add_executable(packetparser_test
         tests/test_packetparser.cpp
         packetparser.cpp
+        sessionmanager.cpp
     )
     
     target_link_libraries(packetparser_test
