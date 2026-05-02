@@ -35,16 +35,28 @@ test_db:
     - Write-Host "=== Запуск тестов DatabaseManager ==="
     - Set-Location client/app/App/build
     - ./db_test.exe --gtest_output=xml:db_test_results.xml
-    - Write-Host "=== Запуск тестов PacketParser ==="
-    - ./packetparser_test.exe --gtest_output=xml:packetparser_test_results.xml
-    - Write-Host "=== Все тесты завершены ==="
   artifacts:
     when: always
     reports:
-      junit:
-        - db_test_results.xml
-        - packetparser_test_results.xml
+      junit: db_test_results.xml
     paths:
       - db_test_results.xml
+    expire_in: 1 week
+
+test_packetparser:
+  stage: test
+  tags:
+    - windows
+    - mingw
+    - qt6
+  script:
+    - Write-Host "=== Запуск тестов PacketParser ==="
+    - Set-Location client/app/App/build
+    - ./packetparser_test.exe --gtest_output=xml:packetparser_test_results.xml
+  artifacts:
+    when: always
+    reports:
+      junit: packetparser_test_results.xml
+    paths:
       - packetparser_test_results.xml
     expire_in: 1 week
