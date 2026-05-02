@@ -102,7 +102,7 @@ void NetworkManager::emitResponseSignals(QSharedPointer<Response> response){
             emit statusUserResponse(userStatusResp->code, userStatusResp->message, userStatusResp->userID);
         }
         if (response->message == "delivered" || response->message == "awaiting") {
-            QSharedPointer<StatusMessResponse> messStatusResp =  response.staticCast<StatusMessResponse>();
+            QSharedPointer<StatusIdMessResponse> messStatusResp =  response.staticCast<StatusIdMessResponse>();
             int status_message = 0;
             if (response->message == "delivered"){
                 status_message = 1;

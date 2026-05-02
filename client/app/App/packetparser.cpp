@@ -1,3 +1,4 @@
+#include "databasemanager.h"
 #include "packetparser.h"
 #include <QStringList>
 #include <QDebug>
@@ -12,6 +13,11 @@ bool PacketParser::isResponse(const QByteArray& data) {
     if (!isResponse) return false;
     return true;
 }
+
+// void PacketParser::setDatabaseManager(DatabaseManager* db) {
+//     m_dbManager = db;
+//     qDebug() << "[PacketParser] DatabaseManager установлен";
+// }
 
 QSharedPointer<Response> PacketParser::parseCode(const QByteArray &data){
     QString message = QString::fromUtf8(data);
@@ -55,10 +61,49 @@ QSharedPointer<Response> PacketParser::parseCode(const QByteArray &data){
         //return parseErrors(responseCode, "Unknown 226 response");
     case 230:
         return parseLogin(responseMessage);
+    case 301:
+        qDebug() << "[PP] 301";
+        if (responseMessage.contains("messID")) {
+
+            int serverId = parseIdFromMessage(responseMessage);
+            //m_dbManager->assignServerId(serverId, 0);
+            //DatabaseManager* db = DatabaseManager::instance();
+            // if (db) {
+            //     db->assignServerId(serverId, 0);
+            // } else {
+            //     qDebug() << "[PP] Критическая ошибка: DatabaseManager не создан!";
+            // }
+
+            //int serverId = parseIdFromMessage(responseMessage);
+            //DatabaseManager::instance()->assignServerId(serverId, 0);
+            // return QSharedPointer<StatusMessResponse>::create("mess", serverId, 0);
+            return QSharedPointer<StatusIdMessResponse>::create("awaiting", serverId, 0);
+        }
+        break;
+    case 202:
+        qDebug() << "[PP] 202";
+        if (responseMessage.contains("messID")) {
+            int serverId = parseIdFromMessage(responseMessage);
+            //m_dbManager->assignServerId(serverId, 1);
+            //DatabaseManager::assignServerId(11, 1);
+            //DatabaseManager::instance()->assignServerId(serverId, 1);
+            // return QSharedPointer<StatusMessResponse>::create("mess", serverId, 1);
+            return QSharedPointer<StatusIdMessResponse>::create("delivered", serverId, 1);
+        }
+        break;
     default:
         return parseErrors(responseCode, "unknown response.");
     }
     return parseErrors(404, "unknown response.");
+}
+
+
+int PacketParser::parseIdFromMessage(const QString &message) {
+    int eqIndex = message.indexOf('=');
+    if (eqIndex != -1) {
+        return message.mid(eqIndex + 1).toInt();
+    }
+    return -1;
 }
 
 QSharedPointer<ErrorResponse> PacketParser::parseErrors(int code, const QString &description){
@@ -166,7 +211,7 @@ QSharedPointer<Message> PacketParser::parseReceivedMessage(const QString &data){
     QString senderName = params[2];
     int user_id = params[3].toInt();
     QString text = params.mid(4).join('\t').trimmed();
-    text.replace('\r', "");
+    text.replace('\n', "");
     text.remove(QChar('\0'));
     //qDebug() << SessionManager::instance()->username();
     return QSharedPointer<Message>::create(id, senderName, user_id, SessionManager::instance()->username(), text, QDateTime::currentDateTime(), 0);

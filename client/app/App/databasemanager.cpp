@@ -9,14 +9,17 @@
 #include "sessionmanager.h"
 
 
-static DatabaseManager* _instance = nullptr;
+//static DatabaseManager* _instance = nullptr;
+DatabaseManager* DatabaseManager::m_instance = nullptr;
 
 DatabaseManager* DatabaseManager::instance() {
-    return _instance;
+    return m_instance;
+    //return _instance;
 }
 
 DatabaseManager::DatabaseManager(QObject *parent) : QObject(parent) {
-    _instance = this;
+    m_instance = this;
+    //_instance = this;
 }
 
 bool DatabaseManager::initialize(const QString &dbPath)

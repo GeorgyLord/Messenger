@@ -74,5 +74,14 @@ struct ErrorResponse : public Response {
     ErrorResponse(int code, const QString& err) : Response(true, code, err) {}
 };
 
+struct StatusIdMessResponse : public Response {
+    int messID;
+    int status;
+    StatusIdMessResponse(const QString& statusText, int mid, int statusVal) :
+        Response(false, 200, statusText), messID(mid), status(statusVal) {}
+    StatusIdMessResponse(int code, const QString& statusText, int mid, int statusVal) :
+        Response(false, code, statusText), messID(mid), status(statusVal) {}
+};
+
 #endif // RESPONSE_H
 

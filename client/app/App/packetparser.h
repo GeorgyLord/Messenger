@@ -26,6 +26,11 @@ public:
     static QSharedPointer<Message> parseReceivedMessage(const QString& data);
     NetworkManager* m_networkManager = nullptr;
     void set_networkManager(NetworkManager* nm);
+    static int parseIdFromMessage(const QString &message);
+    // void setDatabaseManager(DatabaseManager* db);
+
+private:
+    // DatabaseManager* m_dbManager = nullptr;
 };
 
 #endif // PACKETPARSER_H

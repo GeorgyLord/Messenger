@@ -84,6 +84,7 @@ private:
     QStringList m_chatPartners;
     NetworkManager* m_networkManager = nullptr;
     //DatabaseManager() = default;
+    static DatabaseManager* m_instance;
 };
 
 #endif // DATABASEMANAGER_H
