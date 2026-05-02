@@ -79,10 +79,6 @@ set(CPACK_GENERATOR "NSIS")
 set(CPACK_NSIS_MUI_ICON "${CMAKE_SOURCE_DIR}/images/BlueBirdIcon.ico")
 set(CPACK_NSIS_MUI_UNIICON "${CMAKE_SOURCE_DIR}/images/BlueBirdIcon.ico")
 
-# ============================================
-# ТЕСТЫ (ВКЛЮЧЕНЫ)
-# ============================================
-
 option(BUILD_TESTS "Build unit tests" ON)
 
 if(BUILD_TESTS)
@@ -106,7 +102,22 @@ if(BUILD_TESTS)
     
     target_include_directories(db_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
     add_test(NAME DatabaseManagerTest COMMAND db_test)
-    message(STATUS "Tests enabled. DatabaseManager test added.")
+    
+    add_executable(packetparser_test
+        tests/test_packetparser.cpp
+        packetparser.cpp
+    )
+    
+    target_link_libraries(packetparser_test
+        PRIVATE 
+            Qt6::Core
+            GTest::gtest_main
+    )
+    
+    target_include_directories(packetparser_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+    add_test(NAME PacketParserTest COMMAND packetparser_test)
+    
+    message(STATUS "Tests enabled")
 endif()
 
 include(CPack)
