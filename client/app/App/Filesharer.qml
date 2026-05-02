@@ -5,7 +5,7 @@ import QtQuick.Controls
 Item {
   id: filasharer
   anchors.fill: parent
-
+  property int colorstate: 0
   signal dialogSuccess
   signal settingsSuccess
 
@@ -193,51 +193,73 @@ Item {
       anchors.left: parent.left
       anchors.leftMargin: 20
 
-      Rectangle {
-        width: 130
-        height: 35
-        radius: 10
-        color: "blue"
-        Text {
-          text: "Все файлы"
-          font.pixelSize: 15
-          color: "white"
-          anchors.centerIn: parent
+     Button{
+       width: 130
+       height: 35
+       onClicked:{
+         colorstate = 0
+       }
+       background:  Rectangle {
+         anchors.fill: parent
+         radius: 10
+         color: colorstate === 0 ? "blue" : "gainsboro"
         }
+       Text {
+         text: "Все файлы"
+         font.pixelSize: 15
+         color: "Black"
+         anchors.centerIn: parent
+       }
       }
-      Rectangle {
+     Button{
+       width: 110
+       height: 35
+       onClicked:{
+         colorstate = 1
+       }
+       background: Rectangle {
+         radius: 10
+         color: colorstate === 1 ? "blue" : "gainsboro"
+         Text {
+           text: "Загрузки"
+           font.pixelSize: 15
+           anchors.centerIn: parent
+         }
+       }
+     }
+      Button{
         width: 110
         height: 35
-        radius: 10
-        color: "#F5F5F5"
-        Text {
-          text: "Загрузки"
-          font.pixelSize: 15
-          anchors.centerIn: parent
+        onClicked:{
+          colorstate = 2
+        }
+        background: Rectangle {
+          radius: 10
+          color: colorstate === 2 ? "blue" : "gainsboro"
+          Text {
+            text: "Раздачи"
+            font.pixelSize: 15
+            anchors.centerIn: parent
+          }
         }
       }
-      Rectangle {
-        width: 110
-        height: 35
-        radius: 10
-        color: "#F5F5F5"
-        Text {
-          text: "Раздачи"
-          font.pixelSize: 15
-          anchors.centerIn: parent
-        }
-      }
-      Rectangle {
+      Button{
         width: 90
         height: 35
-        radius: 10
-        color: "#F5F5F5"
-        Text {
-          text: "Поиск"
-          font.pixelSize: 15
-          anchors.centerIn: parent
+        onClicked:{
+          colorstate = 3
+        }
+        background: Rectangle {
+          radius: 10
+          color: colorstate === 3 ? "blue" : "gainsboro"
+          Text {
+            text: "Поиск"
+            font.pixelSize: 15
+            anchors.centerIn: parent
+          }
         }
       }
+
     }
 
 
@@ -265,62 +287,51 @@ Item {
         }
       }
     }
-
-
-    Rectangle {
-      color: "#E5E5E5"
-      radius: 5
-      anchors.top: searchBarBg.bottom
-      anchors.topMargin: 5
-      anchors.left: parent.left
-      anchors.leftMargin: 19
-      anchors.right: parent.right
-      anchors.rightMargin: 19
-      height: 82
-    }
-
-
-    Rectangle {
-      color: "white"
-      radius: 5
-      anchors.top: searchBarBg.bottom
-      anchors.topMargin: 6
-      anchors.left: parent.left
-      anchors.leftMargin: 20
-      anchors.right: parent.right
-      anchors.rightMargin: 20
-      height: 80
-
-      Image {
-        x: 5
-        y: 5
-        height: 40
-        width: 40
-        source: "file:../../images/Group 45.png"
-        fillMode: Image.PreserveAspectCrop
+    ListView{
+      height: parent.height-170
+      width:parent.width-45
+      y:140
+      x:20
+      Rectangle{
+          anchors.fill: parent
+          color:"gainsboro"
       }
+      ScrollBar.vertical: ScrollBar {
+        id: tel
+        policy: ScrollBar.AlwaysOn
+        anchors.right: parent.right
+        anchors.rightMargin: 2
+        width: 3
+        opacity: 0.4
 
-      Text {
-        text: "Название файла"
-        x: 50
-        y: 10
-        font.pixelSize: 15
-      }
+        HoverHandler {
+          id: hoverHandler
+          cursorShape: Qt.PointingHandCursor
+        }
 
-      Text {
-        text: "2,5 Мб"
-        x: 50
-        y: 30
-        font.pixelSize: 10
-      }
+        contentItem: Rectangle {
+          radius: 2
+          color: hoverHandler.hovered ? "#6C8EBF" : "#478CFC"
 
-      Rectangle {
-        x: 50
-        y: 50
-        color: "#00C853"
-        height: 5
-        width: parent.width - 60
-        radius: 5
+          Behavior on color {
+            ColorAnimation {
+              duration: 150
+            }
+          }
+        }
+
+        background: Rectangle {
+          color: "transparent";
+          radius: 2
+        }
+
+        onHoveredChanged: {
+          if (hovered) {
+            tel.opacity = 0.7
+          } else {
+            tel.opacity = 0.4
+          }
+        }
       }
     }
   }
