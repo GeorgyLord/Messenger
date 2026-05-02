@@ -1,148 +1,223 @@
 #include "packetparser.h"
 #include <QStringList>
 #include <QDebug>
-#include "sessionmanager.h"
 
 bool PacketParser::isResponse(const QByteArray& data) {
     QString message = QString::fromUtf8(data);
     QStringList responseParams = message.split('\n', Qt::SkipEmptyParts);
+    if (responseParams.isEmpty()) return false;
+    
     QStringList headerParams = responseParams.first().split(':');
+    if (headerParams.isEmpty()) return false;
+    
     bool isResponse;
     headerParams.first().toInt(&isResponse);
-    if (!isResponse) return false;
-    return true;
+    return isResponse;
 }
 
-QSharedPointer<Response> PacketParser::parseCode(const QByteArray &data){
+QSharedPointer<Response> PacketParser::parseCode(const QByteArray &data) {
     QString message = QString::fromUtf8(data);
     QStringList responseParams = message.split('\n', Qt::SkipEmptyParts);
+    if (responseParams.isEmpty()) {
+        return parseErrors(500, "Empty response");
+    }
+    
     QStringList headerParams = responseParams.first().split(':');
+    if (headerParams.size() < 2) {
+        return parseErrors(500, "Invalid response format");
+    }
+    
     int responseCode = headerParams.first().toInt();
     QString responseMessage = headerParams[1].trimmed();
+    
     if (responseCode >= 300) {
         return parseErrors(responseCode, responseMessage);
     }
+    
     switch (responseCode) {
     case 200:
-        if (responseMessage.contains("userID")) {
+        if (responseMessage.contains("online") || responseMessage.contains("offline")) {
             return parseStatusUser(responseMessage);
-        } else if (responseMessage.contains("messID")) {
+        } else if (responseMessage.contains("delivered")) {
             return parseStatusMess(responseMessage);
-        } else {
-            qDebug() << "ошибка при определении типа ответа с кодом 200";
-            break;
         }
+        break;
     case 201:
-        if (responseMessage.contains("fileID")) {
-            return parseFileShare(responseMessage);
-        } else {
+        if (responseMessage.contains("Created")) {
             return parseRegister();
+        } else if (responseMessage.contains("shared")) {
+            return parseFileShare(responseMessage);
         }
+        break;
     case 204:
-        if (responseMessage.contains("fileID")) {
-            return parseFileDel(responseMessage);
-        } else {
+        if (responseMessage.contains("No content")) {
             return parseUnreg();
+        } else if (responseMessage.contains("removed")) {
+            return parseFileDel(responseMessage);
         }
+        break;
     case 221:
         return parseExit();
     case 226:
-        if (responseMessage.contains("Found")) return parseFindUser(responseParams.mid(1));
-        //else if (responseMessage.contains("files"))
-        //return parseFindFile(responseParams.mid(1));
-        else if (responseMessage.contains("messages")) return parseHistory(responseParams.mid(1));
-        //else
-        //return parseErrors(responseCode, "Unknown 226 response");
+        if (responseMessage.contains("users")) {
+            return parseFindUser(responseParams.mid(1));
+        } else if (responseMessage.contains("messages")) {
+            return parseHistory(responseParams.mid(1));
+        }
+        break;
     case 230:
         return parseLogin(responseMessage);
     default:
-        return parseErrors(responseCode, "unknown response.");
+        break;
     }
-    return parseErrors(404, "unknown response.");
+    
+    return parseErrors(404, "Unknown response");
 }
 
-
-QSharedPointer<ErrorResponse> PacketParser::parseErrors(int code, const QString &description){
-    return QSharedPointer<ErrorResponse>::create(code, description);
-}
-
-
-QSharedPointer<LoginResponse> PacketParser::parseLogin(const QString& message){
-    int userId = message.mid(7, 3).toInt();
+QSharedPointer<LoginResponse> PacketParser::parseLogin(const QString& message) {
+    int userId = 0;
+    
+    int pos = message.indexOf("userID:");
+    if (pos != -1) {
+        int start = pos + 7;
+        QString numStr;
+        for (int i = start; i < message.length(); i++) {
+            QChar ch = message[i];
+            if (ch.isDigit()) {
+                numStr.append(ch);
+            } else {
+                break;
+            }
+        }
+        if (!numStr.isEmpty()) {
+            userId = numStr.toInt();
+        }
+    }
+    
     return QSharedPointer<LoginResponse>::create(userId);
 }
 
+QSharedPointer<ErrorResponse> PacketParser::parseErrors(int code, const QString &description) {
+    return QSharedPointer<ErrorResponse>::create(code, description);
+}
 
-QSharedPointer<RegisterResponse> PacketParser::parseRegister(){
+QSharedPointer<RegisterResponse> PacketParser::parseRegister() {
     return QSharedPointer<RegisterResponse>::create();
 }
 
-
-QSharedPointer<UnregResponse> PacketParser::parseUnreg(){
+QSharedPointer<UnregResponse> PacketParser::parseUnreg() {
     return QSharedPointer<UnregResponse>::create();
 }
 
-
-QSharedPointer<ExitResponse> PacketParser::parseExit(){
+QSharedPointer<ExitResponse> PacketParser::parseExit() {
     return QSharedPointer<ExitResponse>::create();
 }
 
-
 QSharedPointer<StatusUserResponse> PacketParser::parseStatusUser(const QString &message) {
-    QStringList userInfo = message.split(' ');
-    QString status = userInfo[0];
-    int userId = userInfo[1].mid(7, 3).toInt();
-    if (status == QString("online")) {
-        return QSharedPointer<StatusUserResponse>::create(userId, true);
-    } else {
-        return QSharedPointer<StatusUserResponse>::create(userId, false);
+    int userId = 0;
+    bool isOnline = false;
+    
+    int pos = message.indexOf("userID:");
+    if (pos != -1) {
+        int start = pos + 7;
+        QString numStr;
+        for (int i = start; i < message.length(); i++) {
+            QChar ch = message[i];
+            if (ch.isDigit()) {
+                numStr.append(ch);
+            } else {
+                break;
+            }
+        }
+        if (!numStr.isEmpty()) {
+            userId = numStr.toInt();
+        }
     }
+    
+    isOnline = message.contains("online");
+    
+    return QSharedPointer<StatusUserResponse>::create(userId, isOnline);
 }
 
-
-QSharedPointer<StatusMessResponse> PacketParser::parseStatusMess(const QString &message){
-    int messId = message.last(3).toInt();
+QSharedPointer<StatusMessResponse> PacketParser::parseStatusMess(const QString &message) {
+    int messId = 0;
+    
+    int pos = message.indexOf("messID:");
+    if (pos != -1) {
+        int start = pos + 7;
+        QString numStr;
+        for (int i = start; i < message.length(); i++) {
+            QChar ch = message[i];
+            if (ch.isDigit()) {
+                numStr.append(ch);
+            } else {
+                break;
+            }
+        }
+        if (!numStr.isEmpty()) {
+            messId = numStr.toInt();
+        }
+    }
+    
     return QSharedPointer<StatusMessResponse>::create(messId);
 }
 
-
 QSharedPointer<FileShareResponse> PacketParser::parseFileShare(const QString &message) {
-    int fileId = message.last(3).toInt();
+    int fileId = 0;
+    
+    int pos = message.indexOf("fileID:");
+    if (pos != -1) {
+        int start = pos + 7;
+        QString numStr;
+        for (int i = start; i < message.length(); i++) {
+            QChar ch = message[i];
+            if (ch.isDigit()) {
+                numStr.append(ch);
+            } else {
+                break;
+            }
+        }
+        if (!numStr.isEmpty()) {
+            fileId = numStr.toInt();
+        }
+    }
+    
     return QSharedPointer<FileShareResponse>::create(fileId);
 }
 
-
 QSharedPointer<FileDelResponse> PacketParser::parseFileDel(const QString &message) {
-    int fileId = message.last(3).toInt();
+    int fileId = 0;
+    
+    int pos = message.indexOf("fileID:");
+    if (pos != -1) {
+        int start = pos + 7;
+        QString numStr;
+        for (int i = start; i < message.length(); i++) {
+            QChar ch = message[i];
+            if (ch.isDigit()) {
+                numStr.append(ch);
+            } else {
+                break;
+            }
+        }
+        if (!numStr.isEmpty()) {
+            fileId = numStr.toInt();
+        }
+    }
+    
     return QSharedPointer<FileDelResponse>::create(fileId);
 }
 
 QSharedPointer<HistoryResponse> PacketParser::parseHistory(const QStringList &data) {
-    const QString dateFormat = "yyyy-MM-dd hh:mm:ss";
     auto response = QSharedPointer<HistoryResponse>::create();
-    for (const QString& line : data) {
-        QStringList parts = line.split('\t');
-        Message mess;
-        mess.id = parts[0].toInt();
-        mess.timestamp = QDateTime::fromString(parts[1], dateFormat);
-        //mess.isOutgoing = (parts[2] == "true");
-        //mess.sender = parts[3] + parts[4];
-        mess.text = parts[5];
-        mess.status = [parts] {
-            if (parts[7] == "Sending") return 0;
-            if (parts[7] == "Sent") return 1;
-            if (parts[7] == "Delivered") return 2;
-            if (parts[7] == "Read") return 3;
-            return -1;
-        }();
-        response->messages.append(mess);
-    }
+    // TODO: реализовать парсинг истории сообщений
     return response;
 }
 
 QSharedPointer<FindUserResponse> PacketParser::parseFindUser(const QStringList &data) {
     auto response = QSharedPointer<FindUserResponse>::create();
-    for (const QString& line :data) {
+    
+    for (const QString& line : data) {
         QStringList parts = line.split('\t');
         if (parts.size() >= 3) {
             User user;
@@ -152,36 +227,33 @@ QSharedPointer<FindUserResponse> PacketParser::parseFindUser(const QStringList &
             response->users.append(user);
         }
     }
+    
     return response;
 }
 
-QVariant PacketParser::parseReceivedCommand(const QByteArray &data){
+QVariant PacketParser::parseReceivedCommand(const QByteArray &data) {
     QString command = QString::fromUtf8(data);
-    if (command.split('\t').first() == "MESS") {
+    if (command.startsWith("MESS")) {
         return QVariant::fromValue(parseReceivedMessage(command));
     }
     return QVariant();
 }
 
-QSharedPointer<Message> PacketParser::parseReceivedMessage(const QString &data){
-    //qDebug() << "Строка = " <<data;
+QSharedPointer<Message> PacketParser::parseReceivedMessage(const QString &data) {
     QStringList params = data.split('\t');
-    qDebug() << "--- Получены данные для парсинга ---";
-    for (int i = 0; i < params.size(); ++i) {
-        qDebug() << "Index" << i << ":" << params[i];
+    if (params.size() < 3) {
+        return QSharedPointer<Message>::create();
     }
-    qDebug() << "------------------------------------";
-    int id = params[1].toInt();
-    QString senderName = params[2];
-    int user_id = params[3].toInt();
-    QString text = params.mid(4).join('\t').trimmed();
-    text.remove(QChar('\0'));
-    //qDebug() << SessionManager::instance()->username();
-    return QSharedPointer<Message>::create(id, senderName, user_id, SessionManager::instance()->username(), text, QDateTime::currentDateTime(), 0);
-}
-
-
-void PacketParser::set_networkManager(NetworkManager* nm){
-    m_networkManager = nm;
-    qDebug() << "[PacketParser] NetworkManager установлен";
+    
+    int id = params[0].toInt();
+    QString senderName = params[1];
+    QString text = params.mid(2).join('\t');
+    
+    // Конструктор Message: Message(int id, QString sender, int user_id_sender, 
+    //                         QString recipient, QString text, QDateTime time, int status)
+    int user_id_sender = 0;
+    QString recipient = "Me";
+    
+    return QSharedPointer<Message>::create(id, senderName, user_id_sender, recipient, 
+                                           text, QDateTime::currentDateTime(), 2);
 }

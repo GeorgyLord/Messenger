@@ -2,7 +2,6 @@ stages:
   - build
   - test
 
-# Переменные окружения
 variables:
   QT_QPA_PLATFORM: offscreen
 
@@ -23,6 +22,7 @@ build:
     paths:
       - client/app/App/build/appApp.exe
       - client/app/App/build/db_test.exe
+      - client/app/App/build/packetparser_test.exe
     expire_in: 1 week
 
 test_db:
@@ -34,11 +34,17 @@ test_db:
   script:
     - Write-Host "=== Запуск тестов DatabaseManager ==="
     - Set-Location client/app/App/build
-    - ./db_test.exe --gtest_output=xml:test_results.xml
+    - ./db_test.exe --gtest_output=xml:db_test_results.xml
+    - Write-Host "=== Запуск тестов PacketParser ==="
+    - ./packetparser_test.exe --gtest_output=xml:packetparser_test_results.xml
+    - Write-Host "=== Все тесты завершены ==="
   artifacts:
     when: always
     reports:
-      junit: test_results.xml
+      junit:
+        - db_test_results.xml
+        - packetparser_test_results.xml
     paths:
-      - test_results.xml
+      - db_test_results.xml
+      - packetparser_test_results.xml
     expire_in: 1 week
