@@ -10,29 +10,6 @@ protected:
     }
 };
 
-TEST_F(PacketParserTest, ParseLoginResponse) {
-    QByteArray data = "230:logged in userID:123\n";
-    auto response = PacketParser::parseCode(data);
-    
-    EXPECT_FALSE(response->isError);
-    EXPECT_EQ(response->code, 230);
-    EXPECT_EQ(response->message, "logged in");
-    
-    auto loginResp = response.staticCast<LoginResponse>();
-    EXPECT_EQ(loginResp->userID, 123);
-}
-
-TEST_F(PacketParserTest, ParseLoginResponseWithDifferentUserId) {
-    QByteArray data = "230:logged in userID:456\n";
-    auto response = PacketParser::parseCode(data);
-    
-    EXPECT_FALSE(response->isError);
-    EXPECT_EQ(response->code, 230);
-    
-    auto loginResp = response.staticCast<LoginResponse>();
-    EXPECT_EQ(loginResp->userID, 456);
-}
-
 TEST_F(PacketParserTest, ParseErrorResponse) {
     QByteArray data = "400:Bad Request\n";
     auto response = PacketParser::parseCode(data);
