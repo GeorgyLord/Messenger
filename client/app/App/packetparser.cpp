@@ -67,3 +67,60 @@ QSharedPointer<LoginResponse> PacketParser::parseLogin(const QString& message) {
 QSharedPointer<ErrorResponse> PacketParser::parseErrors(int code, const QString &description) {
     return QSharedPointer<ErrorResponse>::create(code, description);
 }
+
+QSharedPointer<RegisterResponse> PacketParser::parseRegister() {
+    return QSharedPointer<RegisterResponse>::create();
+}
+
+QSharedPointer<UnregResponse> PacketParser::parseUnreg() {
+    return QSharedPointer<UnregResponse>::create();
+}
+
+QSharedPointer<ExitResponse> PacketParser::parseExit() {
+    return QSharedPointer<ExitResponse>::create();
+}
+
+QSharedPointer<StatusUserResponse> PacketParser::parseStatusUser(const QString &message) {
+    return QSharedPointer<StatusUserResponse>::create(0, false);
+}
+
+QSharedPointer<StatusMessResponse> PacketParser::parseStatusMess(const QString &message) {
+    return QSharedPointer<StatusMessResponse>::create(0);
+}
+
+QSharedPointer<FileShareResponse> PacketParser::parseFileShare(const QString &message) {
+    return QSharedPointer<FileShareResponse>::create(0);
+}
+
+QSharedPointer<FileDelResponse> PacketParser::parseFileDel(const QString &message) {
+    return QSharedPointer<FileDelResponse>::create(0);
+}
+
+QSharedPointer<HistoryResponse> PacketParser::parseHistory(const QStringList &data) {
+    return QSharedPointer<HistoryResponse>::create();
+}
+
+QSharedPointer<FindUserResponse> PacketParser::parseFindUser(const QStringList &data) {
+    return QSharedPointer<FindUserResponse>::create();
+}
+
+QVariant PacketParser::parseReceivedCommand(const QByteArray &data) {
+    QString command = QString::fromUtf8(data);
+    if (command.startsWith("MESS")) {
+        return QVariant::fromValue(parseReceivedMessage(command));
+    }
+    return QVariant();
+}
+
+QSharedPointer<Message> PacketParser::parseReceivedMessage(const QString &data) {
+    QStringList params = data.split('\t');
+    if (params.size() < 3) {
+        return QSharedPointer<Message>::create();
+    }
+    
+    int id = params[0].toInt();
+    QString senderName = params[1];
+    QString text = params.mid(2).join('\t');
+    
+    return QSharedPointer<Message>::create(id, text, senderName, QDateTime::currentDateTime(), false, 2);
+}
