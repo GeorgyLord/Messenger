@@ -2,6 +2,7 @@
 #include <QTemporaryFile>
 #include <QSqlDatabase>
 #include <QSqlQuery>
+#include <QCoreApplication>
 #include <QDebug>
 #include "databasemanager.h"
 
@@ -52,6 +53,11 @@ TEST_F(DatabaseManagerTest, CreateChat) {
 }
 
 int main(int argc, char **argv) {
+    // Инициализируем QCoreApplication (НЕОБХОДИМО для Qt SQL)
+    QCoreApplication app(argc, argv);
+    
     ::testing::InitGoogleTest(&argc, argv);
-    return RUN_ALL_TESTS();
+    int result = RUN_ALL_TESTS();
+    
+    return result;
 }
