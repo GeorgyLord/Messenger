@@ -25,9 +25,9 @@ QSharedPointer<Response> PacketParser::parseCode(const QByteArray &data){
     QStringList headerParams = responseParams.first().split(':');
     int responseCode = headerParams.first().toInt();
     QString responseMessage = headerParams[1].trimmed();
-    if (responseCode >= 300) {
-        return parseErrors(responseCode, responseMessage);
-    }
+    // if (responseCode >= 300) {
+    //     return parseErrors(responseCode, responseMessage);
+    // }
     switch (responseCode) {
     case 200:
         if (responseMessage.contains("userID")) {
