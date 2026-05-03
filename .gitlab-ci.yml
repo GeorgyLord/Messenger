@@ -1,0 +1,62 @@
+stages:
+  - build
+  - test
+
+variables:
+  QT_QPA_PLATFORM: offscreen
+
+build:
+  stage: build
+  tags:
+    - windows
+    - mingw
+    - qt6
+  script:
+    - Write-Host "=== Сборка проекта ==="
+    - Set-Location client/app/App
+    - mkdir build -Force
+    - Set-Location build
+    - cmake .. -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=ON
+    - mingw32-make -j4
+  artifacts:
+    paths:
+      - client/app/App/build/appApp.exe
+      - client/app/App/build/db_test.exe
+      - client/app/App/build/packetparser_test.exe
+    expire_in: 1 week
+
+test_db:
+  stage: test
+  tags:
+    - windows
+    - mingw
+    - qt6
+  script:
+    - Write-Host "=== Запуск тестов DatabaseManager ==="
+    - Set-Location client/app/App/build
+    - ./db_test.exe --gtest_output=xml:db_test_results.xml
+  artifacts:
+    when: always
+    reports:
+      junit: db_test_results.xml
+    paths:
+      - db_test_results.xml
+    expire_in: 1 week
+
+test_packetparser:
+  stage: test
+  tags:
+    - windows
+    - mingw
+    - qt6
+  script:
+    - Write-Host "=== Запуск тестов PacketParser ==="
+    - Set-Location client/app/App/build
+    - ./packetparser_test.exe --gtest_output=xml:packetparser_test_results.xml
+  artifacts:
+    when: always
+    reports:
+      junit: packetparser_test_results.xml
+    paths:
+      - packetparser_test_results.xml
+    expire_in: 1 week
