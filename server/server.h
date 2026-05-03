@@ -9,6 +9,7 @@
 #define PACKET_SIZE      4096               // Размер буфера для приема запросов от клиента по командному сокету
 #define PACKET_SIZE_DATA (1024 * 1024)      // Размер буфера для передачи или приема блока файла по сокету данных
 
+
 #define PROMPT_STR "Welcome to Messenger. NetID = "
 
 using namespace std;

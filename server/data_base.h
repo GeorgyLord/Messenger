@@ -93,6 +93,7 @@ public:
     int GetMessageStatus(int messID);
     int SetMessageStatus(int messID);
     int GetHistory(string& user, int role, int status, vector<MessageResult>* pRes);
+    bool CheckMessID(int messID);
 
     int NewLogRecord(const string& str);
 

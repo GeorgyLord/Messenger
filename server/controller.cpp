@@ -8,7 +8,36 @@ do { \
     if (it == online_users.end()) return NEED_FOR_ACCOUNT; \
 } while (false)
 
-void send_bytes(int receiver_sd, const char* text, size_t len);
+//void send_bytes(int receiver_sd, const char* text, size_t len);
+
+int send_message(int sd, const char* buffer, size_t len);
+
+/*int check_user_mess(int client_sd)
+{
+    CHECK_SESSION();
+
+    vector<MessageResult> results;
+    int found = db->GetHistory(online_users[client_sd]->user_name, ROLE_RECEIVER, STATUS_AWAITING, &results); 
+
+    if (found <= 0) {
+        return -1;
+    }
+
+
+    for (const auto& f : results) {
+        if (f.status == STATUS_AWAITING)
+        {
+            int mess_id = f.id;
+            string new_text = "MESS\t" + to_string(mess_id) + "\t" + online_users[client_sd]->user_name + "\t" + f.context;
+            send_bytes(client_sd, new_text.c_str(), new_text.size() + 1);
+            int res = db->SetMessageStatus(int mess_id);
+            if(res != 0) return -1;
+            
+        }
+    }
+    
+    return 0;
+}*/
 
 Controller::Controller(DataBase* pdb) : db(pdb)
 {
@@ -160,6 +189,9 @@ string Controller::handle_command(char* command, int client_sd)
 
     if (splitted_cmd[0] == CMD_SEND_MESS && splitted_cmd.size() == 3)
         return handle_mess(splitted_cmd, client_sd);
+        
+    if (splitted_cmd[0] == CMD_GET_MESS_STATUS && splitted_cmd.size() == 2)
+        return handle_status_mess(splitted_cmd[1], client_sd);
 
 
 
@@ -171,7 +203,7 @@ string Controller::handle_command(char* command, int client_sd)
     return SYNTAX_ERROR;
 }
 
-Session* Controller::create_session(int client_sd, int user_id, string& user_name)
+Session* Controller::create_session(int client_sd, int user_id, string& user_name, string ipv, int port)
 {
     Session* sess = new Session;
 
@@ -181,6 +213,8 @@ Session* Controller::create_session(int client_sd, int user_id, string& user_nam
     sess->user_name = user_name;
     sess->has_data = -1;
     sess->has_input_data = false;
+    sess->IPv4_address = ipv;
+    sess->src_tcp_port = port;
 
     return sess;
 }
@@ -231,7 +265,8 @@ string Controller::handle_del_account(int client_sd)
 string Controller::handle_login(vector<string>& args, int client_sd)
 {
     map<int, Session*>::iterator it;
-
+    
+    
     it = online_users.find(client_sd);
     if (it != online_users.end())
     {
@@ -244,9 +279,18 @@ string Controller::handle_login(vector<string>& args, int client_sd)
     {
         return INVALID_USERNAME_OR_PASSWORD;
     }
-
-    Session* sess = create_session(client_sd, u_id, args[1]);
-   if (sess == nullptr)
+    
+    struct sockaddr_in addr;
+    socklen_t addr_len = sizeof(addr);
+    string ip4;
+    int port;
+    
+    if(getpeername(client_sd, (struct sockaddr*)&addr, &addr_len) == 0)
+        ip4 = string(inet_ntoa(addr.sin_addr));
+        port = ntohs(addr.sin_port);
+        
+    Session* sess = create_session(client_sd, u_id, args[1], ip4, port);
+    if (sess == nullptr)
     {
         return INTERNAL_SERVER_ERROR;
     }
@@ -265,6 +309,7 @@ string Controller::handle_exit(int client_sd)
 
     CHECK_SESSION();
     remove_session(client_sd);
+    cout << "New phase" << endl;
     return SUCCESSFUL_QUIT;
 }
 
@@ -432,15 +477,11 @@ string Controller::handle_mess(vector<string>& args, int client_sd)
          }
     }
     
-    mess_id = db->NewMessage(username, online_users[receiver_sd]->user_id, args[2], string(), status);
     
     if (receiver_sd != -1)
     {
-        string new_text = "MESS\t" + to_string(mess_id) + "\t" + username + "\t" + args[2];
         status = STATUS_DELIVERED;
-        
-        send_bytes(receiver_sd, new_text.c_str(), new_text.size() + 1);
-        response = "200: delivered messID=";
+        response = "202: delivered messID=";
     }
     else
     {
@@ -448,6 +489,97 @@ string Controller::handle_mess(vector<string>& args, int client_sd)
         response = "301: awaiting messID=";
     }
     
-
+    mess_id = db->NewMessage(username, stoi(args[1]), args[2], string(), status);
+    
+    
+    if (receiver_sd != -1)
+    {
+        string new_text = "MESS\t" + to_string(mess_id) + "\t" + username + "\t" + to_string(online_users[client_sd]->user_id) + "\t" + args[2];
+        
+        int res = send_message(receiver_sd, new_text.c_str(), new_text.size() + 1);
+        
+        if(res == -1) return INTERNAL_SERVER_ERROR;
+    }
+    
+    
     return response + to_string(mess_id);
+}
+
+void Controller::change_mess_status(int mess_id)
+{
+    db->SetMessageStatus(mess_id);
+    //delete_tmp_file(mess_id); !!!!!!!!!!!!!!!!!!!!!!!!!
+}
+
+int Controller::get_awaiting_message(int client_sd, string& cmd, string& data)
+{
+    
+    MessageResult mesr;
+    string input_data;
+    int flag = 0;
+    
+    for(auto& pair : online_users)
+    {
+         if(pair.first == client_sd)
+         {
+             if(pair.second->mess_awaiting.empty()) return 0;
+             
+             
+             mesr = pair.second->mess_awaiting[0];
+             pair.second->mess_awaiting.erase(pair.second->mess_awaiting.begin());
+             
+             if(pair.second->has_input_data)
+                 input_data = pair.second->input_data;
+             flag = 1;
+             break;
+         }
+    }
+    
+
+    if(flag == 0) return 0;
+    
+    if(mesr.Attached_file == ""){
+    	int user_id = db->GetUserID(mesr.sender);
+        cmd = "MESS\t" + to_string(mesr.id) + "\t" + mesr.sender + "\t" + to_string(user_id) + "\t" + mesr.context + "\n";
+        cout << cmd << endl;
+    }
+    
+    else{
+        data = input_data;
+        int user_id = db->GetUserID(mesr.sender);
+        cmd = "MESS_FILE\t" + to_string(mesr.id) + "\t" + mesr.sender + "\t" + to_string(user_id) + "\t" + mesr.context + "\t" + mesr.Attached_file + "\t" + to_string(input_data.size()) + "\n";
+        
+    }
+    
+    return mesr.id;
+}
+
+string Controller::get_user_address(int sd)
+{
+    
+    map<int, Session*>::iterator it;
+
+    it = online_users.find(sd);
+    
+    if (it != online_users.end())
+    {
+        return it->second->IPv4_address;
+    }
+
+    return "NOT FOUND";
+}
+
+string Controller::handle_status_mess(string& mess_id, int client_sd)
+{
+    CHECK_SESSION(); 
+    if (db->CheckMessID(stoi(mess_id)) == false)
+    {
+        return INVALID_MESS_ID;
+    }
+
+    int status = db->GetMessageStatus(stoi(mess_id));
+    
+    if(status != STATUS_NONE) return to_string(status);
+    
+    return to_string(STATUS_NONE);
 }

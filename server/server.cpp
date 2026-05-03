@@ -165,20 +165,20 @@ void Server::accept_connections()
         exit(EXIT_FAILURE);
     }
 
-    int new_socket_data = accept(data_socket, (struct sockaddr*)&address_data, (socklen_t*)&addrlen_data);
-    if (new_socket_data < 0)
+    //int new_socket_data = accept(data_socket, (struct sockaddr*)&address_data, (socklen_t*)&addrlen_data);
+    /*if (new_socket_data < 0)
     {
         cout << "Accept error for data socket!" << endl;
         exit(EXIT_FAILURE);
-    }
+    }*/
 
     cout << endl << "New connection for command socket, socket fd is " << new_socket_command
          << ", IPv4 = " << inet_ntoa(address_command.sin_addr) <<  " port "
          << ntohs(address_command.sin_port) << endl;
 
-    cout << "New connection for data socket,    socket fd is " << new_socket_data
+    /*cout << "New connection for data socket,    socket fd is " << new_socket_data
          << ", IPv4 = " << inet_ntoa(address_data.sin_addr) <<  " port "
-         << ntohs(address_data.sin_port) << endl;
+         << ntohs(address_data.sin_port) << endl; */
 
     string prompt(PROMPT_STR);
     prompt += to_string(new_socket_command);
@@ -205,7 +205,7 @@ void Server::accept_connections()
         clients.push_back(new_socket_command);
     }
 
-    clients_command_data.insert(pair<int, int>(new_socket_command, new_socket_data));
+    //clients_command_data.insert(pair<int, int>(new_socket_command, new_socket_data));
 }
 
 void Server::handle_clients_requests(fd_set& readfds)
@@ -228,7 +228,7 @@ void Server::handle_clients_requests(fd_set& readfds)
                 string data;
 
                 data.append(data_buffer, (size_t)valread);
-                system.set_input_data(sd, data);
+                //system.set_input_data(sd, data);            !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
             }
 
             delete[] data_buffer;
@@ -266,7 +266,8 @@ void Server::handle_clients_requests(fd_set& readfds)
 void Server::send_and_receive_data(char* buffer, int sd)
 {
     string response = system.handle_command(buffer, sd);
-
+    
+    
     if (fork() == 0)
     {
         if (!response.empty())
@@ -307,13 +308,16 @@ void Server::send_and_receive_data(char* buffer, int sd)
         }
 
         usleep(100000); // Задержка 100мс
-
+	
         // Цикл передачи ранее не доставленных сообщений (работает после успешной аутентификации - login)
         string cmd, data;
 
-        mess_id = system.get_awaiting_message(sd, cmd, data); // Выборка 1-го сообщения
+        mess_id = system.get_awaiting_message(sd, cmd, data); // Выборка 1-го сообщения    !!!!!!!!!!!!!!!!!!!!
+        
+        
         while (mess_id > 0)
         {
+            cout << to_string(mess_id) << "PHASE1" << endl;
             // Передача команды на прием сообщения
             if (send_message(sd, cmd.c_str(), cmd.size() + 1))
             {
@@ -353,7 +357,7 @@ void Server::send_and_receive_data(char* buffer, int sd)
             }
 
             usleep(100000); // Задержка 100мс
-            mess_id = system.get_awaiting_message(sd, cmd, data); // Выборка следующего сообщения
+            mess_id = system.get_awaiting_message(sd, cmd, data); // Выборка следующего сообщения !!!!!!!!!!!!!!!!!!!!!!
         }
 
         exit(EXIT_SUCCESS);
@@ -381,7 +385,7 @@ void Server::run()
             exit(EXIT_FAILURE);
         }
 
-        if (FD_ISSET(command_socket, &readfds) && FD_ISSET(data_socket, &readfds))
+        if (FD_ISSET(command_socket, &readfds) /*&& FD_ISSET(data_socket, &readfds)*/)
         {
             accept_connections();
         }

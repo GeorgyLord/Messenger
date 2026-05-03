@@ -526,3 +526,25 @@ uintmax_t DataBase::GetFileSize(int fileID)
     return f_size;
 }
 
+bool DataBase::CheckMessID(int messID)
+{
+    stringstream query;
+    MYSQL_RES* res;
+    bool found = false;
+
+    query << "SELECT ID FROM Messages WHERE ID = " << messID; 
+
+    if (mysql_query(conn, query.str().c_str())) return false;
+
+    res = mysql_store_result(conn);
+    if (!res) return false;
+
+    if (mysql_num_rows(res) == 1)
+    {
+        found = true;
+    }
+
+    mysql_free_result(res);
+    return found;
+}
+
