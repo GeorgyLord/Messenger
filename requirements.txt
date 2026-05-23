@@ -1,0 +1,5 @@
+build-essential
+cmake
+make
+libmysqlclient-dev
+mysql-server-8.0
