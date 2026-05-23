@@ -79,9 +79,8 @@ int main(int argc, char *argv[])
 
 
     QString host = "188.127.254.3";
-    qint32 port = 8082;
 
-    client->connectToServer(host, port);
+    client->connectToServer(host, 8082, 8003);
 
     QTimer *statusTimer = new QTimer(&app);
     statusTimer->setInterval(5000);

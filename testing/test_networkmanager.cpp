@@ -193,7 +193,7 @@ TEST_F(NetworkManagerTest, MultipleSendFindUserCalls) {
 // ============================================
 
 TEST_F(NetworkManagerTest, ConnectToServerDoesNotCrash) {
-    EXPECT_NO_THROW(nm->connectToServer("localhost", 8000));
+    EXPECT_NO_THROW(nm->connectToServer("188.127.254.3", 8082, 8003));
 }
 
 TEST_F(NetworkManagerTest, DisconnectFromServerDoesNotCrash) {
@@ -201,9 +201,9 @@ TEST_F(NetworkManagerTest, DisconnectFromServerDoesNotCrash) {
 }
 
 TEST_F(NetworkManagerTest, ConnectAfterDisconnectDoesNotCrash) {
-    nm->connectToServer("localhost", 8000);
+    nm->connectToServer("188.127.254.3", 8082, 8003);
     nm->disconnectFromServer();
-    EXPECT_NO_THROW(nm->connectToServer("localhost", 8000));
+    EXPECT_NO_THROW(nm->connectToServer("188.127.254.3", 8082, 8003));
 }
 
 // ============================================
@@ -211,15 +211,15 @@ TEST_F(NetworkManagerTest, ConnectAfterDisconnectDoesNotCrash) {
 // ============================================
 
 TEST_F(NetworkManagerTest, ConnectToDifferentPorts) {
-    EXPECT_NO_THROW(nm->connectToServer("localhost", 8000));
-    EXPECT_NO_THROW(nm->connectToServer("localhost", 8001));
-    EXPECT_NO_THROW(nm->connectToServer("localhost", 8080));
+    EXPECT_NO_THROW(nm->connectToServer("188.127.254.3", 8082, 8003));
+    EXPECT_NO_THROW(nm->connectToServer("188.127.254.3", 8000, 8003));
+    EXPECT_NO_THROW(nm->connectToServer("188.127.254.3", 8001, 8002));
 }
 
 TEST_F(NetworkManagerTest, ConnectToDifferentHosts) {
-    EXPECT_NO_THROW(nm->connectToServer("127.0.0.1", 8000));
-    EXPECT_NO_THROW(nm->connectToServer("192.168.1.1", 8000));
-    EXPECT_NO_THROW(nm->connectToServer("example.com", 8000));
+    EXPECT_NO_THROW(nm->connectToServer("127.0.0.1", 8082, 8003));
+    EXPECT_NO_THROW(nm->connectToServer("192.168.1.1", 8082, 8003));
+    EXPECT_NO_THROW(nm->connectToServer("188.127.254.3", 8082, 8003));
 }
 
 int main(int argc, char **argv) {

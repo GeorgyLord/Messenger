@@ -76,10 +76,10 @@ void NetworkManager::setState(connectionState newState){
     }
 }
 
-void NetworkManager::connectToServer(const QString &host, qint32 port) {
+void NetworkManager::connectToServer(const QString &host, int portForCommands, int portForData) {
     if (state == Disconnected) {
-        socketForCommandsAndReceives->connectToHost(host, port);
-        socketForData->connectToHost(host, port + 1);
+        socketForCommandsAndReceives->connectToHost(host, portForCommands);
+        socketForData->connectToHost(host, portForData);
         setState(Connecting);
         waitingConnectTimer->start(2000);
         emit connecting();

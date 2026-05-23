@@ -62,7 +62,7 @@ public:
     Q_ENUM(ReadingFileState)
     explicit NetworkManager(QObject *parent = nullptr);
     ~NetworkManager();
-    Q_INVOKABLE void connectToServer(const QString &host, qint32 port);
+    Q_INVOKABLE void connectToServer(const QString &host, int portForComands, int portForData);
     void disconnectFromServer();
     Q_INVOKABLE void sendRegister( const QString &username, const QString &password, const QString &description);
     Q_INVOKABLE void sendLogin(const QString &username, const QString &password);
