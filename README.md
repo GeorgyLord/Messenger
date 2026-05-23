@@ -37,9 +37,8 @@
 
 ### Сервер (Linux)
 ```bash
-cd server
-make
-./server
+chmod +x requirements.sh
+./requirements.sh
 ```
 
 ### Клиент (Windows)
