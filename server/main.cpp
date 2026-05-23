@@ -12,6 +12,42 @@ void handle_sigchld(int sig)
     errno = old_errno;
 }
 
+static void daemonize(void)
+{
+	pid_t pid = fork();
+
+	if (pid < 0) {
+		exit(EXIT_FAILURE);
+	}
+
+	if (pid > 0) {
+		exit(EXIT_SUCCESS);
+	}
+
+	if (setsid() < 0) {
+		exit(EXIT_FAILURE);
+	}
+
+	pid = fork();
+
+	if (pid < 0) {
+		exit(EXIT_FAILURE);
+	}
+
+	if (pid > 0) {
+		exit(EXIT_SUCCESS);
+	}
+
+	if (chdir("/") < 0) {
+		exit(EXIT_FAILURE);
+	}
+
+	umask(0);
+	close(STDIN_FILENO);
+	close(STDOUT_FILENO);
+	close(STDERR_FILENO);
+}
+
 int main(int argc, char* argv[])
 {
     struct sigaction sa;
@@ -40,7 +76,8 @@ int main(int argc, char* argv[])
         cout << "Database connection error!" << endl;
         return 1;
     }
-
+    
+    daemonize();
     Server server(port, &db);
 
     server.create_tmp_dir(TEMP_DIR_NAME);

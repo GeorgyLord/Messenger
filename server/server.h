@@ -5,7 +5,7 @@
 
 #include "controller.h"
 
-#define DEFAULT_TCP_PORT 8000
+#define DEFAULT_TCP_PORT 8002
 #define PACKET_SIZE      4096               // Размер буфера для приема запросов от клиента по командному сокету
 #define PACKET_SIZE_DATA (1024 * 1024)      // Размер буфера для передачи или приема блока файла по сокету данных
 
