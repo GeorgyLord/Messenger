@@ -41,9 +41,12 @@ chmod +x requirements.sh
 ./requirements.sh
 ```
 
-Далее нужно прогнать SQL - скрипт через mysql
+Далее нужно прогнать SQL - скрипт через mysql и запустить его
 
 ```bash
+sudo systemctl status mysql
+sudo systemctl start mysql
+sudo systemctl enable mysql
 sudo mysql -u root < db_create.sql
 ```
 
