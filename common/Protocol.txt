@@ -1,0 +1,95 @@
+Формат запросов от клиента серверу (разделитель между параметрами - табуляция):
+
+register    <username> <password> <description>
+unreg
+login       <username> <password>
+exit
+find_user   <username>
+find_file   <description>
+status_user <userID>
+status_mess <messID>
+file_share  <filename> <description> <filesize> <CRC32>
+file_del    <fileID>
+mess        <userID> <text>
+mess_file   <userID> <text> <filename> <filesize>
+history     <username> - необязательный параметр
+download    <fileID> <block>
+
+Встречный запрос в ответ на команду UPLOAD (разделитель - табуляция; ответ не нужен):
+
+data <userID> <fileID> <size> <block> <CRC32>
+
+Формат ответов от сервера клиенту в случае ошибки:
+
+332: Authentication required
+4xx: Error comment
+5xx: Error comment
+
+Формат ответов от сервера клиенту в случае успеха
+(разделитель после кода 2xx - двоеточие и пробел, XXX - числовые значения):
+
+Ответ на "register"
+	201: Created
+
+Ответ на "unreg"
+	204: No content
+
+Ответ на "login"
+	230: userID=XXX logged in
+
+Ответ на "exit"
+	221: Successful exit
+
+Ответ на "find_user"
+	226: Found XXX users:'\n'
+	<userID> '\t' <username> '\t' <description> '\n'
+	...
+	<userID> '\t' <username> '\t' <description> '\n'
+
+Ответ на "status_user"
+	200: online userID=XXX
+или
+	200: offline userID=XXX
+
+Ответ на "status_mess"
+	301: awaiting messID=XXX
+или
+	200: delivered messID=XXX
+
+Ответ на "find_file"
+	227: Found XXX files:'\n'
+	<fileID> '\t' <description> '\t' <filesize> '\t' <CRC32> '\n'
+	...
+	<fileID> '\t' <description> '\t' <filesize> '\t' <CRC32> '\n'
+
+Ответ на "file_share"
+	201: shared fileID=XXX
+или
+	201: duplicated fileID=XXX
+
+Ответ на "file_del"
+	204: removed fileID=XXX
+
+Ответ на "mess" и "mess_file"
+	301: awaiting messID=XXX
+или
+	202: delivered messID=XXX
+
+Ответ на "history" (для сообщений только с текстом поле <filename> пустое)
+	228: List of messages has been received '\n'
+	<messID> '\t' <DateTime> '\t' <dir> '\t' <partner> '\t' <text> '\t' <filename> '\t' <status> '\n'
+	...
+	<messID> '\t' <DateTime> '\t' <dir> '\t' <partner> '\t' <text> '\t' <filename> '\t' <status> '\n'
+
+Ответы на "download"
+	302: awaiting fileID=XXX             (1-й ответ от сервера, владелец файла ONLINE)
+	DATA <fileID> <size> <block> <CRC32> (2-й ответ от сервера - принять блок файла; разделитель - табуляция)
+
+	Если во втором ответе <size> и/или <CRC32> равны "0", значит владелец не может отправить блок файла.
+	То есть это то же самое, что и ответ от сервера "550: File unavailable"
+
+Формат команд от сервера клиенту (разделитель между параметрами - табуляция):
+
+MESS      <mess_id> <username> <user_id> <text>
+MESS_FILE <mess_id> <username> <user_id> <text> <filename> <filesize>
+UPLOAD    <userID> <fileID> <filename> <block>

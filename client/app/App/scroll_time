@@ -1,0 +1,187 @@
+import QtQuick 2.15
+import QtQuick.Window 2.15
+import QtQuick.Controls 2.15
+
+ApplicationWindow {
+  id: win
+  visible: true
+  width: 1920
+  height: 1080
+  title: "Chat"
+
+  ListModel {
+    id: mod
+    ListElement {
+      message: "Привет, Как проект"
+      time: "14:20"
+      isMyMessage: false
+    }
+    ListElement {
+      message: "Все отлично Закончил работу над протоколом!"
+      time: "14:20"
+      isMyMessage: true
+    }
+  }
+  Item {
+    x: 360
+    y: 66
+    width: 1080
+    height: 958
+    Rectangle {
+      anchors.fill: parent
+      color: "#FFFFFF"
+      border.color: "#E5E5E5"
+      border.width: 1
+    }
+    ScrollView {
+      id: sv
+      x: 0
+      y: 0
+      width: 1080
+      height: 889
+      clip: true
+      ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
+      ScrollBar.vertical.policy: ScrollBar.AsNeeded
+      ListView {
+        id: lst
+        width: 1080
+        height: 889
+        model: mod
+        spacing: 10
+        anchors.top: parent.top
+        verticalLayoutDirection: ListView.TopToBottom
+        boundsBehavior: Flickable.StopAtBounds
+        delegate: Item {
+          width: 1080
+          height: itm.height + 20
+          Item {
+            id: itm
+            x: isMyMessage ? 734 : 22
+            y: 10
+            width: isMyMessage ? 316 : 149
+            height: Math.max(53, col.height + 22)
+            Rectangle {
+              anchors.fill: parent
+              color: isMyMessage ? "#3A76F0" : "#F5F5F5"
+              radius: 11
+            }
+            Column {
+              id: col
+              x: 14
+              y: 10
+              width: parent.width - 28
+
+              Text {
+                id: txt
+                width: parent.width
+                text: message
+                wrapMode: Text.WordWrap
+                font {
+                  family: "Roboto"
+                  pixelSize: 13
+                  weight: Font.Normal
+                }
+                color: isMyMessage ? "#FFFFFF" : "#000000"
+              }
+              Text {
+                text: time
+                font {
+                  family: "Roboto"
+                  pixelSize: 11
+                  weight: Font.Normal
+                }
+                color: isMyMessage ? "#FFFFFF" : "#757575"
+                anchors.right: parent.right
+              }
+            }
+          }
+        }
+        onCountChanged: {
+          positionViewAtEnd()
+        }
+        Component.onCompleted: {
+          positionViewAtEnd()
+        }
+      }
+    }
+    Rectangle {
+      x: 0
+      y: 889
+      width: 1080
+      height: 69
+      color: "#FFFFFF"
+      border.color: "#E5E5E5"
+      border.width: 1
+
+      Rectangle {
+        x: 24
+        y: 27
+        width: 14
+        height: 15
+        border.color: "#717171"
+        color: "transparent"
+      }
+
+      Rectangle {
+        x: 56
+        y: 15
+        width: 967
+        height: 39
+        radius: 8
+        color: "#FFFFFF"
+
+        TextField {
+          id: inp
+          anchors.fill: parent
+          anchors.margins: 10
+          placeholderText: "Введите сообщение"
+          background: null
+          font {
+            family: "Roboto"
+            pixelSize: 13
+          }
+
+          onAccepted: send()
+        }
+      }
+
+      Rectangle {
+        x: 1034
+        y: 17
+        width: 34
+        height: 34
+        radius: 11
+        color: "#3A76F0"
+
+        MouseArea {
+          anchors.fill: parent
+          onClicked: send()
+        }
+
+        Rectangle {
+          anchors.centerIn: parent
+          width: 22
+          height: 22
+          color: "#FFFFFF"
+        }
+      }
+    }
+  }
+ 
+  function send() {
+    if (inp.text.trim() !== "") {
+      var now = new Date()
+      var h = now.getHours().toString().padStart(2, '0')//это время
+      var m = now.getMinutes().toString().padStart(2, '0')
+      var t = h + ":" + m
+
+      mod.append({
+                   "message": inp.text,
+                   "time": t,
+                   "isMyMessage": true
+                 })
+
+      inp.text = ""
+    }
+  }
+}

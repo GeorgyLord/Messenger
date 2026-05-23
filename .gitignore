@@ -1,0 +1,37 @@
+# Игнорировать папки сборки
+build/
+*/build/
+*/*/build/
+
+# Игнорировать папку GitLab Runner CI
+builds/
+*/builds/
+*/*/builds/
+
+# Игнорировать временные файлы Qt
+*.user
+*.user.*
+.DS_Store
+*.autosave
+
+# Игнорировать файлы сгенерированные во время сборки
+*.obj
+*.exe
+*.dll
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.o
+*.so
+*.dylib
+
+# Игнорировать артефакты тестов
+*.xml
+*.log
+*.tmp
+
+# Игнорировать конфигурацию Runner (содержит токены)
+config.toml
+gitlab-runner.exe
+.runner_system_id
