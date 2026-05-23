@@ -41,6 +41,17 @@ chmod +x requirements.sh
 ./requirements.sh
 ```
 
+Далее нужно прогнать SQL - скрипт через mysql
+
+```bash
+sudo mysql -u root < db_create.sql
+```
+
+Далее нужно запустить сервер
+```bash
+./server-messenger
+```
+
 ### Клиент (Windows)
 В терминале MSYS2 64:
 
