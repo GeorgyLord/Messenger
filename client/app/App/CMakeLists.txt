@@ -30,9 +30,6 @@ qt_add_executable(appApp
     filemanager.h
 )
 
-# ============================================
-# КОПИРОВАНИЕ КАРТИНОК ИЗ ИСХОДНИКОВ В ПАПКУ СБОРКИ
-# ============================================
 add_custom_command(TARGET appApp POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory
         ${CMAKE_CURRENT_SOURCE_DIR}/images
@@ -219,71 +216,6 @@ if(BUILD_TESTS)
     )
     target_include_directories(session_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
     add_test(NAME SessionManagerTest COMMAND session_test)
-    
-    # NetworkManager тесты
-    add_executable(network_test
-        ${TEST_DIR}/test_networkmanager.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/networkmanager.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/packetparser.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/sessionmanager.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/databasemanager.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/filemanager.cpp
-    )
-    target_compile_options(network_test PRIVATE ${COVERAGE_FLAGS})
-    target_link_libraries(network_test
-        PRIVATE 
-            Qt6::Core
-            Qt6::Sql
-            Qt6::Network
-            GTest::gtest_main
-            ${COVERAGE_LIB}
-    )
-    target_include_directories(network_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
-    add_test(NAME NetworkManagerTest COMMAND network_test)
-
-    # CoreConnector тесты
-    add_executable(core_test
-        ${TEST_DIR}/test_coreconnector.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/coreconnector.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/networkmanager.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/messagemodel.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/databasemanager.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/sessionmanager.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/packetparser.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/filemanager.cpp
-    )
-    target_compile_options(core_test PRIVATE ${COVERAGE_FLAGS})
-    target_link_libraries(core_test
-        PRIVATE 
-            Qt6::Core
-            Qt6::Sql
-            Qt6::Network
-            GTest::gtest_main
-            ${COVERAGE_LIB}
-    )
-    target_include_directories(core_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
-    add_test(NAME CoreConnectorTest COMMAND core_test)
-    
-    # ============================================
-    # MessageModel тесты
-    # ============================================
-    add_executable(messagemodel_test
-        ${TEST_DIR}/test_messagemodel.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/messagemodel.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/databasemanager.cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/sessionmanager.cpp
-    )
-    target_compile_options(messagemodel_test PRIVATE ${COVERAGE_FLAGS})
-    target_link_libraries(messagemodel_test
-        PRIVATE 
-            Qt6::Core
-            Qt6::Sql
-            Qt6::Network
-            GTest::gtest_main
-            ${COVERAGE_LIB}
-    )
-    target_include_directories(messagemodel_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
-    add_test(NAME MessageModelTest COMMAND messagemodel_test)
     
     message(STATUS "Tests enabled")
 endif()

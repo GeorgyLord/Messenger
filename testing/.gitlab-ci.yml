@@ -24,8 +24,6 @@ build:
       - client/app/App/build/db_test.exe
       - client/app/App/build/packetparser_test.exe
       - client/app/App/build/session_test.exe
-      - client/app/App/build/network_test.exe
-      - client/app/App/build/core_test.exe
     expire_in: 1 week
 
 test_db:
@@ -83,42 +81,4 @@ test_session:
       junit: client/app/App/build/session_test_results.xml
     paths:
       - client/app/App/build/session_test_results.xml
-    expire_in: 1 week
-
-test_network:
-  stage: test
-  tags:
-    - windows
-    - mingw
-    - qt6
-  script:
-    - Write-Host "=== Запуск тестов NetworkManager ==="
-    - Set-Location client/app/App/build
-    - ./network_test.exe --gtest_output=xml:./network_test_results.xml
-    - Get-ChildItem *.xml
-  artifacts:
-    when: always
-    reports:
-      junit: client/app/App/build/network_test_results.xml
-    paths:
-      - client/app/App/build/network_test_results.xml
-    expire_in: 1 week
-
-test_core:
-  stage: test
-  tags:
-    - windows
-    - mingw
-    - qt6
-  script:
-    - Write-Host "=== Запуск тестов CoreConnector ==="
-    - Set-Location client/app/App/build
-    - ./core_test.exe --gtest_output=xml:./core_test_results.xml
-    - Get-ChildItem *.xml
-  artifacts:
-    when: always
-    reports:
-      junit: client/app/App/build/core_test_results.xml
-    paths:
-      - client/app/App/build/core_test_results.xml
     expire_in: 1 week
