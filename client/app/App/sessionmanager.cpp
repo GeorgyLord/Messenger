@@ -1,4 +1,6 @@
-#include "sessionmanager.h"
+// Copyright 2024 BlueBird Team
+
+#include "sessionmanager.h" // NOLINT
 #include <QDebug>
 
 SessionManager* SessionManager::m_instance = nullptr;

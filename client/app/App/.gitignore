@@ -80,3 +80,12 @@ CMakeLists.txt.user*
 .rcc/
 .uic/
 /build*/
+
+# Python virtual environment
+venv/
+.venv/
+ENV/
+env/
+
+# Custom ignored files
+report.txt
