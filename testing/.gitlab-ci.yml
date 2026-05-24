@@ -1,0 +1,124 @@
+stages:
+  - build
+  - test
+
+variables:
+  QT_QPA_PLATFORM: offscreen
+
+build:
+  stage: build
+  tags:
+    - windows
+    - mingw
+    - qt6
+  script:
+    - Write-Host "=== Сборка проекта ==="
+    - Set-Location client/app/App
+    - mkdir build -Force
+    - Set-Location build
+    - cmake .. -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=ON
+    - mingw32-make -j4
+  artifacts:
+    paths:
+      - client/app/App/build/appApp.exe
+      - client/app/App/build/db_test.exe
+      - client/app/App/build/packetparser_test.exe
+      - client/app/App/build/session_test.exe
+      - client/app/App/build/network_test.exe
+      - client/app/App/build/core_test.exe
+    expire_in: 1 week
+
+test_db:
+  stage: test
+  tags:
+    - windows
+    - mingw
+    - qt6
+  script:
+    - Write-Host "=== Запуск тестов DatabaseManager ==="
+    - Set-Location client/app/App/build
+    - ./db_test.exe --gtest_output=xml:./db_test_results.xml
+    - Get-ChildItem *.xml
+  artifacts:
+    when: always
+    reports:
+      junit: client/app/App/build/db_test_results.xml
+    paths:
+      - client/app/App/build/db_test_results.xml
+    expire_in: 1 week
+
+test_packetparser:
+  stage: test
+  tags:
+    - windows
+    - mingw
+    - qt6
+  script:
+    - Write-Host "=== Запуск тестов PacketParser ==="
+    - Set-Location client/app/App/build
+    - ./packetparser_test.exe --gtest_output=xml:./packetparser_test_results.xml
+    - Get-ChildItem *.xml
+  artifacts:
+    when: always
+    reports:
+      junit: client/app/App/build/packetparser_test_results.xml
+    paths:
+      - client/app/App/build/packetparser_test_results.xml
+    expire_in: 1 week
+
+test_session:
+  stage: test
+  tags:
+    - windows
+    - mingw
+    - qt6
+  script:
+    - Write-Host "=== Запуск тестов SessionManager ==="
+    - Set-Location client/app/App/build
+    - ./session_test.exe --gtest_output=xml:./session_test_results.xml
+    - Get-ChildItem *.xml
+  artifacts:
+    when: always
+    reports:
+      junit: client/app/App/build/session_test_results.xml
+    paths:
+      - client/app/App/build/session_test_results.xml
+    expire_in: 1 week
+
+test_network:
+  stage: test
+  tags:
+    - windows
+    - mingw
+    - qt6
+  script:
+    - Write-Host "=== Запуск тестов NetworkManager ==="
+    - Set-Location client/app/App/build
+    - ./network_test.exe --gtest_output=xml:./network_test_results.xml
+    - Get-ChildItem *.xml
+  artifacts:
+    when: always
+    reports:
+      junit: client/app/App/build/network_test_results.xml
+    paths:
+      - client/app/App/build/network_test_results.xml
+    expire_in: 1 week
+
+test_core:
+  stage: test
+  tags:
+    - windows
+    - mingw
+    - qt6
+  script:
+    - Write-Host "=== Запуск тестов CoreConnector ==="
+    - Set-Location client/app/App/build
+    - ./core_test.exe --gtest_output=xml:./core_test_results.xml
+    - Get-ChildItem *.xml
+  artifacts:
+    when: always
+    reports:
+      junit: client/app/App/build/core_test_results.xml
+    paths:
+      - client/app/App/build/core_test_results.xml
+    expire_in: 1 week
