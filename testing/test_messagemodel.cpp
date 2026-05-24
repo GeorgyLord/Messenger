@@ -1,40 +1,43 @@
+// Copyright 2024 BlueBird Team
+
 #include <gtest/gtest.h>
 #include <QCoreApplication>
 #include <QTemporaryFile>
-#include "messagemodel.h"
-#include "databasemanager.h"
-#include "sessionmanager.h"
+
+#include "DatabaseManager.h"  // NOLINT(build/include_subdir)
+#include "MessageModel.h"     // NOLINT(build/include_subdir)
+#include "SessionManager.h"   // NOLINT(build/include_subdir)
 
 class MessageModelTest : public ::testing::Test {
-protected:
-    void SetUp() override {
-        // Создаём временную БД
-        tempFile.open();
-        dbPath = tempFile.fileName();
-        
-        // Инициализируем DatabaseManager
-        db = DatabaseManager::instance();
-        db->initialize(dbPath);
-        
-        // Создаём модель
-        model = new MessageModel(db);
-        
-        // Логиним пользователя для тестов
-        SessionManager::instance()->login(1, "TestUser");
-    }
+ protected:
+  void SetUp() override {
+    // Создаём временную БД
+    temp_file_.open();
+    db_path_ = temp_file_.fileName();
 
-    void TearDown() override {
-        delete model;
-        SessionManager::instance()->logout();
-        QSqlDatabase::database().close();
-        QSqlDatabase::removeDatabase(QSqlDatabase::defaultConnection);
-        tempFile.close();
-    }
+    // Инициализируем DatabaseManager
+    db_ = DatabaseManager::instance();
+    db_->initialize(db_path_);
 
-    QTemporaryFile tempFile;
-    QString dbPath;
-    DatabaseManager* db;
-    MessageModel* model;
+    // Создаём модель
+    model_ = new MessageModel(db_);
+
+    // Логиним пользователя для тестов
+    SessionManager::instance()->login(1, "TestUser");
+  }
+
+  void TearDown() override {
+    delete model_;
+    SessionManager::instance()->logout();
+    QSqlDatabase::database().close();
+    QSqlDatabase::removeDatabase(QSqlDatabase::defaultConnection);
+    temp_file_.close();
+  }
+
+  QTemporaryFile temp_file_;
+  QString db_path_;
+  DatabaseManager* db_;
+  MessageModel* model_;
 };
 
 // ============================================
@@ -42,7 +45,7 @@ protected:
 // ============================================
 
 TEST_F(MessageModelTest, InitialRowCountIsZero) {
-    EXPECT_EQ(model->rowCount(), 0);
+  EXPECT_EQ(model_->rowCount(), 0);
 }
 
 // ============================================
@@ -50,13 +53,13 @@ TEST_F(MessageModelTest, InitialRowCountIsZero) {
 // ============================================
 
 TEST_F(MessageModelTest, AddMessageIncreasesRowCount) {
-    // Сначала создаём чат
-    db->createChat("Alice");
-    
-    int initialCount = model->rowCount();
-    model->addMessage("Hello", 1, 2);  // id_sender=1, id_recipient=2
-    
-    EXPECT_EQ(model->rowCount(), initialCount + 1);
+  // Сначала создаём чат
+  db_->createChat("Alice");
+
+  int initialCount = model_->rowCount();
+  model_->addMessage("Hello", 1, 2);  // id_sender=1, id_recipient=2
+
+  EXPECT_EQ(model_->rowCount(), initialCount + 1);
 }
 
 // ============================================
@@ -64,12 +67,12 @@ TEST_F(MessageModelTest, AddMessageIncreasesRowCount) {
 // ============================================
 
 TEST_F(MessageModelTest, AddReceivedMessageIncreasesRowCount) {
-    db->createChat("Bob");
-    
-    int initialCount = model->rowCount();
-    model->addReceivedMessage("Hello from Bob", 2);
-    
-    EXPECT_EQ(model->rowCount(), initialCount + 1);
+  db_->createChat("Bob");
+
+  int initialCount = model_->rowCount();
+  model_->addReceivedMessage("Hello from Bob", 2);
+
+  EXPECT_EQ(model_->rowCount(), initialCount + 1);
 }
 
 // ============================================
@@ -77,12 +80,12 @@ TEST_F(MessageModelTest, AddReceivedMessageIncreasesRowCount) {
 // ============================================
 
 TEST_F(MessageModelTest, AddSentMessageIncreasesRowCount) {
-    db->createChat("Charlie");
-    
-    int initialCount = model->rowCount();
-    model->addSentMessage("Hello to Charlie", 3);
-    
-    EXPECT_EQ(model->rowCount(), initialCount + 1);
+  db_->createChat("Charlie");
+
+  int initialCount = model_->rowCount();
+  model_->addSentMessage("Hello to Charlie", 3);
+
+  EXPECT_EQ(model_->rowCount(), initialCount + 1);
 }
 
 // ============================================
@@ -90,15 +93,15 @@ TEST_F(MessageModelTest, AddSentMessageIncreasesRowCount) {
 // ============================================
 
 TEST_F(MessageModelTest, ClearRemovesAllMessages) {
-    db->createChat("David");
-    model->addReceivedMessage("Message 1", 4);
-    model->addReceivedMessage("Message 2", 4);
-    
-    EXPECT_GT(model->rowCount(), 0);
-    
-    model->clear();
-    
-    EXPECT_EQ(model->rowCount(), 0);
+  db_->createChat("David");
+  model_->addReceivedMessage("Message 1", 4);
+  model_->addReceivedMessage("Message 2", 4);
+
+  EXPECT_GT(model_->rowCount(), 0);
+
+  model_->clear();
+
+  EXPECT_EQ(model_->rowCount(), 0);
 }
 
 // ============================================
@@ -106,16 +109,18 @@ TEST_F(MessageModelTest, ClearRemovesAllMessages) {
 // ============================================
 
 TEST_F(MessageModelTest, LoadMessagesForContactShowsMessages) {
-    // Создаём чат и сообщения
-    db->createChat("Eve");
-    db->saveMessage(-1, db->getChatIdByUsernames("TestUser", "Eve"), 
-                    "Hello Eve", "TestUser", "Eve", 0, QDateTime::currentSecsSinceEpoch());
-    db->saveMessage(-1, db->getChatIdByUsernames("TestUser", "Eve"), 
-                    "Hello TestUser", "Eve", "TestUser", 1, QDateTime::currentSecsSinceEpoch());
-    
-    model->loadMessagesForContact("Eve");
-    
-    EXPECT_GT(model->rowCount(), 0);
+  // Создаём чат и сообщения
+  db_->createChat("Eve");
+  db_->saveMessage(-1, db_->getChatIdByUsernames("TestUser", "Eve"),
+                   "Hello Eve", "TestUser", "Eve", 0,
+                   QDateTime::currentSecsSinceEpoch());
+  db_->saveMessage(-1, db_->getChatIdByUsernames("TestUser", "Eve"),
+                   "Hello TestUser", "Eve", "TestUser", 1,
+                   QDateTime::currentSecsSinceEpoch());
+
+  model_->loadMessagesForContact("Eve");
+
+  EXPECT_GT(model_->rowCount(), 0);
 }
 
 // ============================================
@@ -123,20 +128,20 @@ TEST_F(MessageModelTest, LoadMessagesForContactShowsMessages) {
 // ============================================
 
 TEST_F(MessageModelTest, SetStatusUpdatesMessageStatus) {
-    db->createChat("Frank");
-    
-    // Добавляем сообщение
-    model->addReceivedMessage("Test message", 5);
-    int initialCount = model->rowCount();
-    ASSERT_EQ(initialCount, 1);
-    
-    // Проверяем что метод не падает
-    EXPECT_NO_THROW(model->setStatus(0, 1));
+  db_->createChat("Frank");
+
+  // Добавляем сообщение
+  model_->addReceivedMessage("Test message", 5);
+  int initialCount = model_->rowCount();
+  ASSERT_EQ(initialCount, 1);
+
+  // Проверяем что метод не падает
+  EXPECT_NO_THROW(model_->setStatus(0, 1));
 }
 
 TEST_F(MessageModelTest, SetStatusWithInvalidIndexDoesNothing) {
-    EXPECT_NO_THROW(model->setStatus(-1, 1));
-    EXPECT_NO_THROW(model->setStatus(999, 1));
+  EXPECT_NO_THROW(model_->setStatus(-1, 1));
+  EXPECT_NO_THROW(model_->setStatus(999, 1));
 }
 
 // ============================================
@@ -144,41 +149,41 @@ TEST_F(MessageModelTest, SetStatusWithInvalidIndexDoesNothing) {
 // ============================================
 
 TEST_F(MessageModelTest, DataReturnsValidText) {
-    db->createChat("Grace");
-    model->addReceivedMessage("Test data message", 6);
-    
-    QModelIndex index = model->index(0);
-    QVariant text = model->data(index, MessageModel::TextRole);
-    
-    EXPECT_EQ(text.toString(), "Test data message");
+  db_->createChat("Grace");
+  model_->addReceivedMessage("Test data message", 6);
+
+  QModelIndex index = model_->index(0);
+  QVariant text = model_->data(index, MessageModel::TextRole);
+
+  EXPECT_EQ(text.toString(), "Test data message");
 }
 
 TEST_F(MessageModelTest, DataReturnsValidSender) {
-    db->createChat("Henry");
-    model->addReceivedMessage("Message from Henry", 7);
-    
-    QModelIndex index = model->index(0);
-    QVariant sender = model->data(index, MessageModel::SenderRole);
-    
-    // Отправитель должен быть "Henry" или что-то подобное
-    EXPECT_FALSE(sender.toString().isEmpty());
+  db_->createChat("Henry");
+  model_->addReceivedMessage("Message from Henry", 7);
+
+  QModelIndex index = model_->index(0);
+  QVariant sender = model_->data(index, MessageModel::SenderRole);
+
+  // Отправитель должен быть "Henry" или что-то подобное
+  EXPECT_FALSE(sender.toString().isEmpty());
 }
 
 TEST_F(MessageModelTest, DataReturnsValidTimestamp) {
-    db->createChat("Ivy");
-    model->addReceivedMessage("Message with timestamp", 8);
-    
-    QModelIndex index = model->index(0);
-    QVariant timestamp = model->data(index, MessageModel::TimestampRole);
-    
-    EXPECT_TRUE(timestamp.isValid());
+  db_->createChat("Ivy");
+  model_->addReceivedMessage("Message with timestamp", 8);
+
+  QModelIndex index = model_->index(0);
+  QVariant timestamp = model_->data(index, MessageModel::TimestampRole);
+
+  EXPECT_TRUE(timestamp.isValid());
 }
 
 TEST_F(MessageModelTest, DataWithInvalidIndexReturnsInvalid) {
-    QModelIndex invalidIndex = model->index(999);
-    QVariant result = model->data(invalidIndex, MessageModel::TextRole);
-    
-    EXPECT_FALSE(result.isValid());
+  QModelIndex invalidIndex = model_->index(999);
+  QVariant result = model_->data(invalidIndex, MessageModel::TextRole);
+
+  EXPECT_FALSE(result.isValid());
 }
 
 // ============================================
@@ -186,12 +191,12 @@ TEST_F(MessageModelTest, DataWithInvalidIndexReturnsInvalid) {
 // ============================================
 
 TEST_F(MessageModelTest, RoleNamesContainsRequiredRoles) {
-    QHash<int, QByteArray> roles = model->roleNames();
-    
-    EXPECT_TRUE(roles.contains(MessageModel::TextRole));
-    EXPECT_TRUE(roles.contains(MessageModel::SenderRole));
-    EXPECT_TRUE(roles.contains(MessageModel::TimestampRole));
-    EXPECT_TRUE(roles.contains(MessageModel::StatusRole));
+  QHash<int, QByteArray> roles = model_->roleNames();
+
+  EXPECT_TRUE(roles.contains(MessageModel::TextRole));
+  EXPECT_TRUE(roles.contains(MessageModel::SenderRole));
+  EXPECT_TRUE(roles.contains(MessageModel::TimestampRole));
+  EXPECT_TRUE(roles.contains(MessageModel::StatusRole));
 }
 
 // ============================================
@@ -199,33 +204,33 @@ TEST_F(MessageModelTest, RoleNamesContainsRequiredRoles) {
 // ============================================
 
 TEST_F(MessageModelTest, MultipleMessagesAreStored) {
-    db->createChat("Jack");
-    
-    model->addReceivedMessage("Message 1", 9);
-    model->addReceivedMessage("Message 2", 9);
-    model->addReceivedMessage("Message 3", 9);
-    
-    EXPECT_EQ(model->rowCount(), 3);
+  db_->createChat("Jack");
+
+  model_->addReceivedMessage("Message 1", 9);
+  model_->addReceivedMessage("Message 2", 9);
+  model_->addReceivedMessage("Message 3", 9);
+
+  EXPECT_EQ(model_->rowCount(), 3);
 }
 
 TEST_F(MessageModelTest, MessagesOrderIsPreserved) {
-    db->createChat("Kevin");
-    
-    model->addReceivedMessage("First", 10);
-    model->addReceivedMessage("Second", 10);
-    model->addReceivedMessage("Third", 10);
-    
-    QModelIndex index0 = model->index(0);
-    QModelIndex index1 = model->index(1);
-    QModelIndex index2 = model->index(2);
-    
-    EXPECT_EQ(model->data(index0, MessageModel::TextRole).toString(), "First");
-    EXPECT_EQ(model->data(index1, MessageModel::TextRole).toString(), "Second");
-    EXPECT_EQ(model->data(index2, MessageModel::TextRole).toString(), "Third");
+  db_->createChat("Kevin");
+
+  model_->addReceivedMessage("First", 10);
+  model_->addReceivedMessage("Second", 10);
+  model_->addReceivedMessage("Third", 10);
+
+  QModelIndex index0 = model_->index(0);
+  QModelIndex index1 = model_->index(1);
+  QModelIndex index2 = model_->index(2);
+
+  EXPECT_EQ(model_->data(index0, MessageModel::TextRole).toString(), "First");
+  EXPECT_EQ(model_->data(index1, MessageModel::TextRole).toString(), "Second");
+  EXPECT_EQ(model_->data(index2, MessageModel::TextRole).toString(), "Third");
 }
 
 int main(int argc, char **argv) {
-    QCoreApplication app(argc, argv);
-    ::testing::InitGoogleTest(&argc, argv);
-    return RUN_ALL_TESTS();
+  QCoreApplication app(argc, argv);
+  ::testing::InitGoogleTest(&argc, argv);
+  return RUN_ALL_TESTS();
 }
