@@ -1,22 +1,20 @@
 #include "old_logger.h"
 
-void write_log(string message)
-{
-    ofstream ofs;
+void write_log(const std::string& message) {
+  std::ofstream ofs;
 
-    ofs.open(LOG_FILE_NAME, ofstream::out | ofstream::app);
-    ofs << return_current_time_and_date() + " :: " + message + "\n";
-    
-    ofs.close();
+  ofs.open(kLogFileName, std::ofstream::out | std::ofstream::app);
+  ofs << return_current_time_and_date() + " :: " + message + "\n";
+
+  ofs.close();
 }
 
-string return_current_time_and_date()
-{
-    auto now = chrono::system_clock::now();
-    auto in_time_t = chrono::system_clock::to_time_t(now);
+std::string return_current_time_and_date() {
+  auto now = std::chrono::system_clock::now();
+  auto in_time_t = std::chrono::system_clock::to_time_t(now);
 
-    stringstream ss;
+  std::stringstream ss;
 
-    ss << put_time(localtime(&in_time_t), "%d-%m-%Y %X");
-    return ss.str();
+  ss << std::put_time(std::localtime(&in_time_t), "%d-%m-%Y %X");
+  return ss.str();
 }

@@ -6,9 +6,7 @@
 #include <string>
 #include <fstream>
 
-#define LOG_FILE_NAME "log.txt"
+const char kLogFileName[] = "log.txt";
 
-using namespace std;
-
-void   write_log(string message);
-string return_current_time_and_date();
+void write_log(const std::string& message);
+std::string return_current_time_and_date();
