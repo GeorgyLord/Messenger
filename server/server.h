@@ -1,58 +1,62 @@
+// Copyright 2024 BlueBird Team
+
 #pragma once
 
 #include <arpa/inet.h>
 #include <sys/stat.h>
+#include <map>
+#include <vector>
 
-#include "controller.h"
+#include "controller.h"  // NOLINT(build/include_subdir)
 
-#define DEFAULT_TCP_PORT 8002
-#define PACKET_SIZE      4096               // Размер буфера для приема запросов от клиента по командному сокету
-#define PACKET_SIZE_DATA (1024 * 1024)      // Размер буфера для передачи или приема блока файла по сокету данных
+// Constants
+const int kDefaultTcpPort = 8002;
+const size_t kPacketSize = 4096;
+const size_t kPacketSizeData = 1024 * 1024;
 
+const char kPromptStr[] = "Welcome to Messenger. NetID = ";
 
-#define PROMPT_STR "Welcome to Messenger. NetID = "
+class Server {
+ public:
+  Server(int port, DataBase* database);
+  ~Server();
 
-using namespace std;
+  void create_tmp_dir(const char* dir_name);
+  void run();
 
-class Server
-{
-private:
-    int command_channel_port;
-    int data_channel_port;
+ private:
+  int command_channel_port_;
+  int data_channel_port_;
 
-    int command_socket;
-    int data_socket;
+  int command_socket_;
+  int data_socket_;
 
-    int is_socket = -1;
-    vector<int>   clients;
-    map<int, int> clients_command_data;
+  int is_socket_;
+  std::vector<int> clients_;
+  std::map<int, int> clients_command_data_;
 
-    Controller system;
+  Controller controller_;
 
-    void create_sockets();
-    void bind_sockets();
-    void make_sockets_listen();
-    void set_sockets(int& max_socket_descriptor, fd_set& readfds);
-    void accept_connections_from_data();
-    void accept_connections_from_command();
-    void handle_clients_requests(fd_set& readfds);
-    void send_and_receive_data(char* buffer, int sd);
-
-public:
-    Server(int port, DataBase* pdb) :
-        command_channel_port(port),
-        data_channel_port(port + 1),
-        command_socket(0),
-        data_socket(0),
-        system(Controller(pdb)) {}
-
-    ~Server()
-    {
-        if (command_socket > 0) close(command_socket);
-        if (data_socket > 0) close(data_socket);
-    }
-
-    void create_tmp_dir(const char* dir_name);
-    void run();
+  void create_sockets();
+  void bind_sockets();
+  void make_sockets_listen();
+  void set_sockets(int* max_socket_descriptor, fd_set* readfds);
+  void accept_connections_from_data();
+  void accept_connections_from_command();
+  void handle_clients_requests(fd_set* readfds);
+  void send_and_receive_data(char* buffer, int sd);
 };
 
+// Constructor implementation inline
+inline Server::Server(int port, DataBase* database)
+    : command_channel_port_(port),
+      data_channel_port_(port + 1),
+      command_socket_(0),
+      data_socket_(0),
+      is_socket_(-1),
+      controller_(Controller(database)) {}
+
+inline Server::~Server() {
+  if (command_socket_ > 0) close(command_socket_);
+  if (data_socket_ > 0) close(data_socket_);
+}
