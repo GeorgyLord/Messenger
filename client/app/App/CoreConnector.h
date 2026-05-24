@@ -1,54 +1,57 @@
-#ifndef CORECONNECTOR_H
-#define CORECONNECTOR_H
+// Copyright 2024 BlueBird Team
+
+#ifndef CLIENT_APP_APP_CORECONNECTOR_H_
+#define CLIENT_APP_APP_CORECONNECTOR_H_
 
 #include <QObject>
+
 class NetworkManager;
 class MessageModel;
 
-class CoreConnector : public QObject
-{
-    Q_OBJECT
-    //МАКРОСЫ
-    Q_PROPERTY(bool isConnected READ isConnected NOTIFY connectionStatusChanged)
-    Q_PROPERTY(QString lastError READ lastError NOTIFY errorOccurred)
-public:
-    explicit CoreConnector(QObject *parent = nullptr);
+class CoreConnector : public QObject {
+  Q_OBJECT
+  Q_PROPERTY(bool isConnected READ isConnected NOTIFY connectionStatusChanged)
+  Q_PROPERTY(QString lastError READ lastError NOTIFY errorOccurred)
 
-    void setNetworkManager(NetworkManager *nm);
-    void setMessageModel(MessageModel *mm);
+ public:
+  explicit CoreConnector(QObject *parent = nullptr);
 
-    Q_INVOKABLE void login(const QString &username, const QString &password);
-    Q_INVOKABLE void logout();
+  void setNetworkManager(NetworkManager *nm);
+  void setMessageModel(MessageModel *mm);
 
-    Q_INVOKABLE bool isLoggedIn() const {
-        return m_isLoggedIn;
-    }
+  Q_INVOKABLE void login(const QString &username, const QString &password);
+  Q_INVOKABLE void logout();
 
-    bool isConnected() const {
-        return m_isConnected;
-    }
-    QString lastError() const {
-        return m_lastError;
-    }
+  Q_INVOKABLE bool isLoggedIn() const {
+    return m_isLoggedIn;
+  }
 
-private:
-    bool m_isConnected;
-    bool m_isLoggedIn;
-    QString m_lastError;
-    QString m_currentUser;
-    NetworkManager *m_networkManager = nullptr;
-    MessageModel *m_messageModel = nullptr;
-    int m_currentUserID;
+  bool isConnected() const {
+    return m_isConnected;
+  }
 
-private slots:
-    void onLoginResponse(int userID, const QString &message);
-    void onMessageReceived(const QString &sender, const QString &text);
+  QString lastError() const {
+    return m_lastError;
+  }
 
-signals:
-    void loginSuccess();
-    void loginFailed(const QString &error);
-    void connectionStatusChanged();
-    void errorOccurred(const QString &error);
+ private:
+  bool m_isConnected;
+  bool m_isLoggedIn;
+  QString m_lastError;
+  QString m_currentUser;
+  NetworkManager *m_networkManager = nullptr;
+  MessageModel *m_messageModel = nullptr;
+  int m_currentUserID;
+
+ private slots:
+  void onLoginResponse(int userID, const QString &message);
+  void onMessageReceived(const QString &sender, const QString &text);
+
+ signals:
+  void loginSuccess();
+  void loginFailed(const QString &error);
+  void connectionStatusChanged();
+  void errorOccurred(const QString &error);
 };
 
-#endif // CORECONNECTOR_H
+#endif  // CLIENT_APP_APP_CORECONNECTOR_H_

@@ -52,6 +52,7 @@ qt_add_qml_module(appApp
     SOURCES
         filemanager.h
         filemanager.cpp
+        SOURCES hashcrc.h hashcrc.cpp
 )
 
 set_target_properties(appApp PROPERTIES
@@ -151,6 +152,7 @@ if(WIN32)
 endif()
 
 option(BUILD_TESTS "Build unit tests" ON)
+option(ENABLE_COVERAGE "Enable code coverage" OFF)
 
 if(BUILD_TESTS)
     enable_testing()
@@ -159,21 +161,30 @@ if(BUILD_TESTS)
     
     set(TEST_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../../../testing)
     
+    if(ENABLE_COVERAGE)
+        set(COVERAGE_FLAGS -fprofile-arcs -ftest-coverage)
+        set(COVERAGE_LIB gcov)
+        message(STATUS "Code coverage enabled")
+    else()
+        set(COVERAGE_FLAGS "")
+        set(COVERAGE_LIB "")
+    endif()
+    
     # DatabaseManager тесты
     add_executable(db_test
         ${TEST_DIR}/test_databasemanager.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/databasemanager.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/sessionmanager.cpp
     )
-    
+    target_compile_options(db_test PRIVATE ${COVERAGE_FLAGS})
     target_link_libraries(db_test
         PRIVATE 
             Qt6::Core
             Qt6::Sql
             Qt6::Network
             GTest::gtest_main
+            ${COVERAGE_LIB}
     )
-    
     target_include_directories(db_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
     add_test(NAME DatabaseManagerTest COMMAND db_test)
     
@@ -183,14 +194,14 @@ if(BUILD_TESTS)
         ${CMAKE_CURRENT_SOURCE_DIR}/packetparser.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/sessionmanager.cpp
     )
-    
+    target_compile_options(packetparser_test PRIVATE ${COVERAGE_FLAGS})
     target_link_libraries(packetparser_test
         PRIVATE 
             Qt6::Core
             Qt6::Sql
             GTest::gtest_main
+            ${COVERAGE_LIB}
     )
-    
     target_include_directories(packetparser_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
     add_test(NAME PacketParserTest COMMAND packetparser_test)
     
@@ -199,13 +210,13 @@ if(BUILD_TESTS)
         ${TEST_DIR}/test_sessionmanager.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/sessionmanager.cpp
     )
-    
+    target_compile_options(session_test PRIVATE ${COVERAGE_FLAGS})
     target_link_libraries(session_test
         PRIVATE 
             Qt6::Core
             GTest::gtest_main
+            ${COVERAGE_LIB}
     )
-    
     target_include_directories(session_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
     add_test(NAME SessionManagerTest COMMAND session_test)
     
@@ -218,18 +229,18 @@ if(BUILD_TESTS)
         ${CMAKE_CURRENT_SOURCE_DIR}/databasemanager.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/filemanager.cpp
     )
-    
+    target_compile_options(network_test PRIVATE ${COVERAGE_FLAGS})
     target_link_libraries(network_test
         PRIVATE 
             Qt6::Core
             Qt6::Sql
             Qt6::Network
             GTest::gtest_main
+            ${COVERAGE_LIB}
     )
-    
     target_include_directories(network_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
     add_test(NAME NetworkManagerTest COMMAND network_test)
-    
+
     # CoreConnector тесты
     add_executable(core_test
         ${TEST_DIR}/test_coreconnector.cpp
@@ -241,17 +252,39 @@ if(BUILD_TESTS)
         ${CMAKE_CURRENT_SOURCE_DIR}/packetparser.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/filemanager.cpp
     )
-
+    target_compile_options(core_test PRIVATE ${COVERAGE_FLAGS})
     target_link_libraries(core_test
         PRIVATE 
             Qt6::Core
             Qt6::Sql
             Qt6::Network
             GTest::gtest_main
+            ${COVERAGE_LIB}
     )
-
     target_include_directories(core_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
     add_test(NAME CoreConnectorTest COMMAND core_test)
+    
+    # ============================================
+    # MessageModel тесты
+    # ============================================
+    add_executable(messagemodel_test
+        ${TEST_DIR}/test_messagemodel.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/messagemodel.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/databasemanager.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/sessionmanager.cpp
+    )
+    target_compile_options(messagemodel_test PRIVATE ${COVERAGE_FLAGS})
+    target_link_libraries(messagemodel_test
+        PRIVATE 
+            Qt6::Core
+            Qt6::Sql
+            Qt6::Network
+            GTest::gtest_main
+            ${COVERAGE_LIB}
+    )
+    target_include_directories(messagemodel_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+    add_test(NAME MessageModelTest COMMAND messagemodel_test)
+    
     message(STATUS "Tests enabled")
 endif()
 

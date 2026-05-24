@@ -13,7 +13,8 @@ Item {
        function onRegisterResponse(message) {
            if (message === "Created") {
                console.log("Регистрация прошла успешно!");
-               dialogSuccess();
+               showLoginPage();
+               // dialogSuccess();
            } else {
                errorText.text = "Ошибка: " + message;
            }
@@ -22,14 +23,14 @@ Item {
            errorText.text = "Ошибка сервера (" + code + "): " + message;
        }
     }
-    Text {
-        id: errorText
-        anchors.horizontalCenter: parent.horizontalCenter
-        y: 310
-        color: "red"
-        font.pixelSize: 14
-        text: ""
-    }
+    // Text {
+    //     id: errorText
+    //     anchors.horizontalCenter: parent.horizontalCenter
+    //     y: 310
+    //     color: "red"
+    //     font.pixelSize: 14
+    //     text: ""
+    // }
     Image {
         anchors.fill: parent
         source: "file:images/gradient_1440_1024.png"  // Абсолютный путь к файлу
@@ -54,6 +55,16 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
             y: 20
         }
+        Text {
+            id: errorText
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.bottom: parent.bottom
+            anchors.bottomMargin: 120
+            color: "red"
+            font.pixelSize: 14
+            font.bold: true
+            text: ""
+        }
         Button{
             hoverEnabled: false
             height: 20
@@ -62,7 +73,8 @@ Item {
             anchors.centerIn: parent
             anchors.verticalCenterOffset: 160
             onClicked: {
-                loginSuccess()
+                showLoginPage();
+                // loginSuccess()
             }
             y:370
             background: Rectangle{
@@ -83,7 +95,7 @@ Item {
         // anchors.horizontalCenter: parent.horizontalCenter
         anchors.centerIn: parent
         anchors.verticalCenterOffset: 110
-        y:550
+        y:570
         background:  Rectangle{
             color: "blue"
             radius:5
@@ -100,16 +112,18 @@ Item {
             //dialogSuccess()
             // валидация
             if (nameInput.text === "" || nameInput2.text === "" || nameInput3.text === "") {
+                errorText.text = "Ошибка: Заполните все поля!";
                 console.log("Ошибка: Пустые поля");
                 return;
             }
             if (nameInput2.text !== nameInput3.text) {
+                errorText.text = "Ошибка: Пароли не совпадают!";
                 console.log("Ошибка: Пароли не совпадают");
                 return;
             }
-            networkManager.sendRegister(nameInput.text, nameInput2.text, "New User");
+            networkManager.sendRegister(nameInput.text, String(hashCRC.calculate_crc32(nameInput2.text)), "New User");
 
-            console.log("Запрос отправлен");
+            console.log("Запрос на регистрацию отправлен");
         }
     }
 
@@ -122,11 +136,12 @@ Item {
         height: 40
         //anchors.horizontalCenter: parent.horizontalCenter
         anchors.centerIn: parent
-        anchors.verticalCenterOffset: -20
-        y:410
+        anchors.verticalCenterOffset: -30
+        // y:300
         TextField {
             id: nameInput2
             placeholderText: "Пароль"  // Текст-подсказка
+            echoMode: TextInput.Password
             width: 300
             color: "slategray"
             font.pixelSize: 20
@@ -147,11 +162,12 @@ Item {
         height: 40
         // anchors.horizontalCenter: parent.horizontalCenter
         anchors.centerIn: parent
-        anchors.verticalCenterOffset: 40
-        y:480
+        anchors.verticalCenterOffset: 30
+        y:450
         TextField {
             id: nameInput3
             placeholderText: "Пароль еще раз"  // Текст-подсказка
+            echoMode: TextInput.Password
             width: 300
             color: "slategray"
             font.pixelSize: 20
@@ -171,7 +187,7 @@ Item {
         height: 40
         // anchors.horizontalCenter: parent.horizontalCenter
         anchors.centerIn: parent
-        anchors.verticalCenterOffset: -80
+        anchors.verticalCenterOffset: -90
         // y:340
         TextField {
             id: nameInput
