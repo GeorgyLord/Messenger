@@ -1,9 +1,13 @@
-#include "data_base.h"
+// Copyright 2024 BlueBird Team
+
+#include "data_base.h"  // NOLINT(build/include_subdir)
 
 #include <fstream>
 #include <iterator>
 #include <algorithm>
 #include <cstring>
+#include <string>
+#include <vector>
 
 static void sanitize(std::string* s) {
   s->erase(std::remove_if(s->begin(), s->end(),
@@ -33,8 +37,10 @@ DataBase::DataBase() {
 
   conn_ = mysql_init(nullptr);
   if (conn_) {
-    if (!mysql_real_connect(conn_, nullptr, reinterpret_cast<const char*>(r),
-                            "12345ABC77VLKVaslKa<cl*", kDbName, 0, nullptr, 0)) {
+    if (!mysql_real_connect(conn_, nullptr,
+                            reinterpret_cast<const char*>(r),
+                            "12345ABC77VLKVaslKa<cl*", kDbName, 0,
+                            nullptr, 0)) {
       mysql_close(conn_);
       conn_ = nullptr;
     }
@@ -105,7 +111,8 @@ int DataBase::user_auth(std::string& name, std::string& pass) {
   return user_id;
 }
 
-int DataBase::find_user(const std::string& name, std::vector<UserResult>* result) {
+int DataBase::find_user(const std::string& name,
+                        std::vector<UserResult>* result) {
   std::stringstream query;
   MYSQL_RES* res;
   MYSQL_ROW row;
@@ -275,7 +282,8 @@ int DataBase::new_message(std::string& sender_name, int receiver_id,
                           const std::string& attach_file_name, int status) {
   std::stringstream query;
 
-  query << "INSERT INTO Messages (Sender, Receiver, Context, Attached_file, Status) VALUES(";
+  query << "INSERT INTO Messages (Sender, Receiver, Context, "
+        << "Attached_file, Status) VALUES(";
   query << "'" << sender_name << "', ";
   query << "(SELECT User FROM Users WHERE ID = " << receiver_id << "), ";
   query << "'" << text << "', ";
@@ -325,8 +333,8 @@ int DataBase::get_history(const std::string& user, int role, int status,
   MYSQL_RES* res;
   MYSQL_ROW row;
 
-  query << "SELECT ID, Sender, Receiver, Context, Attached_file, Created_at, Status "
-        << "FROM Messages WHERE ";
+  query << "SELECT ID, Sender, Receiver, Context, Attached_file, "
+        << "Created_at, Status FROM Messages WHERE ";
 
   if (role == kRoleSender) {
     query << "Sender = '" << user << "'";
@@ -418,7 +426,8 @@ int DataBase::get_file_owners(int file_id, std::vector<Owner>* result) {
   std::stringstream query;
   MYSQL_RES* res;
 
-  query << "SELECT User_ID, File_name FROM Bindings WHERE File_ID = " << file_id;
+  query << "SELECT User_ID, File_name FROM Bindings WHERE File_ID = "
+        << file_id;
 
   if (mysql_query(conn_, query.str().c_str())) return -1;
 
@@ -444,8 +453,8 @@ int DataBase::get_file_owners(int file_id, std::vector<Owner>* result) {
 int DataBase::update_file_counter(int file_id) {
   std::stringstream query;
 
-  query << "UPDATE Files SET Counter = LAST_INSERT_ID(Counter + 1) WHERE ID = "
-        << file_id;
+  query << "UPDATE Files SET Counter = LAST_INSERT_ID(Counter + 1) "
+        << "WHERE ID = " << file_id;
 
   if (mysql_query(conn_, query.str().c_str())) return -1;
 

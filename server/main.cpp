@@ -1,11 +1,13 @@
+// Copyright 2024 BlueBird Team
+
 #include <sys/wait.h>
 #include <signal.h>
 #include <errno.h>
 #include <cstdlib>
 #include <iostream>
 
-#include "data_base.h"
-#include "server.h"
+#include "data_base.h"  // NOLINT(build/include_subdir)
+#include "server.h"     // NOLINT(build/include_subdir)
 
 void handle_sigchld(int sig) {
   int old_errno = errno;

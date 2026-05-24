@@ -1,10 +1,17 @@
-#include "controller.h"
+// Copyright 2024 BlueBird Team
 
-#include <fstream>
-#include <sstream>
+#include "controller.h"  // NOLINT(build/include_subdir)
+
+#include <glob.h>
 #include <algorithm>
+#include <cstdint>
 #include <cstring>
+#include <fstream>
 #include <iterator>
+#include <map>
+#include <sstream>
+#include <string>
+#include <vector>
 
 #define CHECK_SESSION() \
   do { \
@@ -30,7 +37,7 @@ std::vector<std::string> Controller::split(const std::string& str, char separ) {
   return result;
 }
 
-long long Controller::get_file_size(const std::string& file_name) {
+int64_t Controller::get_file_size(const std::string& file_name) {
   std::ifstream in_file(file_name, std::ios::binary);
 
   if (!in_file.is_open()) return 0;
@@ -182,14 +189,15 @@ void Controller::remove_session(int client_sd) {
   }
 }
 
-std::string Controller::handle_new_account(const std::vector<std::string>& args,
-                                           int client_sd) {
+std::string Controller::handle_new_account(
+    const std::vector<std::string>& args, int client_sd) {
   if (db_->new_account(args[1], args[2],
                        args.size() > 3 ? args[3] : std::string())) {
     return kInternalServerError;
   }
 
-  db_->new_log_record("A new account named \"" + args[1] + "\" has been created");
+  db_->new_log_record("A new account named \"" + args[1] +
+                      "\" has been created");
 
   return kAccountCreated;
 }
@@ -300,7 +308,8 @@ std::string Controller::handle_status_user(const std::string& user_id,
   return "200: offline userID=" + user_id;
 }
 
-std::string Controller::handle_find_file(const std::string& desc, int client_sd) {
+std::string Controller::handle_find_file(const std::string& desc,
+                                         int client_sd) {
   CHECK_SESSION();
 
   std::vector<FileResult> results;
@@ -423,7 +432,8 @@ std::string Controller::handle_mess(const std::vector<std::string>& args,
                            std::to_string(online_users_[client_sd]->user_id) +
                            kParamSeparator + args[2];
 
-    int res = send_message(receiver_sd, new_text.c_str(), new_text.size() + 1);
+    int res = send_message(receiver_sd, new_text.c_str(),
+                           new_text.size() + 1);
 
     if (res == -1) return kInternalServerError;
   }
@@ -486,7 +496,7 @@ int Controller::get_awaiting_message(int client_sd, std::string* cmd,
     f_name += "_";
     f_name += mesr.attached_file;
 
-    long long len = get_file_size(f_name);
+    int64_t len = get_file_size(f_name);
     if (len > 0) {
       *cmd += kParamSeparator;
       *cmd += mesr.attached_file;
@@ -560,7 +570,8 @@ int Controller::delete_tmp_file(int id) {
   pattern += std::to_string(id);
   pattern += "_*";
 
-  int rc = glob(pattern.c_str(), GLOB_NOSORT | GLOB_TILDE, nullptr, &glob_result);
+  int rc = glob(pattern.c_str(), GLOB_NOSORT | GLOB_TILDE, nullptr,
+                &glob_result);
   if (rc == 0) {
     for (size_t i = 0; i < glob_result.gl_pathc; i++) {
       std::string file_path(glob_result.gl_pathv[i]);
@@ -594,7 +605,8 @@ std::string Controller::handle_mess_file(const std::vector<std::string>& args,
     return std::string(kFileUnavailable) + " 1";
   }
 
-  if (args[4] != std::to_string(online_users_[client_sd]->input_data.size())) {
+  if (args[4] != std::to_string(
+      online_users_[client_sd]->input_data.size())) {
     return std::string(kFileUnavailable) + " 2";
   }
 

@@ -1,3 +1,5 @@
+// Copyright 2024 BlueBird Team
+
 #pragma once
 
 #include <arpa/inet.h>
@@ -5,11 +7,11 @@
 #include <map>
 #include <vector>
 
-#include "controller.h"
+#include "controller.h"  // NOLINT(build/include_subdir)
 
 // Constants
 const int kDefaultTcpPort = 8002;
-const size_t kPacketSize = 4096;               // Buffer size for receiving client requests
+const size_t kPacketSize = 4096;               // Buffer size
 const size_t kPacketSizeData = 1024 * 1024;    // Buffer size for file transfers
 
 const char kPromptStr[] = "Welcome to Messenger. NetID = ";

@@ -1,14 +1,16 @@
+// Copyright 2024 BlueBird Team
+
 #pragma once
 
 #include <mysql/mysql.h>
 #include <algorithm>
-#include <string>
+#include <cstdlib>
 #include <cstring>
 #include <sstream>
+#include <string>
 #include <vector>
-#include <cstdlib>
 
-#include "old_logger.h"
+#include "old_logger.h"  // NOLINT(build/include_subdir)
 
 const char kDbName[] = "messenger_db";
 const char kUsersLimit[] = "10";
@@ -73,12 +75,13 @@ class DataBase {
   int new_shared_file(const std::string& desc, const std::string& name,
                       uintmax_t size, uintmax_t crc32, int user_id);
   int del_shared_file(int file_id, int user_id);
-  int find_shared_file(const std::string& desc, std::vector<FileResult>* result);
+  int find_shared_file(const std::string& desc,
+                       std::vector<FileResult>* result);
   bool check_file_id(int file_id, int user_id);
 
   int new_message(std::string& sender_name, int receiver_id,
-                  const std::string& text, const std::string& attach_file_name,
-                  int status);
+                  const std::string& text,
+                  const std::string& attach_file_name, int status);
   int get_message_status(int mess_id);
   int set_message_status(int mess_id);
   int get_history(const std::string& user, int role, int status,
@@ -95,5 +98,6 @@ class DataBase {
   MYSQL* conn_;
 
   int is_shared_file_exists(uintmax_t size, uintmax_t crc32);
-  int add_file_binding(int file_id, int user_id, const std::string& local_file_name);
+  int add_file_binding(int file_id, int user_id,
+                       const std::string& local_file_name);
 };

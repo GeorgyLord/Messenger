@@ -1,16 +1,20 @@
+// Copyright 2024 BlueBird Team
+
 #pragma once
 
-#include <map>
-#include <iostream>
-#include <dirent.h>
-#include <unistd.h>
 #include <arpa/inet.h>
-#include <sys/stat.h>
-#include <vector>
+#include <dirent.h>
 #include <glob.h>
+#include <sys/stat.h>
+#include <unistd.h>
 
-#include "data_base.h"
-#include "old_logger.h"
+#include <iostream>
+#include <map>
+#include <string>
+#include <vector>
+
+#include "data_base.h"      // NOLINT(build/include_subdir)
+#include "old_logger.h"     // NOLINT(build/include_subdir)
 
 // Constants
 const char kParamSeparator = '\t';
@@ -47,17 +51,20 @@ constexpr char kSuccessfulDownload[] = "226: Successful download\n";
 constexpr char kSuccessfulLogin[] = "230: userID=";
 constexpr char kSuccessfulFindUser[] = "226: Found ";
 constexpr char kSuccessfulFindFiles[] = "227: Found ";
-constexpr char kSuccessfulMessFind[] = "228: List of messages has been received\n";
+constexpr char kSuccessfulMessFind[] =
+    "228: List of messages has been received\n";
 constexpr char kMessageDelivered[] = "202: delivered messID=";
 constexpr char kMessageAwaiting[] = "301: awaiting messID=";
 constexpr char kDownloadAwaiting[] = "302: awaiting fileID=";
 constexpr char kNeedForAccount[] = "332: Need account for login\n";
 constexpr char kInvalidUsername[] = "430: Invalid username\n";
-constexpr char kInvalidUsernameOrPassword[] = "430: Invalid username or password\n";
+constexpr char kInvalidUsernameOrPassword[] =
+    "430: Invalid username or password\n";
 constexpr char kInvalidUserId[] = "430: Invalid user ID\n";
 constexpr char kInvalidMessId[] = "430: Invalid mess ID\n";
 constexpr char kInternalServerError[] = "500: Internal error\n";
-constexpr char kSyntaxError[] = "501: Syntax error in parameters or arguments\n";
+constexpr char kSyntaxError[] =
+    "501: Syntax error in parameters or arguments\n";
 constexpr char kFileUnavailable[] = "550: File unavailable\n";
 constexpr char kInvalidBlockNumber[] = "430: Invalid block number\n";
 
@@ -87,7 +94,8 @@ class Controller {
   int get_awaiting_message(int sd, std::string* cmd, std::string* data);
   void set_input_data(int sd, const std::string& data);
   int delete_tmp_file(int id);
-  std::string handle_download(const std::vector<std::string>& args, int client_sd);
+  std::string handle_download(const std::vector<std::string>& args,
+                              int client_sd);
 
  private:
   std::string default_directory_;
@@ -96,9 +104,11 @@ class Controller {
 
   std::vector<std::string> split(const std::string& str, char separ);
 
-  std::string handle_new_account(const std::vector<std::string>& args, int client_sd);
+  std::string handle_new_account(const std::vector<std::string>& args,
+                                 int client_sd);
   std::string handle_del_account(int client_sd);
-  std::string handle_login(const std::vector<std::string>& args, int client_sd);
+  std::string handle_login(const std::vector<std::string>& args,
+                           int client_sd);
   std::string handle_exit(int client_sd);
   std::string handle_find_user(const std::string& user_name, int client_sd);
   std::string handle_status_user(const std::string& user_id, int client_sd);
@@ -106,10 +116,12 @@ class Controller {
   std::string handle_mess_history(const std::string& user, int client_sd);
   std::string handle_mess(const std::vector<std::string>& args, int client_sd);
   std::string handle_status_mess(const std::string& mess_id, int client_sd);
-  std::string handle_mess_file(const std::vector<std::string>& args, int client_sd);
+  std::string handle_mess_file(const std::vector<std::string>& args,
+                               int client_sd);
   std::string handle_help();
 
-  long long get_file_size(const std::string& file_name);
-  Session* create_session(int client_sd, int user_id, const std::string& user_name,
+  int64_t get_file_size(const std::string& file_name);
+  Session* create_session(int client_sd, int user_id,
+                          const std::string& user_name,
                           const std::string& ipv4, int port);
 };

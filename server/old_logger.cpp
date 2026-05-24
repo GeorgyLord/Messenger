@@ -1,4 +1,12 @@
-#include "old_logger.h"
+// Copyright 2024 BlueBird Team
+
+#include "old_logger.h"  // NOLINT(build/include_subdir)
+
+#include <fstream>
+#include <chrono>
+#include <sstream>
+#include <iomanip>
+#include <string>
 
 void write_log(const std::string& message) {
   std::ofstream ofs;

@@ -1,9 +1,13 @@
-#include "server.h"
+// Copyright 2024 BlueBird Team
+
+#include "server.h"  // NOLINT(build/include_subdir)
 
 #include <sys/wait.h>
 #include <unistd.h>
 #include <cstring>
 #include <iostream>
+#include <utility>
+#include <string>
 
 std::string get_ipv4_client_address(int sd) {
   struct sockaddr_in address;
@@ -55,7 +59,8 @@ Server::~Server() {
 
 void Server::create_tmp_dir(const char* dir_name) {
   if (mkdir(dir_name, 0777) == -1 && errno != EEXIST) {
-    std::cout << "Failed to create directory for temporary files!" << std::endl;
+    std::cout << "Failed to create directory for temporary files!"
+              << std::endl;
     exit(EXIT_FAILURE);
   }
 }
@@ -98,7 +103,8 @@ void Server::bind_sockets() {
   command_address.sin_addr.s_addr = INADDR_ANY;
   command_address.sin_port = htons(command_channel_port_);
 
-  if (bind(command_socket_, reinterpret_cast<struct sockaddr*>(&command_address),
+  if (bind(command_socket_,
+           reinterpret_cast<struct sockaddr*>(&command_address),
            sizeof(command_address)) < 0) {
     std::cout << "Binding command socket failed!" << std::endl;
     exit(EXIT_FAILURE);
@@ -108,7 +114,8 @@ void Server::bind_sockets() {
   data_address.sin_addr.s_addr = INADDR_ANY;
   data_address.sin_port = htons(data_channel_port_);
 
-  if (bind(data_socket_, reinterpret_cast<struct sockaddr*>(&data_address),
+  if (bind(data_socket_,
+           reinterpret_cast<struct sockaddr*>(&data_address),
            sizeof(data_address)) < 0) {
     std::cout << "Binding data socket failed!" << std::endl;
     exit(EXIT_FAILURE);
@@ -133,7 +140,8 @@ void Server::set_sockets(int* max_socket_descriptor, fd_set* readfds) {
   FD_SET(command_socket_, readfds);
   FD_SET(data_socket_, readfds);
 
-  *max_socket_descriptor = command_socket_ > data_socket_ ? command_socket_ : data_socket_;
+  *max_socket_descriptor = command_socket_ > data_socket_
+                           ? command_socket_ : data_socket_;
 
   for (size_t i = 0; i < clients_.size(); i++) {
     int sd = clients_[i];
@@ -158,34 +166,40 @@ void Server::accept_connections() {
   int addrlen_data = sizeof(address_data);
   int addrlen_command = sizeof(address_command);
 
-  int new_socket_command = accept(command_socket_,
-                                  reinterpret_cast<struct sockaddr*>(&address_command),
-                                  reinterpret_cast<socklen_t*>(&addrlen_command));
+  int new_socket_command = accept(
+      command_socket_,
+      reinterpret_cast<struct sockaddr*>(&address_command),
+      reinterpret_cast<socklen_t*>(&addrlen_command));
   if (new_socket_command < 0) {
     std::cout << "Accept error for command socket!" << std::endl;
     exit(EXIT_FAILURE);
   }
 
-  int new_socket_data = accept(data_socket_,
-                               reinterpret_cast<struct sockaddr*>(&address_data),
-                               reinterpret_cast<socklen_t*>(&addrlen_data));
+  int new_socket_data = accept(
+      data_socket_,
+      reinterpret_cast<struct sockaddr*>(&address_data),
+      reinterpret_cast<socklen_t*>(&addrlen_data));
   if (new_socket_data < 0) {
     std::cout << "Accept error for data socket!" << std::endl;
     exit(EXIT_FAILURE);
   }
 
-  std::cout << std::endl << "New connection for command socket, socket fd is "
-            << new_socket_command << ", IPv4 = " << inet_ntoa(address_command.sin_addr)
+  std::cout << std::endl
+            << "New connection for command socket, socket fd is "
+            << new_socket_command
+            << ", IPv4 = " << inet_ntoa(address_command.sin_addr)
             << " port " << ntohs(address_command.sin_port) << std::endl;
 
-  std::cout << "New connection for data socket,    socket fd is " << new_socket_data
-            << ", IPv4 = " << inet_ntoa(address_data.sin_addr) << " port "
-            << ntohs(address_data.sin_port) << std::endl;
+  std::cout << "New connection for data socket, socket fd is "
+            << new_socket_data
+            << ", IPv4 = " << inet_ntoa(address_data.sin_addr)
+            << " port " << ntohs(address_data.sin_port) << std::endl;
 
   std::string prompt(kPromptStr);
   prompt += std::to_string(new_socket_command);
 
-  if (send_message(new_socket_command, prompt.c_str(), prompt.size() + 1)) {
+  if (send_message(new_socket_command, prompt.c_str(),
+                   prompt.size() + 1)) {
     std::cout << "Send failed!" << std::endl;
   }
 
@@ -203,7 +217,8 @@ void Server::accept_connections() {
     clients_.push_back(new_socket_command);
   }
 
-  clients_command_data_.insert(std::make_pair(new_socket_command, new_socket_data));
+  clients_command_data_.insert(
+      std::make_pair(new_socket_command, new_socket_data));
 }
 
 void Server::handle_clients_requests(fd_set* readfds) {
@@ -214,7 +229,8 @@ void Server::handle_clients_requests(fd_set* readfds) {
     if (FD_ISSET(clients_command_data_[sd], readfds)) {
       char* data_buffer = new char[kPacketSizeData];
 
-      int valread = read(clients_command_data_[sd], data_buffer, kPacketSizeData);
+      int valread = read(clients_command_data_[sd], data_buffer,
+                         kPacketSizeData);
       if (valread > 0) {
         std::string data;
         data.append(data_buffer, static_cast<size_t>(valread));
@@ -229,8 +245,8 @@ void Server::handle_clients_requests(fd_set* readfds) {
 
       int valread = read(sd, buffer, kPacketSize);
       if (valread <= 0) {
-        std::cout << "User disconnected, IP = " << controller_.get_user_address(sd)
-                  << std::endl;
+        std::cout << "User disconnected, IP = "
+                  << controller_.get_user_address(sd) << std::endl;
 
         controller_.remove_session(sd);
 
@@ -275,8 +291,11 @@ void Server::send_and_receive_data(char* buffer, int sd) {
         usleep(1000);
       }
 
-      if (len == 0 && response.substr(0, sizeof(kMessageDelivered) - 1) == kMessageDelivered) {
-        mess_id = std::stoi(response.substr(sizeof(kMessageDelivered) - 1));
+      if (len == 0 &&
+          response.substr(0, sizeof(kMessageDelivered) - 1) ==
+              kMessageDelivered) {
+        mess_id = std::stoi(
+            response.substr(sizeof(kMessageDelivered) - 1));
         controller_.change_mess_status(mess_id);
       }
     }
@@ -336,7 +355,8 @@ void Server::run() {
   while (true) {
     set_sockets(&max_socket_descriptor, &readfds);
 
-    activity = select(max_socket_descriptor + 1, &readfds, nullptr, nullptr, nullptr);
+    activity = select(max_socket_descriptor + 1, &readfds,
+                      nullptr, nullptr, nullptr);
 
     if (activity < 0) {
       if (errno == EINTR) continue;
@@ -344,7 +364,8 @@ void Server::run() {
       exit(EXIT_FAILURE);
     }
 
-    if (FD_ISSET(command_socket_, &readfds) && FD_ISSET(data_socket_, &readfds)) {
+    if (FD_ISSET(command_socket_, &readfds) &&
+        FD_ISSET(data_socket_, &readfds)) {
       accept_connections();
     }
 
