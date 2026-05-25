@@ -4,9 +4,6 @@ stages:
 
 variables:
   QT_QPA_PLATFORM: offscreen
-  GIT_STRATEGY: clone
-  GIT_DEPTH: 1
-  GIT_CLONE_FLAGS: --filter=blob:none --sparse
 
 build:
   stage: build
@@ -15,13 +12,25 @@ build:
     - mingw
     - qt6
   before_script:
-    - Write-Host "=== Настройка репозитория ==="
-    - git sparse-checkout set --no-cone "/*" "!docs/"
+    - Write-Host "=== Ручное клонирование без docs ==="
+    - $tempDir = "$env:CI_PROJECT_DIR\temp_repo"
+    - git clone --depth=1 $env:CI_REPOSITORY_URL $tempDir
+    - Set-Location $tempDir
+    - git checkout $env:CI_COMMIT_SHA
+    - Write-Host "=== Удаление папки docs ==="
+    - if (Test-Path docs) { Remove-Item -Path docs -Recurse -Force }
+    - Write-Host "=== Копирование файлов в проект ==="
+    - Get-ChildItem -Path $tempDir | Move-Item -Destination $env:CI_PROJECT_DIR -Force
+    - Set-Location $env:CI_PROJECT_DIR
+    - Remove-Item -Path $tempDir -Recurse -Force
+    - Write-Host "=== Проверка: папка docs удалена ==="
+    - if (Test-Path docs) { Write-Host "ERROR: docs still exists!"; exit 1 }
+    - Write-Host "=== Готово к сборке ==="
   script:
     - Write-Host "=== Сборка проекта ==="
     - Set-Location client/app/App
-    - if (Test-Path build) { Remove-Item -Path build -Recurse -Force -ErrorAction SilentlyContinue }
-    - mkdir build -Force
+    - if (Test-Path build) { Remove-Item -Path build -Recurse -Force }
+    - New-Item -ItemType Directory -Path build -Force
     - Set-Location build
     - cmake .. -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=ON
     - mingw32-make -j4
