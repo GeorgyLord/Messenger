@@ -4,36 +4,36 @@ stages:
 
 variables:
   QT_QPA_PLATFORM: offscreen
-  GIT_STRATEGY: clone
-  GIT_DEPTH: 1
+  GIT_STRATEGY: none  # Отключаем автоматический checkout
 
 before_script:
-  # Включаем поддержку длинных путей на Windows
+  - Write-Host "=== Ручной клонирование с исключением проблемных файлов ==="
   - git config core.longpaths true
   
-  # Удаляем проблемные сгенерированные файлы из рабочей директории
-  - Write-Host "=== Удаляем проблемные файлы из docs ==="
-  - if (Test-Path "docs/html") {
-      Get-ChildItem -Path "docs/html" -Filter "*_cgraph.*" | Remove-Item -Force -ErrorAction SilentlyContinue
-      Get-ChildItem -Path "docs/html" -Filter "*.map" | Remove-Item -Force -ErrorAction SilentlyContinue
-      Get-ChildItem -Path "docs/html" -Filter "*.md5" | Remove-Item -Force -ErrorAction SilentlyContinue
-    }
-  - if (Test-Path "docs/latex") {
-      Get-ChildItem -Path "docs/latex" -Filter "*_cgraph.*" | Remove-Item -Force -ErrorAction SilentlyContinue
-      Get-ChildItem -Path "docs/latex" -Filter "*.md5" | Remove-Item -Force -ErrorAction SilentlyContinue
-      Get-ChildItem -Path "docs/latex" -Filter "*.pdf" | Where-Object { $_.Name -like "*_cgraph*" } | Remove-Item -Force -ErrorAction SilentlyContinue
-    }
+  # Клонируем без checkout
+  - git clone --depth 1 --no-checkout $CI_REPOSITORY_URL .
   
-  # Удаляем все файлы с экстремально длинными именами (>200 символов)
-  - Write-Host "=== Удаляем файлы со слишком длинными именами ==="
+  # Удаляем проблемные файлы из индекса Git ДО checkout
+  - git rm --cached -r docs/html/*_cgraph.* 2>$null
+  - git rm --cached -r docs/latex/*_cgraph.* 2>$null
+  - git rm --cached -r docs/html/*.map 2>$null
+  - git rm --cached -r docs/html/*.md5 2>$null
+  - git rm --cached -r docs/latex/*.md5 2>$null
+  
+  # Теперь делаем checkout (проблемных файлов уже нет в индексе)
+  - git checkout $CI_COMMIT_SHA
+  
+  # Дополнительная очистка на всякий случай
   - if (Test-Path "docs") {
-      Get-ChildItem -Path "docs" -Recurse -File | Where-Object { $_.FullName.Length -gt 200 } | Remove-Item -Force -ErrorAction SilentlyContinue
+      Get-ChildItem -Path "docs" -Recurse -File | Where-Object { 
+        $_.Name -like "*_cgraph*" -or 
+        $_.FullName.Length -gt 200 -or
+        $_.Extension -eq ".map" -or
+        $_.Extension -eq ".md5"
+      } | Remove-Item -Force -ErrorAction SilentlyContinue
     }
   
-  # Очищаем временные папки сборки
-  - Write-Host "=== Очищаем временные папки ==="
-  - if (Test-Path "*/build") { Get-ChildItem -Path . -Directory -Recurse -Filter "build" | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue }
-  - if (Test-Path "*/*_autogen") { Get-ChildItem -Path . -Directory -Recurse -Filter "*_autogen" | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue }
+  - Write-Host "=== Репозиторий готов ==="
 
 build:
   stage: build
@@ -43,10 +43,6 @@ build:
     - qt6
   script:
     - Write-Host "=== Сборка проекта ==="
-    # Финальная очистка проблемных файлов перед сборкой
-    - if (Test-Path "docs/html/*_cgraph.*") { Remove-Item "docs/html/*_cgraph.*" -Force -ErrorAction SilentlyContinue }
-    - if (Test-Path "docs/latex/*_cgraph.*") { Remove-Item "docs/latex/*_cgraph.*" -Force -ErrorAction SilentlyContinue }
-    
     - Set-Location client/app/App
     - if (Test-Path build) { Remove-Item -Path build -Recurse -Force -ErrorAction SilentlyContinue }
     - mkdir build -Force
@@ -60,10 +56,6 @@ build:
       - client/app/App/build/packetparser_test.exe
       - client/app/App/build/session_test.exe
     expire_in: 1 week
-  after_script:
-    # Очистка после сборки
-    - Write-Host "=== Очистка временных файлов ==="
-    - if (Test-Path client/app/App/build/CMakeFiles) { Remove-Item -Path client/app/App/build/CMakeFiles -Recurse -Force -ErrorAction SilentlyContinue }
 
 test_db:
   stage: test
