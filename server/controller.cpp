@@ -13,12 +13,6 @@
 #include <string>
 #include <vector>
 
-#define CHECK_SESSION() \
-  do { \
-    std::map<int, Session*>::iterator it = online_users_.find(client_sd); \
-    if (it == online_users_.end()) return kNeedForAccount; \
-  } while (false)
-
 int send_message(int sd, const char* buffer, size_t len);
 
 Controller::Controller(DataBase* database) : db_(database) {}
@@ -35,15 +29,6 @@ std::vector<std::string> Controller::split(const std::string& str, char separ) {
   }
 
   return result;
-}
-
-int64_t Controller::get_file_size(const std::string& file_name) {
-  std::ifstream in_file(file_name, std::ios::binary);
-
-  if (!in_file.is_open()) return 0;
-
-  in_file.seekg(0, std::ios::end);
-  return in_file.tellg();
 }
 
 int Controller::has_user_data(int client_sd) {

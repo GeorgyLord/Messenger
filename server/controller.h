@@ -68,6 +68,13 @@ constexpr char kSyntaxError[] =
 constexpr char kFileUnavailable[] = "550: File unavailable\n";
 constexpr char kInvalidBlockNumber[] = "430: Invalid block number\n";
 
+#define CHECK_SESSION() \
+  do { \
+    std::map<int, Session*>::iterator it = online_users_.find(client_sd); \
+    if (it == online_users_.end()) return kNeedForAccount; \
+  } while (false)
+
+
 struct Session {
   int user_id;
   std::string user_name;
@@ -120,7 +127,14 @@ class Controller {
                                int client_sd);
   std::string handle_help();
 
-  int64_t get_file_size(const std::string& file_name);
+  int64_t Controller::get_file_size(const std::string& file_name) {
+  std::ifstream in_file(file_name, std::ios::binary);
+
+  if (!in_file.is_open()) return 0;
+
+  in_file.seekg(0, std::ios::end);
+  return in_file.tellg();
+}
   Session* create_session(int client_sd, int user_id,
                           const std::string& user_name,
                           const std::string& ipv4, int port);
