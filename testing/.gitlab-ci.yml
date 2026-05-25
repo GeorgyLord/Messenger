@@ -6,6 +6,7 @@ variables:
   QT_QPA_PLATFORM: offscreen
   GIT_STRATEGY: clone
   GIT_DEPTH: 1
+  GIT_CLONE_FLAGS: --filter=blob:none --sparse
 
 build:
   stage: build
@@ -13,6 +14,9 @@ build:
     - windows
     - mingw
     - qt6
+  before_script:
+    - Write-Host "=== Настройка репозитория ==="
+    - git sparse-checkout set --no-cone "/*" "!docs/"
   script:
     - Write-Host "=== Сборка проекта ==="
     - Set-Location client/app/App
