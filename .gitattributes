@@ -1,0 +1,9 @@
+# Игнорировать проблемные сгенерированные файлы при checkout
+docs/html/*_cgraph.* binary -text -diff -merge
+docs/latex/*_cgraph.* binary -text -diff -merge
+docs/html/*.map binary -text -diff -merge
+docs/html/*.md5 binary -text -diff -merge
+docs/latex/*.md5 binary -text -diff -merge
+
+# Для Windows: обрабатывать длинные пути
+* text=auto eol=lf
