@@ -7,27 +7,123 @@ variables:
   GIT_STRATEGY: none
 
 before_script:
-  - Write-Host "=== Скачиваем репозиторий как архив ==="
+  - Write-Host "=== Очистка и ручное клонирование ==="
+  
+  # Очищаем текущую директорию
+  - Get-ChildItem -Path . -Force | Where-Object { $_.Name -ne ".git" } | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
+  
   - git config core.longpaths true
   
-  # Скачиваем архив репозитория (игнорирует длинные пути)
-  - $archive_url = "$CI_REPOSITORY_URL/-/archive/$CI_COMMIT_SHA/repo.zip"
-  - $archive_url = $archive_url -replace "git@", "https://" -replace ":", "/"
-  - Invoke-WebRequest -Uri $archive_url -OutFile repo.zip
-  - Expand-Archive -Path repo.zip -DestinationPath .
-  - $extracted_folder = Get-ChildItem -Directory -Filter "*$CI_COMMIT_SHA*" | Select-Object -First 1
-  - Move-Item -Path "$extracted_folder\*" -Destination . -Force
-  - Remove-Item -Path $extracted_folder -Recurse -Force
-  - Remove-Item -Path repo.zip -Force
+  # Клонируем во временную папку
+  - git clone --depth 1 --no-checkout $CI_REPOSITORY_URL temp_repo
   
-  # Удаляем проблемные файлы
+  # Переходим в temp_repo и удаляем проблемные файлы из индекса
+  - Set-Location temp_repo
+  - git rm --cached -r docs/html/*_cgraph.* 2>$null
+  - git rm --cached -r docs/latex/*_cgraph.* 2>$null
+  - git rm --cached -r docs/html/*.map 2>$null
+  - git rm --cached -r docs/html/*.md5 2>$null
+  - git rm --cached -r docs/latex/*.md5 2>$null
+  
+  # Делаем checkout
+  - git checkout $CI_COMMIT_SHA
+  
+  # Копируем файлы обратно
+  - Get-ChildItem -Path . -Force | Copy-Item -Destination .. -Recurse -Force
+  
+  # Возвращаемся в корень
+  - Set-Location ..
+  
+  # Удаляем временную папку
+  - Remove-Item -Path temp_repo -Recurse -Force -ErrorAction SilentlyContinue
+  
+  # Дополнительная очистка проблемных файлов
   - if (Test-Path "docs") {
       Get-ChildItem -Path "docs" -Recurse -File | Where-Object { 
         $_.Name -like "*_cgraph*" -or 
-        $_.FullName.Length -gt 200
+        $_.FullName.Length -gt 200 -or
+        $_.Extension -eq ".map" -or
+        $_.Extension -eq ".md5"
       } | Remove-Item -Force -ErrorAction SilentlyContinue
     }
   
   - Write-Host "=== Репозиторий готов ==="
 
-# Остальные секции те же...
+build:
+  stage: build
+  tags:
+    - windows
+    - mingw
+    - qt6
+  script:
+    - Write-Host "=== Сборка проекта ==="
+    - Set-Location client/app/App
+    - if (Test-Path build) { Remove-Item -Path build -Recurse -Force -ErrorAction SilentlyContinue }
+    - mkdir build -Force
+    - Set-Location build
+    - cmake .. -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=ON
+    - mingw32-make -j4
+  artifacts:
+    paths:
+      - client/app/App/build/appApp.exe
+      - client/app/App/build/db_test.exe
+      - client/app/App/build/packetparser_test.exe
+      - client/app/App/build/session_test.exe
+    expire_in: 1 week
+
+test_db:
+  stage: test
+  tags:
+    - windows
+    - mingw
+    - qt6
+  script:
+    - Write-Host "=== Запуск тестов DatabaseManager ==="
+    - Set-Location client/app/App/build
+    - ./db_test.exe --gtest_output=xml:./db_test_results.xml
+    - Get-ChildItem *.xml
+  artifacts:
+    when: always
+    reports:
+      junit: client/app/App/build/db_test_results.xml
+    paths:
+      - client/app/App/build/db_test_results.xml
+    expire_in: 1 week
+
+test_packetparser:
+  stage: test
+  tags:
+    - windows
+    - mingw
+    - qt6
+  script:
+    - Write-Host "=== Запуск тестов PacketParser ==="
+    - Set-Location client/app/App/build
+    - ./packetparser_test.exe --gtest_output=xml:./packetparser_test_results.xml
+    - Get-ChildItem *.xml
+  artifacts:
+    when: always
+    reports:
+      junit: client/app/App/build/packetparser_test_results.xml
+    paths:
+      - client/app/App/build/packetparser_test_results.xml
+    expire_in: 1 week
+
+test_session:
+  stage: test
+  tags:
+    - windows
+    - mingw
+    - qt6
+  script:
+    - Write-Host "=== Запуск тестов SessionManager ==="
+    - Set-Location client/app/App/build
+    - ./session_test.exe --gtest_output=xml:./session_test_results.xml
+    - Get-ChildItem *.xml
+  artifacts:
+    when: always
+    reports:
+      junit: client/app/App/build/session_test_results.xml
+    paths:
+      - client/app/App/build/session_test_results.xml
+    expire_in: 1 week
