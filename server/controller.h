@@ -1,4 +1,4 @@
-// Copyright 2024 BlueBird Team
+// Copyright 2026 BlueBird Team
 
 #pragma once
 
@@ -127,14 +127,14 @@ class Controller {
                                int client_sd);
   std::string handle_help();
 
-  int64_t Controller::get_file_size(const std::string& file_name) {
-  std::ifstream in_file(file_name, std::ios::binary);
+  int64_t get_file_size(const std::string& file_name) {
+    std::ifstream in_file(file_name, std::ios::binary);
 
-  if (!in_file.is_open()) return 0;
+    if (!in_file.is_open()) return 0;
 
-  in_file.seekg(0, std::ios::end);
-  return in_file.tellg();
-}
+    in_file.seekg(0, std::ios::end);
+    return in_file.tellg();
+  }
   Session* create_session(int client_sd, int user_id,
                           const std::string& user_name,
                           const std::string& ipv4, int port);
