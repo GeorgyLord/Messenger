@@ -1,3 +1,5 @@
+// Copyright 2026 BlueBird Team
+
 #pragma once
 
 #include <iostream>
@@ -17,10 +19,10 @@ enum LogLevel {
     LOG_ERROR = 3
 };
 
-// Новая функция 
+// Новая функция
 void write_log(const std::string& message, LogLevel level);
 
-// Старая функция 
+// Старая функция
 inline void write_log(const std::string& message) {
     write_log(message, LOG_DEBUG);
 }

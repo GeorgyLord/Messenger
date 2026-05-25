@@ -1,148 +1,162 @@
-#include "filerepository.h"
+// Copyright 2026 BlueBird Team
 
-#include <QDateTime>
-#include <QDebug>
-#include <QDir>
-#include <QFileInfo>
-#include <QProcess>
+#include "filerepository.h"  // NOLINT
+
 #include <QSqlError>
 #include <QSqlQuery>
+#include <QDesktopServices>
+#include <QUrl>
+#include <QFileInfo>
+#include <QDebug>
 
-// FileRepository::FileRepository() {}
+bool FileRepository::openFolderAndSelectFile(const QString& localPath) {
+#ifdef Q_OS_WIN
+    QString cmd = QString("explorer.exe /select,\"%1\"")
+                      .arg(QDir::toNativeSeparators(localPath));
+    return QProcess::startDetached(cmd);
+#elif defined(Q_OS_MAC)
+    QString cmd = QString("open -R \"%1\"")
+                      .arg(QDir::toNativeSeparators(localPath));
+    return QProcess::startDetached(cmd);
+#elif defined(Q_OS_LINUX)
+    QString cmd = QString("xdg-open \"%1\"")
+                      .arg(QFileInfo(localPath).absolutePath());
+    return QProcess::startDetached(cmd);
+#else
+    Q_UNUSED(localPath);
+    return false;
+#endif
+}
 
 QString FileRepository::getCreateTableSql() {
-  return R"(
+    return R"(
         CREATE TABLE IF NOT EXISTS local_files (
-            id_local INTEGER PRIMARY KEY AUTOINCREMENT,
-            id_server INTEGER DEFAULT -1,
-            filename TEXT,
-            local_path TEXT UNIQUE,
-            filesize_bytes INTEGER DEFAULT 0,
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            filename TEXT NOT NULL,
+            path TEXT NOT NULL UNIQUE,
+            size INTEGER,
             progress REAL DEFAULT 0.0,
-            is_download INTEGER DEFAULT 0,
             status TEXT,
-            crc32 TEXT,
-            added_at INTEGER
+            is_download INTEGER DEFAULT 0,
+            timestamp INTEGER
         )
     )";
 }
 
 bool FileRepository::saveFileRecord(const QString& filename,
-                                    const QString& path, qint64 size,
-                                    double progress, const QString& status,
+                                    const QString& path,
+                                    qint64 size,
+                                    double progress,
+                                    const QString& status,
                                     bool isDownload) {
-  qDebug() << "[DM] сохраняю в бд запись об отслеживаемом файле: " << filename
-           << "size (байт) =" << size;
-  QSqlQuery query;
-  query.prepare(R"(
+    QSqlQuery query;
+    query.prepare(R"(
         INSERT OR REPLACE INTO local_files
-        (filename, local_path, filesize_bytes, progress, status, is_download, added_at)
-        VALUES (:name, :path, :size, :prog, :stat, :is_dl, :time)
+        (filename, path, size, progress, status, is_download, timestamp)
+        VALUES (:filename, :path, :size, :progress, :status,
+                :is_download, :timestamp)
     )");
 
-  query.bindValue(":name", filename);
-  query.bindValue(":path", path);
-  query.bindValue(":size", size);
-  query.bindValue(":prog", progress);
-  query.bindValue(":stat", status);
-  query.bindValue(":is_dl", isDownload ? 1 : 0);
-  query.bindValue(":time", QDateTime::currentSecsSinceEpoch());
+    query.bindValue(":filename", filename);
+    query.bindValue(":path", path);
+    query.bindValue(":size", size);
+    query.bindValue(":progress", progress);
+    query.bindValue(":status", status);
+    query.bindValue(":is_download", isDownload ? 1 : 0);
+    query.bindValue(":timestamp", QDateTime::currentSecsSinceEpoch());
 
-  if (!query.exec()) {
-    qDebug() << "[DB] Ошибка сохранения файла:" << query.lastError().text();
-    return false;
-  }
-  return true;
+    if (!query.exec()) {
+        qDebug() << "FileRepository: Ошибка сохранения записи файла:"
+                 << query.lastError().text();
+        return false;
+    }
+
+    return true;
 }
 
-bool FileRepository::updateFileProgress(const QString& path, double progress,
+bool FileRepository::updateFileProgress(const QString& path,
+                                        double progress,
                                         const QString& status) {
-  QSqlQuery query;
-  query.prepare(
-      "UPDATE local_files SET progress = :prog, status = :stat WHERE "
-      "local_path = :path");
-  query.bindValue(":prog", progress);
-  query.bindValue(":stat", status);
-  query.bindValue(":path", path);
-  return query.exec();
+    QSqlQuery query;
+    query.prepare(R"(
+        UPDATE local_files
+        SET progress = :progress, status = :status
+        WHERE path = :path
+    )");
+
+    query.bindValue(":progress", progress);
+    query.bindValue(":status", status);
+    query.bindValue(":path", path);
+
+    if (!query.exec()) {
+        qDebug() << "FileRepository: Ошибка обновления прогресса файла:"
+                 << query.lastError().text();
+        return false;
+    }
+
+    return true;
 }
 
 QList<QVariantMap> FileRepository::getAllFiles() {
-  QList<QVariantMap> files;
-  QSqlQuery query(
-      "SELECT filename, local_path, filesize_bytes, progress, is_download, "
-      "status FROM local_files");
+    QList<QVariantMap> files;
+    QSqlQuery query(
+        "SELECT id, filename, path, size, progress, status, is_download, "
+        "timestamp FROM local_files ORDER BY timestamp DESC");
 
-  while (query.next()) {
-    QVariantMap fileData;
-    fileData["fileName"] = query.value(0).toString();
-    fileData["localPath"] = query.value(1).toString();
-    fileData["fileSize"] = query.value(2).toLongLong();
-    fileData["progress"] = query.value(3).toDouble();
-    fileData["isDownload"] = query.value(4).toBool();
-    fileData["status"] = query.value(5).toString();
-    fileData["speed"] = "0 КБ/с";
+    while (query.next()) {
+        QVariantMap file;
+        file["id"] = query.value(0);
+        file["filename"] = query.value(1);
+        file["path"] = query.value(2);
+        file["size"] = query.value(3);
+        file["progress"] = query.value(4);
+        file["status"] = query.value(5);
+        file["is_download"] = query.value(6).toBool();
+        file["timestamp"] = query.value(7);
+        files.append(file);
+    }
 
-    files.append(fileData);
-  }
-  return files;
+    return files;
 }
 
 bool FileRepository::deleteFileRecord(const QString& path) {
-  if (path.isEmpty()) return false;
+    QSqlQuery query;
+    query.prepare("DELETE FROM local_files WHERE path = :path");
+    query.bindValue(":path", path);
 
-  QSqlQuery query;
-  query.prepare("DELETE FROM local_files WHERE local_path = :path");
-  query.bindValue(":path", path);
+    if (!query.exec()) {
+        qDebug() << "FileRepository: Ошибка удаления записи файла:"
+                 << query.lastError().text();
+        return false;
+    }
 
-  if (!query.exec()) {
-    qDebug() << "[DB] Ошибка удаления файла из БД:" << query.lastError().text();
-    return false;
-  }
-
-  qDebug() << "[DB] Файл удален из базы:" << path;
-  return true;
+    return true;
 }
+
 bool FileRepository::clearSharedFiles(const QString& folderPath) {
-  if (folderPath.isEmpty()) {
-    return false;
-  }
+    QDir dir(folderPath);
+    if (!dir.exists()) {
+        qDebug() << "FileRepository: Папка не существует:" << folderPath;
+        return false;
+    }
 
-  QSqlQuery query;
-  query.prepare(
-      "DELETE FROM local_files WHERE is_download = 0 AND local_path LIKE "
-      ":path");
+    // Удаляем файлы из папки
+    QStringList files = dir.entryList(QDir::Files);
+    bool success = true;
+    for (const QString& file : files) {
+        if (!dir.remove(file)) {
+            qDebug() << "FileRepository: Не удалось удалить файл:" << file;
+            success = false;
+        }
+    }
 
-  QString pattern = folderPath;
-  if (!pattern.endsWith('/') && !pattern.endsWith('\\')) {
-    pattern += "/";
-  }
-  pattern += "%";
+    // Очищаем записи в БД
+    QSqlQuery query;
+    if (!query.exec("DELETE FROM local_files")) {
+        qDebug() << "FileRepository: Ошибка очистки записей файлов:"
+                 << query.lastError().text();
+        success = false;
+    }
 
-  query.bindValue(":path", pattern);
-
-  if (!query.exec()) {
-    qDebug() << "[DB] Ошибка очистки файлов папки:" << folderPath
-             << query.lastError().text();
-    return false;
-  }
-
-  qDebug() << "[DB] Старые раздачи из папки удалены:" << folderPath;
-  return true;
+    return success;
 }
-bool FileRepository::openFolderAndSelectFile(const QString& localPath) {
-  qDebug() << "[DM->openFolderAndSelectFile]";
-  if (localPath.isEmpty()) {
-    return false;
-  }
-
-  QFileInfo fileInfo(localPath);
-  if (!fileInfo.exists()) {
-    qDebug() << "Путь не существует:" << localPath;
-    return false;
-  }
-
-  QString nativePath = QDir::toNativeSeparators(localPath);
-  return QProcess::startDetached("explorer.exe", {"/select,", nativePath});
-}
-

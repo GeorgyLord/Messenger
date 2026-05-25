@@ -1,5 +1,7 @@
-#ifndef FILEREPOSITORY_H
-#define FILEREPOSITORY_H
+// Copyright 2026 BlueBird Team
+
+#ifndef CLIENT_APP_APP_FILEREPOSITORY_H_
+#define CLIENT_APP_APP_FILEREPOSITORY_H_
 
 #include <QList>
 #include <QSqlDatabase>
@@ -20,5 +22,4 @@ class FileRepository {
   static QString getCreateTableSql();
 };
 
-#endif  // FILEREPOSITORY_H
-
+#endif  // CLIENT_APP_APP_FILEREPOSITORY_H_

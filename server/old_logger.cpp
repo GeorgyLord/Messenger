@@ -1,4 +1,12 @@
-#include "old_logger.h"
+// Copyright 2026 BlueBird Team
+
+#include "server/old_logger.h"
+
+#include <chrono>
+#include <fstream>
+#include <iomanip>
+#include <sstream>
+#include <string>
 
 // Текущий уровень логирования
 static LogLevel current_log_level = LOG_DEBUG;
@@ -27,8 +35,7 @@ void write_log(const std::string& message, LogLevel level) {
     ofs.close();
 }
 
-std::string return_current_time_and_date()
-{
+std::string return_current_time_and_date() {
     auto now = std::chrono::system_clock::now();
     auto in_time_t = std::chrono::system_clock::to_time_t(now);
 
