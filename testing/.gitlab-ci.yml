@@ -4,6 +4,7 @@ stages:
 
 variables:
   QT_QPA_PLATFORM: offscreen
+  GIT_STRATEGY: none
 
 build:
   stage: build
@@ -15,23 +16,23 @@ build:
     - Write-Host "=== Ручное клонирование без docs ==="
     - $tempDir = "$env:CI_PROJECT_DIR\temp_repo"
     - git clone --depth=1 $env:CI_REPOSITORY_URL $tempDir
-    - Set-Location $tempDir
+    - cd $tempDir
     - git checkout $env:CI_COMMIT_SHA
     - Write-Host "=== Удаление папки docs ==="
     - if (Test-Path docs) { Remove-Item -Path docs -Recurse -Force }
     - Write-Host "=== Копирование файлов в проект ==="
-    - Get-ChildItem -Path $tempDir | Move-Item -Destination $env:CI_PROJECT_DIR -Force
-    - Set-Location $env:CI_PROJECT_DIR
+    - Get-ChildItem -Path $tempDir | Copy-Item -Destination $env:CI_PROJECT_DIR -Recurse -Force
+    - cd $env:CI_PROJECT_DIR
     - Remove-Item -Path $tempDir -Recurse -Force
     - Write-Host "=== Проверка: папка docs удалена ==="
     - if (Test-Path docs) { Write-Host "ERROR: docs still exists!"; exit 1 }
     - Write-Host "=== Готово к сборке ==="
   script:
     - Write-Host "=== Сборка проекта ==="
-    - Set-Location client/app/App
+    - cd client/app/App
     - if (Test-Path build) { Remove-Item -Path build -Recurse -Force }
     - New-Item -ItemType Directory -Path build -Force
-    - Set-Location build
+    - cd build
     - cmake .. -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=ON
     - mingw32-make -j4
   artifacts:
@@ -50,7 +51,7 @@ test_db:
     - qt6
   script:
     - Write-Host "=== Запуск тестов DatabaseManager ==="
-    - Set-Location client/app/App/build
+    - cd client/app/App/build
     - ./db_test.exe --gtest_output=xml:./db_test_results.xml
     - Get-ChildItem *.xml
   artifacts:
@@ -69,7 +70,7 @@ test_packetparser:
     - qt6
   script:
     - Write-Host "=== Запуск тестов PacketParser ==="
-    - Set-Location client/app/App/build
+    - cd client/app/App/build
     - ./packetparser_test.exe --gtest_output=xml:./packetparser_test_results.xml
     - Get-ChildItem *.xml
   artifacts:
@@ -88,7 +89,7 @@ test_session:
     - qt6
   script:
     - Write-Host "=== Запуск тестов SessionManager ==="
-    - Set-Location client/app/App/build
+    - cd client/app/App/build
     - ./session_test.exe --gtest_output=xml:./session_test_results.xml
     - Get-ChildItem *.xml
   artifacts:
