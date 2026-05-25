@@ -2,12 +2,13 @@
 
 #include "filerepository.h"  // NOLINT
 
+#include <QDateTime>
+#include <QDebug>
+#include <QDir>
+#include <QFileInfo>
+#include <QProcess>
 #include <QSqlError>
 #include <QSqlQuery>
-#include <QDesktopServices>
-#include <QUrl>
-#include <QFileInfo>
-#include <QDebug>
 
 bool FileRepository::openFolderAndSelectFile(const QString& localPath) {
 #ifdef Q_OS_WIN
