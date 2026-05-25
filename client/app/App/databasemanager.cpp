@@ -11,14 +11,13 @@
 #include <QSqlQuery>
 #include <QStandardPaths>
 
-#include "networkmanager.h" // NOLINT
-#include "sessionmanager.h" // NOLINT
+#include "filerepository.h"  // NOLINT
+#include "networkmanager.h"  // NOLINT
+#include "sessionmanager.h"  // NOLINT
 
 DatabaseManager* DatabaseManager::m_instance = nullptr;
 
-DatabaseManager* DatabaseManager::instance() {
-  return m_instance;
-}
+DatabaseManager* DatabaseManager::instance() { return m_instance; }
 
 DatabaseManager::DatabaseManager(QObject* parent) : QObject(parent) {
   m_instance = this;
@@ -83,21 +82,6 @@ bool DatabaseManager::createTables() {
         )
     )";
 
-  QString createFilesTable = R"(
-        CREATE TABLE IF NOT EXISTS local_files (
-            id_local INTEGER PRIMARY KEY AUTOINCREMENT,
-            id_server INTEGER DEFAULT -1,
-            filename TEXT,
-            local_path TEXT UNIQUE,
-            filesize_bytes INTEGER DEFAULT 0,
-            progress REAL DEFAULT 0.0,
-            is_download INTEGER DEFAULT 0,
-            status TEXT,
-            crc32 TEXT,
-            added_at INTEGER
-        )
-    )";
-
   if (!query.exec(createMsgTable)) {
     qDebug() << "[DatabaseManager] Ошибка создания таблицы local_messages:"
              << query.lastError().text();
@@ -113,7 +97,7 @@ bool DatabaseManager::createTables() {
              << query.lastError().text();
     return false;
   }
-  if (!query.exec(createFilesTable)) {
+  if (!query.exec(FileRepository::getCreateTableSql())) {
     qDebug() << "[DatabaseManager] Ошибка создания таблицы local_files:"
              << query.lastError().text();
     return false;
@@ -509,14 +493,6 @@ QList<DBMessage> DatabaseManager::getHistoryForContact(
       m.id_recipient = query.value(4).toInt();
       m.timestamp = query.value(5).toLongLong();
       m.status = query.value(6).toInt();
-
-      // m.text = query.value(1).toString();
-      // m.id_sender = query.value(2).toInt();
-      // m.id_recipient = query.value(3).toInt();
-      // m.timestamp = query.value(4).toLongLong();
-      // m.isOutgoing = query.value(5).toBool();
-      // m.status = query.value(6).toInt();
-      // list.append(m);
     }
   }
   return list;
@@ -588,7 +564,6 @@ int DatabaseManager::getUserIdByUsername(const QString& username) {
 
   if (query.exec() && query.next()) {
     int userId = query.value(0).toInt();
-    // qDebug() << "[DB] Найден пользователь:" << username << "с ID:" << userId;
     return userId;
   }
 
@@ -603,11 +578,6 @@ bool DatabaseManager::userExists(const QString& username) {
 bool DatabaseManager::userExists(int userId) {
   return getUsernameById(userId).isEmpty() == false;
 }
-
-// int DatabaseManager::addUser(const QString &username)
-// {
-//     return addUser(username, false);
-// }
 
 bool DatabaseManager::addUser(int userId, const QString& username,
                               const QString description, int isOnline,
@@ -694,130 +664,30 @@ bool DatabaseManager::getUserOnlineStatus(const QString& username) {
 }
 
 bool DatabaseManager::openFolderAndSelectFile(const QString& localPath) {
-  qDebug() << "[DM->openFolderAndSelectFile]";
-  if (localPath.isEmpty()) {
-    return false;
-  }
-
-  QFileInfo fileInfo(localPath);
-  if (!fileInfo.exists()) {
-    qDebug() << "Путь не существует:" << localPath;
-    return false;
-  }
-
-  QString nativePath = QDir::toNativeSeparators(localPath);
-
-#if defined(Q_OS_WIN)
-  return QProcess::startDetached("explorer.exe", {"/select,", nativePath});
-#elif defined(Q_OS_MAC)
-  return QProcess::startDetached("open", {"-R", nativePath});
-#else
-  return QDesktopServices::openUrl(
-      QUrl::fromLocalFile(fileInfo.absolutePath()));
-#endif
+  return FileRepository::openFolderAndSelectFile(localPath);
 }
 
 bool DatabaseManager::saveFileRecord(const QString& filename,
                                      const QString& path, qint64 size,
                                      double progress, const QString& status,
                                      bool isDownload) {
-  qDebug() << "[DM] сохраняю в бд запись об отслеживаемом файле: " << filename
-           << "size (байт) =" << size;
-  QSqlQuery query;
-  query.prepare(R"(
-        INSERT OR REPLACE INTO local_files
-        (filename, local_path, filesize_bytes, progress, status, is_download, added_at)
-        VALUES (:name, :path, :size, :prog, :stat, :is_dl, :time)
-    )");
-
-  query.bindValue(":name", filename);
-  query.bindValue(":path", path);
-  query.bindValue(":size", size);
-  query.bindValue(":prog", progress);
-  query.bindValue(":stat", status);
-  query.bindValue(":is_dl", isDownload ? 1 : 0);
-  query.bindValue(":time", QDateTime::currentSecsSinceEpoch());
-
-  if (!query.exec()) {
-    qDebug() << "[DB] Ошибка сохранения файла:" << query.lastError().text();
-    return false;
-  }
-  return true;
+  return FileRepository::saveFileRecord(filename, path, size, progress, status,
+                                        isDownload);
 }
 
 bool DatabaseManager::updateFileProgress(const QString& path, double progress,
                                          const QString& status) {
-  QSqlQuery query;
-  query.prepare(
-      "UPDATE local_files SET progress = :prog, status = :stat WHERE "
-      "local_path = :path");
-  query.bindValue(":prog", progress);
-  query.bindValue(":stat", status);
-  query.bindValue(":path", path);
-  return query.exec();
+  return FileRepository::updateFileProgress(path, progress, status);
 }
 
 QList<QVariantMap> DatabaseManager::getAllFiles() {
-  QList<QVariantMap> files;
-  QSqlQuery query(
-      "SELECT filename, local_path, filesize_bytes, progress, is_download, "
-      "status FROM local_files");
-
-  while (query.next()) {
-    QVariantMap fileData;
-    fileData["fileName"] = query.value(0).toString();
-    fileData["localPath"] = query.value(1).toString();
-    fileData["fileSize"] = query.value(2).toLongLong();
-    fileData["progress"] = query.value(3).toDouble();
-    fileData["isDownload"] = query.value(4).toBool();
-    fileData["status"] = query.value(5).toString();
-    fileData["speed"] = "0 КБ/с";
-
-    files.append(fileData);
-  }
-  return files;
+  return FileRepository::getAllFiles();
 }
 
 bool DatabaseManager::deleteFileRecord(const QString& path) {
-  if (path.isEmpty()) return false;
-
-  QSqlQuery query;
-  query.prepare("DELETE FROM local_files WHERE local_path = :path");
-  query.bindValue(":path", path);
-
-  if (!query.exec()) {
-    qDebug() << "[DB] Ошибка удаления файла из БД:" << query.lastError().text();
-    return false;
-  }
-
-  qDebug() << "[DB] Файл удален из базы:" << path;
-  return true;
+  return FileRepository::deleteFileRecord(path);
 }
 
 bool DatabaseManager::clearSharedFiles(const QString& folderPath) {
-  if (folderPath.isEmpty()) {
-    return false;
-  }
-
-  QSqlQuery query;
-  query.prepare(
-      "DELETE FROM local_files WHERE is_download = 0 AND local_path LIKE "
-      ":path");
-
-  QString pattern = folderPath;
-  if (!pattern.endsWith('/') && !pattern.endsWith('\\')) {
-    pattern += "/";
-  }
-  pattern += "%";
-
-  query.bindValue(":path", pattern);
-
-  if (!query.exec()) {
-    qDebug() << "[DB] Ошибка очистки файлов папки:" << folderPath
-             << query.lastError().text();
-    return false;
-  }
-
-  qDebug() << "[DB] Старые раздачи из папки удалены:" << folderPath;
-  return true;
+  return FileRepository::clearSharedFiles(folderPath);
 }
