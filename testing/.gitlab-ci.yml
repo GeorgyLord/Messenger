@@ -4,6 +4,8 @@ stages:
 
 variables:
   QT_QPA_PLATFORM: offscreen
+  GIT_STRATEGY: clone
+  GIT_DEPTH: 1
 
 build:
   stage: build
@@ -13,7 +15,6 @@ build:
     - qt6
   script:
     - Write-Host "=== Сборка проекта ==="
-    - if (Test-Path docs) { Remove-Item -Path docs -Recurse -Force -ErrorAction SilentlyContinue }
     - Set-Location client/app/App
     - if (Test-Path build) { Remove-Item -Path build -Recurse -Force -ErrorAction SilentlyContinue }
     - mkdir build -Force
