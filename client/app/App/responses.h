@@ -1,4 +1,4 @@
-// Copyright 2024 BlueBird Team
+// Copyright 2026 BlueBird Team
 
 #ifndef CLIENT_APP_APP_RESPONSES_H_
 #define CLIENT_APP_APP_RESPONSES_H_

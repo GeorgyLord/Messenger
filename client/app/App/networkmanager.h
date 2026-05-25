@@ -1,4 +1,4 @@
-// Copyright 2024 BlueBird Team
+// Copyright 2026 BlueBird Team
 
 #ifndef CLIENT_APP_APP_NETWORKMANAGER_H_
 #define CLIENT_APP_APP_NETWORKMANAGER_H_

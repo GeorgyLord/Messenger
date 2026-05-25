@@ -1,4 +1,4 @@
-// Copyright 2024 BlueBird Team
+// Copyright 2026 BlueBird Team
 
 #pragma once
 
