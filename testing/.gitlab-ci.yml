@@ -5,6 +5,9 @@ stages:
 variables:
   QT_QPA_PLATFORM: offscreen
 
+before_script:
+  - git config core.longpaths true
+
 build:
   stage: build
   tags:
