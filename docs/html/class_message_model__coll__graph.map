@@ -1,0 +1,21 @@
+<map id="MessageModel" name="MessageModel">
+<area shape="rect" id="Node000001" title=" " alt="" coords="135,301,244,328"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,203,142,229"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="101,237,177,300,172,302,99,242"/>
+<area shape="rect" id="Node000003" href="$class_database_manager.html" title=" " alt="" coords="551,203,678,229"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="545,236,245,303,244,298,543,231"/>
+<area shape="poly" id="edge11_Node000003_Node000003" title=" " alt="" coords="694,207,705,216,697,224,679,228,679,222,695,220,700,216,693,212"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="631,5,700,32"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="682,43,687,55,702,119,701,148,686,180,674,194,657,205,655,200,670,190,682,177,695,147,697,120,682,57,680,48"/>
+<area shape="rect" id="Node000005" href="$class_network_manager.html" title=" " alt="" coords="309,104,430,131"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="614,37,409,106,407,101,618,35"/>
+<area shape="rect" id="Node000007" href="$class_file_manager.html" title=" " alt="" coords="335,203,428,229"/>
+<area shape="poly" id="edge8_Node000007_Node000004" title=" " alt="" coords="673,45,677,78,677,113,668,149,649,181,617,192,559,201,428,214,428,209,558,196,616,187,645,177,663,147,671,113,672,78,670,49"/>
+<area shape="poly" id="edge12_Node000001_Node000005" title=" " alt="" coords="292,131,265,142,238,157,216,177,203,204,196,230,192,257,191,302,186,300,187,256,191,229,198,202,212,173,235,152,263,137,297,128"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="435,133,494,152,549,176,595,202,590,202,546,181,493,157,434,138"/>
+<area shape="poly" id="edge9_Node000007_Node000005" title=" " alt="" coords="371,144,374,178,380,203,375,201,369,179,368,148"/>
+<area shape="rect" id="Node000006" href="$struct_sending_mess_file.html" title=" " alt="" coords="309,5,430,32"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="371,46,372,105,367,103,368,50"/>
+<area shape="poly" id="edge7_Node000005_Node000007" title=" " alt="" coords="317,202,272,192,245,181,240,170,240,159,253,144,278,133,311,126,306,129,280,138,257,148,245,161,245,168,249,177,274,187,322,201"/>
+<area shape="poly" id="edge10_Node000007_Node000007" title=" " alt="" coords="444,206,454,216,446,225,429,228,428,223,444,220,449,216,443,211"/>
+</map>

@@ -1,0 +1,11 @@
+<map id="NetworkManager::disconnecting" name="NetworkManager::disconnecting">
+<area shape="rect" id="Node000001" title=" " alt="" coords="478,47,686,73"/>
+<area shape="rect" id="Node000002" href="$class_network_manager.html#ad1a5e9d1d2077eae1f351326a1045e52" title=" " alt="" coords="240,5,428,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="460,44,429,42,429,37,466,44"/>
+<area shape="rect" id="Node000004" href="$class_network_manager.html#aec34fd66a60f50291c88c0b3fe901539" title=" " alt="" coords="239,72,430,115"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="466,76,431,83,430,78,460,76"/>
+<area shape="rect" id="Node000003" href="$main_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="73,13,123,40"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="223,28,123,29,123,24,227,25"/>
+<area shape="rect" id="Node000005" href="$class_network_manager.html#a2cfe4223139cf58587a9f066b956cb23" title=" " alt="" coords="5,72,191,115"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="221,94,191,96,191,91,226,93"/>
+</map>

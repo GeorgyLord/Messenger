@@ -1,0 +1,331 @@
+\doxysection{Core\+Connector Class Reference}
+\hypertarget{class_core_connector}{}\label{class_core_connector}\index{CoreConnector@{CoreConnector}}
+
+
+{\ttfamily \+\#include $<$Core\+Connector.\+h$>$}
+
+
+
+Inheritance diagram for Core\+Connector:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=162pt]{class_core_connector__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Core\+Connector:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_core_connector__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Signals}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{class_core_connector_a56570c3639bcf8a9e5d2173e8c521755}{login\+Success}} ()
+\item 
+void \doxymbox{\hyperlink{class_core_connector_a0c06180ac20794055c624f5a5dbcd576}{login\+Failed}} (const QString \&error)
+\item 
+void \doxymbox{\hyperlink{class_core_connector_a1383089bc856efa95154ec2d74b6d39d}{connection\+Status\+Changed}} ()
+\item 
+void \doxymbox{\hyperlink{class_core_connector_a8886dd3dea485ede363b4767f8867e5e}{error\+Occurred}} (const QString \&error)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_core_connector_a37201f37cb6b8bace247687179712a56}{Core\+Connector}} (QObject \texorpdfstring{$\ast$}{*}parent=nullptr)
+\item 
+void \doxymbox{\hyperlink{class_core_connector_a9b4e506900a7d057d74b731cecf99f59}{set\+Network\+Manager}} (\doxymbox{\hyperlink{class_network_manager}{Network\+Manager}} \texorpdfstring{$\ast$}{*}nm)
+\item 
+void \doxymbox{\hyperlink{class_core_connector_a6945733c9074e2ed7a7bc6f3545791ab}{set\+Message\+Model}} (\doxymbox{\hyperlink{class_message_model}{Message\+Model}} \texorpdfstring{$\ast$}{*}mm)
+\item 
+Q\+\_\+\+INVOKABLE void \doxymbox{\hyperlink{class_core_connector_ac19ca23a2242b85ee2bf5129412b6cb2}{login}} (const QString \&username, const QString \&password)
+\item 
+Q\+\_\+\+INVOKABLE void \doxymbox{\hyperlink{class_core_connector_ab7a07128ff05c764d93b65d96e477b78}{logout}} ()
+\item 
+Q\+\_\+\+INVOKABLE bool \doxymbox{\hyperlink{class_core_connector_ae05a36fc1c369e0c8bdd80451c66c5cb}{is\+Logged\+In}} () const
+\item 
+bool \doxymbox{\hyperlink{class_core_connector_a63ca22bd78a0390faeea7282774c97ab}{is\+Connected}} () const
+\item 
+QString \doxymbox{\hyperlink{class_core_connector_af76f2981fb07f7da4bb44d77a62f49bb}{last\+Error}} () const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Properties}
+\begin{DoxyCompactItemize}
+\item 
+bool \doxymbox{\hyperlink{class_core_connector_a140156f26ca019fbb7ac5abc45cf1ebc}{is\+Connected}}
+\item 
+QString \doxymbox{\hyperlink{class_core_connector_ab39e9f5b9557deb524880c83d521a02e}{last\+Error}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Slots}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{class_core_connector_adef085e660380bfdc2d419fed4f33a05}{on\+Login\+Response}} (int user\+ID, const QString \&message)
+\item 
+void \doxymbox{\hyperlink{class_core_connector_af49cea23fe73efa2b5bb6b793ab49908}{on\+Message\+Received}} (const QString \&sender, const QString \&text)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+bool \doxymbox{\hyperlink{class_core_connector_ac158239d940da8babc3745a6a8d10f39}{m\+\_\+is\+Connected}}
+\item 
+bool \doxymbox{\hyperlink{class_core_connector_a7f31b423f296e2c3733d0b9842c0603b}{m\+\_\+is\+Logged\+In}}
+\item 
+QString \doxymbox{\hyperlink{class_core_connector_a4a3f0805ef51d291c2a3da269db5e7c3}{m\+\_\+last\+Error}}
+\item 
+QString \doxymbox{\hyperlink{class_core_connector_a7b8edd84dfa6f74a133dbb164e0f5cbb}{m\+\_\+current\+User}}
+\item 
+\doxymbox{\hyperlink{class_network_manager}{Network\+Manager}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_core_connector_a77d44eae5913768d7f55c83b51fa33d4}{m\+\_\+network\+Manager}} = nullptr
+\item 
+\doxymbox{\hyperlink{class_message_model}{Message\+Model}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_core_connector_a5af99fc880b97fdba23cd20dc7db8c90}{m\+\_\+message\+Model}} = nullptr
+\item 
+int \doxymbox{\hyperlink{class_core_connector_a335919a29a49e54ef98d5c5f1691085a}{m\+\_\+current\+User\+ID}}
+\end{DoxyCompactItemize}
+
+
+\label{doc-constructors}
+\Hypertarget{class_core_connector_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_core_connector_a37201f37cb6b8bace247687179712a56}\index{CoreConnector@{CoreConnector}!CoreConnector@{CoreConnector}}
+\index{CoreConnector@{CoreConnector}!CoreConnector@{CoreConnector}}
+\doxysubsubsection{\texorpdfstring{CoreConnector()}{CoreConnector()}}
+{\footnotesize\ttfamily \label{class_core_connector_a37201f37cb6b8bace247687179712a56} 
+Core\+Connector::\+\+Core\+Connector (\begin{DoxyParamCaption}\item[{QObject \texorpdfstring{$\ast$}{*}}]{parent}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+
+\label{doc-func-members}
+\Hypertarget{class_core_connector_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_core_connector_a1383089bc856efa95154ec2d74b6d39d}\index{CoreConnector@{CoreConnector}!connectionStatusChanged@{connectionStatusChanged}}
+\index{connectionStatusChanged@{connectionStatusChanged}!CoreConnector@{CoreConnector}}
+\doxysubsubsection{\texorpdfstring{connectionStatusChanged}{connectionStatusChanged}}
+{\footnotesize\ttfamily \label{class_core_connector_a1383089bc856efa95154ec2d74b6d39d} 
+void Core\+Connector::\+connection\+Status\+Changed (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_core_connector_a1383089bc856efa95154ec2d74b6d39d_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_core_connector_a8886dd3dea485ede363b4767f8867e5e}\index{CoreConnector@{CoreConnector}!errorOccurred@{errorOccurred}}
+\index{errorOccurred@{errorOccurred}!CoreConnector@{CoreConnector}}
+\doxysubsubsection{\texorpdfstring{errorOccurred}{errorOccurred}}
+{\footnotesize\ttfamily \label{class_core_connector_a8886dd3dea485ede363b4767f8867e5e} 
+void Core\+Connector::\+error\+Occurred (\begin{DoxyParamCaption}\item[{const QString \&}]{error}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+\Hypertarget{class_core_connector_a63ca22bd78a0390faeea7282774c97ab}\index{CoreConnector@{CoreConnector}!isConnected@{isConnected}}
+\index{isConnected@{isConnected}!CoreConnector@{CoreConnector}}
+\doxysubsubsection{\texorpdfstring{isConnected()}{isConnected()}}
+{\footnotesize\ttfamily \label{class_core_connector_a63ca22bd78a0390faeea7282774c97ab} 
+bool Core\+Connector::\+is\+Connected (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_core_connector_ae05a36fc1c369e0c8bdd80451c66c5cb}\index{CoreConnector@{CoreConnector}!isLoggedIn@{isLoggedIn}}
+\index{isLoggedIn@{isLoggedIn}!CoreConnector@{CoreConnector}}
+\doxysubsubsection{\texorpdfstring{isLoggedIn()}{isLoggedIn()}}
+{\footnotesize\ttfamily \label{class_core_connector_ae05a36fc1c369e0c8bdd80451c66c5cb} 
+Q\+\_\+\+INVOKABLE bool Core\+Connector::\+is\+Logged\+In (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=215pt]{class_core_connector_ae05a36fc1c369e0c8bdd80451c66c5cb_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=215pt]{class_core_connector_ae05a36fc1c369e0c8bdd80451c66c5cb_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_core_connector_af76f2981fb07f7da4bb44d77a62f49bb}\index{CoreConnector@{CoreConnector}!lastError@{lastError}}
+\index{lastError@{lastError}!CoreConnector@{CoreConnector}}
+\doxysubsubsection{\texorpdfstring{lastError()}{lastError()}}
+{\footnotesize\ttfamily \label{class_core_connector_af76f2981fb07f7da4bb44d77a62f49bb} 
+QString Core\+Connector::\+last\+Error (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_core_connector_ac19ca23a2242b85ee2bf5129412b6cb2}\index{CoreConnector@{CoreConnector}!login@{login}}
+\index{login@{login}!CoreConnector@{CoreConnector}}
+\doxysubsubsection{\texorpdfstring{login()}{login()}}
+{\footnotesize\ttfamily \label{class_core_connector_ac19ca23a2242b85ee2bf5129412b6cb2} 
+void Core\+Connector::\+login (\begin{DoxyParamCaption}\item[{const QString \&}]{username}{, }\item[{const QString \&}]{password}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_core_connector_a0c06180ac20794055c624f5a5dbcd576}\index{CoreConnector@{CoreConnector}!loginFailed@{loginFailed}}
+\index{loginFailed@{loginFailed}!CoreConnector@{CoreConnector}}
+\doxysubsubsection{\texorpdfstring{loginFailed}{loginFailed}}
+{\footnotesize\ttfamily \label{class_core_connector_a0c06180ac20794055c624f5a5dbcd576} 
+void Core\+Connector::\+login\+Failed (\begin{DoxyParamCaption}\item[{const QString \&}]{error}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+\Hypertarget{class_core_connector_a56570c3639bcf8a9e5d2173e8c521755}\index{CoreConnector@{CoreConnector}!loginSuccess@{loginSuccess}}
+\index{loginSuccess@{loginSuccess}!CoreConnector@{CoreConnector}}
+\doxysubsubsection{\texorpdfstring{loginSuccess}{loginSuccess}}
+{\footnotesize\ttfamily \label{class_core_connector_a56570c3639bcf8a9e5d2173e8c521755} 
+void Core\+Connector::\+login\+Success (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_core_connector_a56570c3639bcf8a9e5d2173e8c521755_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_core_connector_ab7a07128ff05c764d93b65d96e477b78}\index{CoreConnector@{CoreConnector}!logout@{logout}}
+\index{logout@{logout}!CoreConnector@{CoreConnector}}
+\doxysubsubsection{\texorpdfstring{logout()}{logout()}}
+{\footnotesize\ttfamily \label{class_core_connector_ab7a07128ff05c764d93b65d96e477b78} 
+void Core\+Connector::\+logout (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_core_connector_ab7a07128ff05c764d93b65d96e477b78_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_core_connector_adef085e660380bfdc2d419fed4f33a05}\index{CoreConnector@{CoreConnector}!onLoginResponse@{onLoginResponse}}
+\index{onLoginResponse@{onLoginResponse}!CoreConnector@{CoreConnector}}
+\doxysubsubsection{\texorpdfstring{onLoginResponse}{onLoginResponse}}
+{\footnotesize\ttfamily \label{class_core_connector_adef085e660380bfdc2d419fed4f33a05} 
+void Core\+Connector::\+on\+Login\+Response (\begin{DoxyParamCaption}\item[{int}]{user\+ID}{, }\item[{const QString \&}]{message}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [slot]}}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_core_connector_adef085e660380bfdc2d419fed4f33a05_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_core_connector_adef085e660380bfdc2d419fed4f33a05_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_core_connector_af49cea23fe73efa2b5bb6b793ab49908}\index{CoreConnector@{CoreConnector}!onMessageReceived@{onMessageReceived}}
+\index{onMessageReceived@{onMessageReceived}!CoreConnector@{CoreConnector}}
+\doxysubsubsection{\texorpdfstring{onMessageReceived}{onMessageReceived}}
+{\footnotesize\ttfamily \label{class_core_connector_af49cea23fe73efa2b5bb6b793ab49908} 
+void Core\+Connector::\+on\+Message\+Received (\begin{DoxyParamCaption}\item[{const QString \&}]{sender}{, }\item[{const QString \&}]{text}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [slot]}}
+
+\Hypertarget{class_core_connector_a6945733c9074e2ed7a7bc6f3545791ab}\index{CoreConnector@{CoreConnector}!setMessageModel@{setMessageModel}}
+\index{setMessageModel@{setMessageModel}!CoreConnector@{CoreConnector}}
+\doxysubsubsection{\texorpdfstring{setMessageModel()}{setMessageModel()}}
+{\footnotesize\ttfamily \label{class_core_connector_a6945733c9074e2ed7a7bc6f3545791ab} 
+void Core\+Connector::\+set\+Message\+Model (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_message_model}{Message\+Model}} \texorpdfstring{$\ast$}{*}}]{mm}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=294pt]{class_core_connector_a6945733c9074e2ed7a7bc6f3545791ab_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_core_connector_a9b4e506900a7d057d74b731cecf99f59}\index{CoreConnector@{CoreConnector}!setNetworkManager@{setNetworkManager}}
+\index{setNetworkManager@{setNetworkManager}!CoreConnector@{CoreConnector}}
+\doxysubsubsection{\texorpdfstring{setNetworkManager()}{setNetworkManager()}}
+{\footnotesize\ttfamily \label{class_core_connector_a9b4e506900a7d057d74b731cecf99f59} 
+void Core\+Connector::\+set\+Network\+Manager (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_network_manager}{Network\+Manager}} \texorpdfstring{$\ast$}{*}}]{nm}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_core_connector_a9b4e506900a7d057d74b731cecf99f59_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=291pt]{class_core_connector_a9b4e506900a7d057d74b731cecf99f59_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{doc-variable-members}
+\Hypertarget{class_core_connector_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_core_connector_a7b8edd84dfa6f74a133dbb164e0f5cbb}\index{CoreConnector@{CoreConnector}!m\_currentUser@{m\_currentUser}}
+\index{m\_currentUser@{m\_currentUser}!CoreConnector@{CoreConnector}}
+\doxysubsubsection{\texorpdfstring{m\_currentUser}{m\_currentUser}}
+{\footnotesize\ttfamily \label{class_core_connector_a7b8edd84dfa6f74a133dbb164e0f5cbb} 
+QString Core\+Connector::\+m\+\_\+current\+User\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_core_connector_a335919a29a49e54ef98d5c5f1691085a}\index{CoreConnector@{CoreConnector}!m\_currentUserID@{m\_currentUserID}}
+\index{m\_currentUserID@{m\_currentUserID}!CoreConnector@{CoreConnector}}
+\doxysubsubsection{\texorpdfstring{m\_currentUserID}{m\_currentUserID}}
+{\footnotesize\ttfamily \label{class_core_connector_a335919a29a49e54ef98d5c5f1691085a} 
+int Core\+Connector::\+m\+\_\+current\+User\+ID\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_core_connector_ac158239d940da8babc3745a6a8d10f39}\index{CoreConnector@{CoreConnector}!m\_isConnected@{m\_isConnected}}
+\index{m\_isConnected@{m\_isConnected}!CoreConnector@{CoreConnector}}
+\doxysubsubsection{\texorpdfstring{m\_isConnected}{m\_isConnected}}
+{\footnotesize\ttfamily \label{class_core_connector_ac158239d940da8babc3745a6a8d10f39} 
+bool Core\+Connector::\+m\+\_\+is\+Connected\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_core_connector_a7f31b423f296e2c3733d0b9842c0603b}\index{CoreConnector@{CoreConnector}!m\_isLoggedIn@{m\_isLoggedIn}}
+\index{m\_isLoggedIn@{m\_isLoggedIn}!CoreConnector@{CoreConnector}}
+\doxysubsubsection{\texorpdfstring{m\_isLoggedIn}{m\_isLoggedIn}}
+{\footnotesize\ttfamily \label{class_core_connector_a7f31b423f296e2c3733d0b9842c0603b} 
+bool Core\+Connector::\+m\+\_\+is\+Logged\+In\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_core_connector_a4a3f0805ef51d291c2a3da269db5e7c3}\index{CoreConnector@{CoreConnector}!m\_lastError@{m\_lastError}}
+\index{m\_lastError@{m\_lastError}!CoreConnector@{CoreConnector}}
+\doxysubsubsection{\texorpdfstring{m\_lastError}{m\_lastError}}
+{\footnotesize\ttfamily \label{class_core_connector_a4a3f0805ef51d291c2a3da269db5e7c3} 
+QString Core\+Connector::\+m\+\_\+last\+Error\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_core_connector_a5af99fc880b97fdba23cd20dc7db8c90}\index{CoreConnector@{CoreConnector}!m\_messageModel@{m\_messageModel}}
+\index{m\_messageModel@{m\_messageModel}!CoreConnector@{CoreConnector}}
+\doxysubsubsection{\texorpdfstring{m\_messageModel}{m\_messageModel}}
+{\footnotesize\ttfamily \label{class_core_connector_a5af99fc880b97fdba23cd20dc7db8c90} 
+\doxymbox{\hyperlink{class_message_model}{Message\+Model}}\texorpdfstring{$\ast$}{*} Core\+Connector::\+m\+\_\+message\+Model = nullptr\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_core_connector_a77d44eae5913768d7f55c83b51fa33d4}\index{CoreConnector@{CoreConnector}!m\_networkManager@{m\_networkManager}}
+\index{m\_networkManager@{m\_networkManager}!CoreConnector@{CoreConnector}}
+\doxysubsubsection{\texorpdfstring{m\_networkManager}{m\_networkManager}}
+{\footnotesize\ttfamily \label{class_core_connector_a77d44eae5913768d7f55c83b51fa33d4} 
+\doxymbox{\hyperlink{class_network_manager}{Network\+Manager}}\texorpdfstring{$\ast$}{*} Core\+Connector::\+m\+\_\+network\+Manager = nullptr\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\label{doc-property-members}
+\Hypertarget{class_core_connector_doc-property-members}
+\doxysubsection{Property Documentation}
+\Hypertarget{class_core_connector_a140156f26ca019fbb7ac5abc45cf1ebc}\index{CoreConnector@{CoreConnector}!isConnected@{isConnected}}
+\index{isConnected@{isConnected}!CoreConnector@{CoreConnector}}
+\doxysubsubsection{\texorpdfstring{isConnected}{isConnected}}
+{\footnotesize\ttfamily \label{class_core_connector_a140156f26ca019fbb7ac5abc45cf1ebc} 
+bool Core\+Connector::\+is\+Connected\hspace{0.3cm}{\ttfamily [read]}}
+
+\Hypertarget{class_core_connector_ab39e9f5b9557deb524880c83d521a02e}\index{CoreConnector@{CoreConnector}!lastError@{lastError}}
+\index{lastError@{lastError}!CoreConnector@{CoreConnector}}
+\doxysubsubsection{\texorpdfstring{lastError}{lastError}}
+{\footnotesize\ttfamily \label{class_core_connector_ab39e9f5b9557deb524880c83d521a02e} 
+QString Core\+Connector::\+last\+Error\hspace{0.3cm}{\ttfamily [read]}}
+
+
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+client/\+app/\+\+App/\+\doxymbox{\hyperlink{_core_connector_8h}{Core\+Connector.\+h}}\item 
+client/\+app/\+\+App/\+\doxymbox{\hyperlink{_core_connector_8cpp}{Core\+Connector.\+cpp}}\end{DoxyCompactItemize}

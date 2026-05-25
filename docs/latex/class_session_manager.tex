@@ -1,0 +1,281 @@
+\doxysection{Session\+Manager Class Reference}
+\hypertarget{class_session_manager}{}\label{class_session_manager}\index{SessionManager@{SessionManager}}
+
+
+{\ttfamily \+\#include $<$sessionmanager.\+h$>$}
+
+
+
+Inheritance diagram for Session\+Manager:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=169pt]{class_session_manager__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Session\+Manager:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=243pt]{class_session_manager__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Signals}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{class_session_manager_adcad623a373f47e41764ebadcd9bb802}{session\+Changed}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \doxymbox{\hyperlink{class_session_manager_a99839e6b6a953159fccf107dfcc04393}{user\+Id}} () const
+\item 
+QString \doxymbox{\hyperlink{class_session_manager_a6db96612e09b8fa25349d19abfa970f7}{username}} () const
+\item 
+bool \doxymbox{\hyperlink{class_session_manager_a2b478923de91a2d9271b738912716e4a}{is\+Logged\+In}} () const
+\item 
+void \doxymbox{\hyperlink{class_session_manager_a68ef5dc1214e66c36531a0a6b81acb82}{login}} (int id, const QString \&name)
+\item 
+void \doxymbox{\hyperlink{class_session_manager_a1bcb46f58fa428cf4b117224a0a43502}{logout}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static \doxymbox{\hyperlink{class_session_manager}{Session\+Manager}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_session_manager_af5afcf4eae3e0938d80bd2a7f12da529}{instance}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Properties}
+\begin{DoxyCompactItemize}
+\item 
+int \doxymbox{\hyperlink{class_session_manager_a65a19713486a4e4eb151c97643d8481f}{user\+Id}}
+\item 
+QString \doxymbox{\hyperlink{class_session_manager_ac138258ad7b288f1ad37a622203a91bf}{username}}
+\item 
+bool \doxymbox{\hyperlink{class_session_manager_a5055ddaa772ba77586e794e9847c513b}{is\+Logged\+In}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_session_manager_af762ada8e9d046013de1e16c3d808bf6}{Session\+Manager}} (QObject \texorpdfstring{$\ast$}{*}parent=nullptr)
+\item 
+\doxymbox{\hyperlink{class_session_manager_a3cec21ec8e0319b44415ab6a34bfccf9}{Session\+Manager}} (const \doxymbox{\hyperlink{class_session_manager}{Session\+Manager}} \&)=delete
+\item 
+\doxymbox{\hyperlink{class_session_manager}{Session\+Manager}} \& \doxymbox{\hyperlink{class_session_manager_a4cc6938b8110605e5b720a34aacceabf}{operator=}} (const \doxymbox{\hyperlink{class_session_manager}{Session\+Manager}} \&)=delete
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \doxymbox{\hyperlink{class_session_manager_a71d46acfcbe8fcbfc3dfb23d4d121753}{m\+\_\+user\+Id}} = -\/1
+\item 
+QString \doxymbox{\hyperlink{class_session_manager_af09eb4001ce7202e95845365c78511fa}{m\+\_\+username}} = "{}"{}
+\item 
+bool \doxymbox{\hyperlink{class_session_manager_ad14511b733ff6e2822cbf5821c8f4ea4}{m\+\_\+is\+Logged\+In}} = false
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static \doxymbox{\hyperlink{class_session_manager}{Session\+Manager}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_session_manager_a1e90d5e8e026aca773415af552d9addc}{m\+\_\+instance}} = nullptr
+\end{DoxyCompactItemize}
+
+
+\label{doc-constructors}
+\Hypertarget{class_session_manager_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_session_manager_af762ada8e9d046013de1e16c3d808bf6}\index{SessionManager@{SessionManager}!SessionManager@{SessionManager}}
+\index{SessionManager@{SessionManager}!SessionManager@{SessionManager}}
+\doxysubsubsection{\texorpdfstring{SessionManager()}{SessionManager()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{class_session_manager_af762ada8e9d046013de1e16c3d808bf6} 
+Session\+Manager::\+\+Session\+Manager (\begin{DoxyParamCaption}\item[{QObject \texorpdfstring{$\ast$}{*}}]{parent}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}, {\ttfamily [private]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_session_manager_af762ada8e9d046013de1e16c3d808bf6_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_session_manager_a3cec21ec8e0319b44415ab6a34bfccf9}\index{SessionManager@{SessionManager}!SessionManager@{SessionManager}}
+\index{SessionManager@{SessionManager}!SessionManager@{SessionManager}}
+\doxysubsubsection{\texorpdfstring{SessionManager()}{SessionManager()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{class_session_manager_a3cec21ec8e0319b44415ab6a34bfccf9} 
+Session\+Manager::\+\+Session\+Manager (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_session_manager}{Session\+Manager}} \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [delete]}}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_session_manager_a3cec21ec8e0319b44415ab6a34bfccf9_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{doc-func-members}
+\Hypertarget{class_session_manager_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_session_manager_af5afcf4eae3e0938d80bd2a7f12da529}\index{SessionManager@{SessionManager}!instance@{instance}}
+\index{instance@{instance}!SessionManager@{SessionManager}}
+\doxysubsubsection{\texorpdfstring{instance()}{instance()}}
+{\footnotesize\ttfamily \label{class_session_manager_af5afcf4eae3e0938d80bd2a7f12da529} 
+\doxymbox{\hyperlink{class_session_manager}{Session\+Manager}} \texorpdfstring{$\ast$}{*} Session\+Manager::\+instance (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_session_manager_af5afcf4eae3e0938d80bd2a7f12da529_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_session_manager_af5afcf4eae3e0938d80bd2a7f12da529_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_session_manager_a2b478923de91a2d9271b738912716e4a}\index{SessionManager@{SessionManager}!isLoggedIn@{isLoggedIn}}
+\index{isLoggedIn@{isLoggedIn}!SessionManager@{SessionManager}}
+\doxysubsubsection{\texorpdfstring{isLoggedIn()}{isLoggedIn()}}
+{\footnotesize\ttfamily \label{class_session_manager_a2b478923de91a2d9271b738912716e4a} 
+bool Session\+Manager::\+is\+Logged\+In (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_session_manager_a68ef5dc1214e66c36531a0a6b81acb82}\index{SessionManager@{SessionManager}!login@{login}}
+\index{login@{login}!SessionManager@{SessionManager}}
+\doxysubsubsection{\texorpdfstring{login()}{login()}}
+{\footnotesize\ttfamily \label{class_session_manager_a68ef5dc1214e66c36531a0a6b81acb82} 
+void Session\+Manager::\+login (\begin{DoxyParamCaption}\item[{int}]{id}{, }\item[{const QString \&}]{name}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_session_manager_a68ef5dc1214e66c36531a0a6b81acb82_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_session_manager_a68ef5dc1214e66c36531a0a6b81acb82_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_session_manager_a1bcb46f58fa428cf4b117224a0a43502}\index{SessionManager@{SessionManager}!logout@{logout}}
+\index{logout@{logout}!SessionManager@{SessionManager}}
+\doxysubsubsection{\texorpdfstring{logout()}{logout()}}
+{\footnotesize\ttfamily \label{class_session_manager_a1bcb46f58fa428cf4b117224a0a43502} 
+void Session\+Manager::\+logout (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_session_manager_a1bcb46f58fa428cf4b117224a0a43502_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_session_manager_a4cc6938b8110605e5b720a34aacceabf}\index{SessionManager@{SessionManager}!operator=@{operator=}}
+\index{operator=@{operator=}!SessionManager@{SessionManager}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}}
+{\footnotesize\ttfamily \label{class_session_manager_a4cc6938b8110605e5b720a34aacceabf} 
+\doxymbox{\hyperlink{class_session_manager}{Session\+Manager}} \& Session\+Manager::\+operator= (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_session_manager}{Session\+Manager}} \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [delete]}}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_session_manager_a4cc6938b8110605e5b720a34aacceabf_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_session_manager_adcad623a373f47e41764ebadcd9bb802}\index{SessionManager@{SessionManager}!sessionChanged@{sessionChanged}}
+\index{sessionChanged@{sessionChanged}!SessionManager@{SessionManager}}
+\doxysubsubsection{\texorpdfstring{sessionChanged}{sessionChanged}}
+{\footnotesize\ttfamily \label{class_session_manager_adcad623a373f47e41764ebadcd9bb802} 
+void Session\+Manager::\+session\+Changed (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_session_manager_adcad623a373f47e41764ebadcd9bb802_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_session_manager_a99839e6b6a953159fccf107dfcc04393}\index{SessionManager@{SessionManager}!userId@{userId}}
+\index{userId@{userId}!SessionManager@{SessionManager}}
+\doxysubsubsection{\texorpdfstring{userId()}{userId()}}
+{\footnotesize\ttfamily \label{class_session_manager_a99839e6b6a953159fccf107dfcc04393} 
+int Session\+Manager::\+user\+Id (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_session_manager_a6db96612e09b8fa25349d19abfa970f7}\index{SessionManager@{SessionManager}!username@{username}}
+\index{username@{username}!SessionManager@{SessionManager}}
+\doxysubsubsection{\texorpdfstring{username()}{username()}}
+{\footnotesize\ttfamily \label{class_session_manager_a6db96612e09b8fa25349d19abfa970f7} 
+QString Session\+Manager::\+username (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+\label{doc-variable-members}
+\Hypertarget{class_session_manager_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_session_manager_a1e90d5e8e026aca773415af552d9addc}\index{SessionManager@{SessionManager}!m\_instance@{m\_instance}}
+\index{m\_instance@{m\_instance}!SessionManager@{SessionManager}}
+\doxysubsubsection{\texorpdfstring{m\_instance}{m\_instance}}
+{\footnotesize\ttfamily \label{class_session_manager_a1e90d5e8e026aca773415af552d9addc} 
+\doxymbox{\hyperlink{class_session_manager}{Session\+Manager}} \texorpdfstring{$\ast$}{*} Session\+Manager::\+m\+\_\+instance = nullptr\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_session_manager_ad14511b733ff6e2822cbf5821c8f4ea4}\index{SessionManager@{SessionManager}!m\_isLoggedIn@{m\_isLoggedIn}}
+\index{m\_isLoggedIn@{m\_isLoggedIn}!SessionManager@{SessionManager}}
+\doxysubsubsection{\texorpdfstring{m\_isLoggedIn}{m\_isLoggedIn}}
+{\footnotesize\ttfamily \label{class_session_manager_ad14511b733ff6e2822cbf5821c8f4ea4} 
+bool Session\+Manager::\+m\+\_\+is\+Logged\+In = false\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_session_manager_a71d46acfcbe8fcbfc3dfb23d4d121753}\index{SessionManager@{SessionManager}!m\_userId@{m\_userId}}
+\index{m\_userId@{m\_userId}!SessionManager@{SessionManager}}
+\doxysubsubsection{\texorpdfstring{m\_userId}{m\_userId}}
+{\footnotesize\ttfamily \label{class_session_manager_a71d46acfcbe8fcbfc3dfb23d4d121753} 
+int Session\+Manager::\+m\+\_\+user\+Id = -\/1\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_session_manager_af09eb4001ce7202e95845365c78511fa}\index{SessionManager@{SessionManager}!m\_username@{m\_username}}
+\index{m\_username@{m\_username}!SessionManager@{SessionManager}}
+\doxysubsubsection{\texorpdfstring{m\_username}{m\_username}}
+{\footnotesize\ttfamily \label{class_session_manager_af09eb4001ce7202e95845365c78511fa} 
+QString Session\+Manager::\+m\+\_\+username = "{}"{}\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\label{doc-property-members}
+\Hypertarget{class_session_manager_doc-property-members}
+\doxysubsection{Property Documentation}
+\Hypertarget{class_session_manager_a5055ddaa772ba77586e794e9847c513b}\index{SessionManager@{SessionManager}!isLoggedIn@{isLoggedIn}}
+\index{isLoggedIn@{isLoggedIn}!SessionManager@{SessionManager}}
+\doxysubsubsection{\texorpdfstring{isLoggedIn}{isLoggedIn}}
+{\footnotesize\ttfamily \label{class_session_manager_a5055ddaa772ba77586e794e9847c513b} 
+bool Session\+Manager::\+is\+Logged\+In\hspace{0.3cm}{\ttfamily [read]}}
+
+\Hypertarget{class_session_manager_a65a19713486a4e4eb151c97643d8481f}\index{SessionManager@{SessionManager}!userId@{userId}}
+\index{userId@{userId}!SessionManager@{SessionManager}}
+\doxysubsubsection{\texorpdfstring{userId}{userId}}
+{\footnotesize\ttfamily \label{class_session_manager_a65a19713486a4e4eb151c97643d8481f} 
+int Session\+Manager::\+user\+Id\hspace{0.3cm}{\ttfamily [read]}}
+
+\Hypertarget{class_session_manager_ac138258ad7b288f1ad37a622203a91bf}\index{SessionManager@{SessionManager}!username@{username}}
+\index{username@{username}!SessionManager@{SessionManager}}
+\doxysubsubsection{\texorpdfstring{username}{username}}
+{\footnotesize\ttfamily \label{class_session_manager_ac138258ad7b288f1ad37a622203a91bf} 
+QString Session\+Manager::\+username\hspace{0.3cm}{\ttfamily [read]}}
+
+
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+client/\+app/\+\+App/\+\doxymbox{\hyperlink{sessionmanager_8h}{sessionmanager.\+h}}\item 
+client/\+app/\+\+App/\+\doxymbox{\hyperlink{sessionmanager_8cpp}{sessionmanager.\+cpp}}\end{DoxyCompactItemize}

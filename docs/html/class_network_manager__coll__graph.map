@@ -1,0 +1,12 @@
+<map id="NetworkManager" name="NetworkManager">
+<area shape="rect" id="Node000001" title=" " alt="" coords="89,104,210,131"/>
+<area shape="rect" id="Node000004" href="$class_file_manager.html" title=" " alt="" coords="38,203,130,229"/>
+<area shape="poly" id="edge5_Node000004_Node000001" title=" " alt="" coords="174,140,184,160,185,170,181,180,159,200,131,211,130,206,156,195,176,177,179,170,179,162,172,145"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,75,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="66,40,137,102,133,105,65,45"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="47,46,76,178,83,203,77,202,71,179,43,49"/>
+<area shape="rect" id="Node000003" href="$struct_sending_mess_file.html" title=" " alt="" coords="99,5,221,32"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="158,46,153,105,148,103,155,50"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="77,186,77,170,83,153,96,139,115,130,111,133,99,143,88,156,83,171,82,188"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="147,206,157,216,149,225,131,228,130,223,146,220,152,216,145,211"/>
+</map>

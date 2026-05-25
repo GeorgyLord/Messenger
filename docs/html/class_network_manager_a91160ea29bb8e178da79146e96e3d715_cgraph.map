@@ -1,0 +1,10 @@
+<map id="NetworkManager::abortConnection" name="NetworkManager::abortConnection">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,56,229,83"/>
+<area shape="rect" id="Node000002" href="$class_network_manager.html#a6bf42f8865719cec4edf5b3b71ad59cb" title=" " alt="" coords="277,5,482,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="189,53,289,36,294,35,190,58"/>
+<area shape="rect" id="Node000003" href="$class_network_manager.html#abffbf0bb06e12be489382f15c6af4e63" title=" " alt="" coords="291,56,468,83"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="229,76,278,78,273,78,229,81"/>
+<area shape="poly" id="edge3_Node000003_Node000001" title=" " alt="" coords="288,61,244,63,244,58,293,61"/>
+<area shape="rect" id="Node000004" href="$class_network_manager.html#a4a847d01780a0fd6e8825f5c3e29ec4d" title=" " alt="" coords="530,56,739,83"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="468,67,517,69,512,69,468,72"/>
+</map>

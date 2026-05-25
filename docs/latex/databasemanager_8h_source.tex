@@ -1,0 +1,116 @@
+\doxysection{databasemanager.\+h}
+\hypertarget{databasemanager_8h_source}{}\label{databasemanager_8h_source}\index{client/app/App/databasemanager.h@{client/app/App/databasemanager.h}}
+\doxymbox{\hyperlink{databasemanager_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Copyright\ 2024\ BlueBird\ Team}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#ifndef\ CLIENT\_APP\_APP\_DATABASEMANAGER\_H\_}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#define\ CLIENT\_APP\_APP\_DATABASEMANAGER\_H\_}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <QDateTime>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <QList>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <QObject>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <QSqlDatabase>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <QString>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <QVariant>}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_network_manager}{NetworkManager}};}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct_d_b_message}{DBMessage}}\ \{}
+\DoxyCodeLine{00016\ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{struct_d_b_message_aad35071314c0916f8dccc593653395bc}{id\_local}};}
+\DoxyCodeLine{00017\ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{struct_d_b_message_a89ff7ceff7382ef9ec989517f29a76cf}{id\_server}};}
+\DoxyCodeLine{00018\ \ \ QString\ \doxymbox{\hyperlink{struct_d_b_message_a25fea57a375be6d5f66eb3b8a623ab12}{text}};}
+\DoxyCodeLine{00019\ \ \ QString\ \doxymbox{\hyperlink{struct_d_b_message_aca9682856e41ce6296f83353f0967c35}{sender}};}
+\DoxyCodeLine{00020\ \ \ QString\ \doxymbox{\hyperlink{struct_d_b_message_afaa6d71298331825023888b4cd253796}{recipient}};}
+\DoxyCodeLine{00021\ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{struct_d_b_message_afd60dc2091de98aef6e12419b7bce51a}{id\_sender}};}
+\DoxyCodeLine{00022\ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{struct_d_b_message_a78ed6e9c756d4aad0e38f5afaf465845}{id\_recipient}};}
+\DoxyCodeLine{00023\ \ \ qint64\ \doxymbox{\hyperlink{struct_d_b_message_a0713612905382ca135aacc13729dff9d}{timestamp}};\ \ \textcolor{comment}{//\ Время\ (unix\ timestamp)}}
+\DoxyCodeLine{00024\ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{struct_d_b_message_a96151616907001d27355b5a7934c3efe}{isOutgoing}};\ \ \ \textcolor{comment}{//\ Исходящее\ ли}}
+\DoxyCodeLine{00025\ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{struct_d_b_message_a9c6de393dbec936f3c61edc50eb4a244}{status}};\ \ \ \ \ \ \ \ \textcolor{comment}{//\ 0\ -\/\ отправлено,\ 1\ -\/\ прочитано}}
+\DoxyCodeLine{00026\ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{struct_d_b_message_aef9bc4e0c774cfa40fc46766055936b4}{isFile}};}
+\DoxyCodeLine{00027\ \ \ QString\ \doxymbox{\hyperlink{struct_d_b_message_a37d9042c0ba52b89ebb62a756468c528}{filePath}};}
+\DoxyCodeLine{00028\ \};}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_database_manager_aebfb8cc7427256623ccbe059b30b6450}{DatabaseManager}}\ :\ \textcolor{keyword}{public}\ QObject\ \{}
+\DoxyCodeLine{00031\ \ \ Q\_OBJECT}
+\DoxyCodeLine{00032\ \ \ Q\_PROPERTY(QStringList\ \doxymbox{\hyperlink{class_database_manager_acc7a914d998f42d97fbfd484d75a404e}{chatPartners}}\ READ\ \doxymbox{\hyperlink{class_database_manager_a8b709ac883f709f99fb702ced058193b}{getChatPartnersList}}\ NOTIFY}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_database_manager_a8a96039eaa2010b5d1487cd7d6f41847}{chatPartnersChanged}})}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00036\ \ \ \textcolor{keyword}{static}\ \doxymbox{\hyperlink{class_database_manager_aebfb8cc7427256623ccbe059b30b6450}{DatabaseManager}}*\ \doxymbox{\hyperlink{class_database_manager_a4bf189ab951f386629341dc3f6935934}{instance}}();}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \ \ \textcolor{comment}{//\ explicit\ DatabaseManager(QObject\ *parent\ =\ nullptr)\ :\ QObject(parent)\ \{\}}}
+\DoxyCodeLine{00039\ \ \ \textcolor{keyword}{explicit}\ \doxymbox{\hyperlink{class_database_manager_aebfb8cc7427256623ccbe059b30b6450}{DatabaseManager}}(QObject*\ parent\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00040\ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_database_manager_aca1b90fd7394d30f47fd763c1667a59c}{initialize}}(\textcolor{keyword}{const}\ QString\&\ dbPath\ =\ \textcolor{stringliteral}{"{}client.db"{}});}
+\DoxyCodeLine{00041\ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_database_manager_a90600e6de3ad5fd99a81409054626dfa}{createTables}}();}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \ \ \textcolor{comment}{//\ int\ saveMessage(const\ QString\ \&text,\ const\ int\ \&id\_sender,\ const\ int}}
+\DoxyCodeLine{00044\ \ \ \textcolor{comment}{//\ \&id\_recipient,\ int\ status,\ qint64\ time);}}
+\DoxyCodeLine{00045\ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_database_manager_ad14023f06bb7e8c042cd9ee691c60206}{saveMessage}}(\textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id},\ \textcolor{keywordtype}{int}\ id\_chat,\ \textcolor{keyword}{const}\ QString\&\ text,}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ QString\&\ sender,\ \textcolor{keyword}{const}\ QString\&\ recipient,\ \textcolor{keywordtype}{int}\ status,}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ qint64\ timestamp,\ \textcolor{keywordtype}{bool}\ isFile\ =\ \textcolor{keyword}{false},\ QString\ filePath\ =\ \textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{00048\ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_database_manager_ac8a7cd2bfc55fa78ed31f5d2e8d23287}{qsaveMessage}}(\textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id},\ \textcolor{keywordtype}{int}\ id\_chat,\ \textcolor{keyword}{const}\ QString\&\ text,}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ QString\&\ sender,\ \textcolor{keyword}{const}\ QString\&\ recipient,}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ status,\ qint64\ timestamp,}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ isFile\ =\ \textcolor{keyword}{false},\ QString\ filePath\ =\ \textcolor{stringliteral}{"{}"{}})\ \{}
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_database_manager_ad14023f06bb7e8c042cd9ee691c60206}{saveMessage}}(\textcolor{keywordtype}{id},\ id\_chat,\ text,\ sender,\ recipient,\ status,\ timestamp,}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ isFile,\ filePath);}
+\DoxyCodeLine{00054\ \ \ \}}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ \ \ QList<DBMessage>\ \doxymbox{\hyperlink{class_database_manager_ad7cdb5a1aab973c1c3ad20cace49f2da}{getHistory}}();}
+\DoxyCodeLine{00057\ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_database_manager_ab93e957253e6d0d9ebc14a051ed96dbb}{updateMessageStatus}}(\textcolor{keywordtype}{int}\ msgId,\ \textcolor{keywordtype}{int}\ newStatus);}
+\DoxyCodeLine{00058\ \ \ Q\_INVOKABLE\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_database_manager_a0d21fb3772521b27ca36d7bb329ae976}{deleteMessagesBySender}}(\textcolor{keyword}{const}\ QString\&\ senderName);}
+\DoxyCodeLine{00059\ \ \ QStringList\ \doxymbox{\hyperlink{class_database_manager_a8b709ac883f709f99fb702ced058193b}{getChatPartnersList}}()\ \{\ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_database_manager_a4f0e4446078bb9ab286fc12ceadfc3da}{m\_chatPartners}};\ \}}
+\DoxyCodeLine{00060\ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_database_manager_a73e2ed45d69b715644be1db4ca167aee}{updatePartners}}();}
+\DoxyCodeLine{00061\ \ \ QList<DBMessage>\ \doxymbox{\hyperlink{class_database_manager_ae8f0952686fc0698af2f8b2003f4f3c7}{getMessagesForContact}}(\textcolor{keyword}{const}\ QString\&\ username);}
+\DoxyCodeLine{00062\ \ \ QList<DBMessage>\ \doxymbox{\hyperlink{class_database_manager_a452bac30aa93d47257136a271661dc9a}{getHistoryForContact}}(\textcolor{keyword}{const}\ QString\&\ contactName);}
+\DoxyCodeLine{00063\ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_database_manager_a573733b454953f2a398aa4c2dcd3cfad}{createChat}}(\textcolor{keyword}{const}\ QString\&\ partner);}
+\DoxyCodeLine{00064\ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_database_manager_a412f18e40bf7c0bf6bf1b026069e8f7e}{qcreateChat}}(\textcolor{keyword}{const}\ QString\&\ partner)\ \{}
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_database_manager_a573733b454953f2a398aa4c2dcd3cfad}{createChat}}(partner);}
+\DoxyCodeLine{00066\ \ \ \}}
+\DoxyCodeLine{00067\ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_database_manager_a9232b0ac9c82209773b2fd17e415efa2}{getChatIdByPartner}}(\textcolor{keywordtype}{int}\&\ id\_partnerName);}
+\DoxyCodeLine{00068\ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_database_manager_a45cfb2f749895fd6ae250ca383639b29}{getChatIdByPartners}}(\textcolor{keywordtype}{int}\ userId1,\ \textcolor{keywordtype}{int}\ userId2);}
+\DoxyCodeLine{00069\ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_database_manager_ac2d300d2315694e6950f7927eb7f1d1e}{deleteChat}}(\textcolor{keyword}{const}\ QString\&\ partnerName);}
+\DoxyCodeLine{00070\ \ \ Q\_INVOKABLE\ QString\ \doxymbox{\hyperlink{class_database_manager_a4f56e6c7b0b44b4278e713a9069fe5f5}{getUsernameById}}(\textcolor{keywordtype}{int}\ userId);}
+\DoxyCodeLine{00071\ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_database_manager_ac45214435c332ea0a75cda9df2134280}{getUserIdByUsername}}(\textcolor{keyword}{const}\ QString\&\ username);}
+\DoxyCodeLine{00072\ \ \ \textcolor{comment}{//\ int\ addUser(const\ QString\ \&username);}}
+\DoxyCodeLine{00073\ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_database_manager_a46898390918b6de1fe7289473de04a75}{addUser}}(\textcolor{keywordtype}{int}\ userId,\ \textcolor{keyword}{const}\ QString\&\ username,}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ QString\ description,\ \textcolor{keywordtype}{int}\ isOnline,\ \textcolor{keywordtype}{int}\ last\_seen);}
+\DoxyCodeLine{00075\ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_database_manager_a5cc28c2d4fb0c353fccd85593266461e}{qaddUser}}(\textcolor{keywordtype}{int}\ userId,\ \textcolor{keyword}{const}\ QString\&\ username,}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ QString\ description,\ \textcolor{keywordtype}{int}\ isOnline,}
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ last\_seen)\ \{}
+\DoxyCodeLine{00078\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_database_manager_a46898390918b6de1fe7289473de04a75}{addUser}}(userId,\ username,\ description,\ isOnline,\ last\_seen);}
+\DoxyCodeLine{00079\ \ \ \}}
+\DoxyCodeLine{00080\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_database_manager_a15d47d9626f35da527b4d6b214ccd8dd}{set\_networkManager}}(\doxymbox{\hyperlink{class_network_manager}{NetworkManager}}*\ nm);}
+\DoxyCodeLine{00081\ \ \ QList<DBMessage>\ \doxymbox{\hyperlink{class_database_manager_a89bf40fc7b914a57418f6c98fb823971}{getMessagesByChatId}}(\textcolor{keywordtype}{int}\ chatId);}
+\DoxyCodeLine{00082\ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_database_manager_a1eb2c65bc79c1b45cdf89d733c05f7b7}{userExists}}(\textcolor{keyword}{const}\ QString\&\ username);}
+\DoxyCodeLine{00083\ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_database_manager_a1eb2c65bc79c1b45cdf89d733c05f7b7}{userExists}}(\textcolor{keywordtype}{int}\ userId);}
+\DoxyCodeLine{00084\ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_database_manager_a81ffc4941b580b3e7fd93516adefcacd}{getChatIdByUsernames}}(\textcolor{keyword}{const}\ QString\&\ user1,\ \textcolor{keyword}{const}\ QString\&\ user2);}
+\DoxyCodeLine{00085\ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_database_manager_ac68153adbf2f38899aa86e537468d87e}{getChatId}}(\textcolor{keyword}{const}\ QString\&\ u1,\ \textcolor{keyword}{const}\ QString\&\ u2)\ \{}
+\DoxyCodeLine{00086\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_database_manager_a81ffc4941b580b3e7fd93516adefcacd}{getChatIdByUsernames}}(u1,\ u2);}
+\DoxyCodeLine{00087\ \ \ \}}
+\DoxyCodeLine{00088\ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_database_manager_ad79b6644fb7309d52ffe55e8aeab3318}{assignServerId}}(\textcolor{keywordtype}{int}\ serverId,\ \textcolor{keywordtype}{int}\ newStatus);}
+\DoxyCodeLine{00089\ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_database_manager_ad6912e8a95831cb62eb49598c32e7177}{getUserOnlineStatus}}(\textcolor{keyword}{const}\ QString\&\ username);}
+\DoxyCodeLine{00090\ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_database_manager_a22486adba1611200e2fba7e9b4f386e4}{openFolderAndSelectFile}}(\textcolor{keyword}{const}\ QString\&\ localPath);}
+\DoxyCodeLine{00091\ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_database_manager_a6eeede274a3227ce85a21f0b9ed528cc}{saveFileRecord}}(\textcolor{keyword}{const}\ QString\&\ filename,\ \textcolor{keyword}{const}\ QString\&\ path,\ qint64\ size,}
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ progress,\ \textcolor{keyword}{const}\ QString\&\ status,\ \textcolor{keywordtype}{bool}\ isDownload);}
+\DoxyCodeLine{00093\ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_database_manager_adf02db0bc26c0ec2216a68c919337771}{updateFileProgress}}(\textcolor{keyword}{const}\ QString\&\ path,\ \textcolor{keywordtype}{double}\ progress,}
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ QString\&\ status);}
+\DoxyCodeLine{00095\ \ \ QList<QVariantMap>\ \doxymbox{\hyperlink{class_database_manager_a7db56fc4ddd766a8bdb25e775301a30a}{getAllFiles}}();}
+\DoxyCodeLine{00096\ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_database_manager_aa66d0f837b96e97b7997898d9f00fb45}{deleteFileRecord}}(\textcolor{keyword}{const}\ QString\&\ path);}
+\DoxyCodeLine{00097\ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_database_manager_a07d7afcc7ff03555aee6192516df96c5}{clearSharedFiles}}(\textcolor{keyword}{const}\ QString\&\ path);}
+\DoxyCodeLine{00098\ }
+\DoxyCodeLine{00099\ \ signals:}
+\DoxyCodeLine{00100\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_database_manager_a8a96039eaa2010b5d1487cd7d6f41847}{chatPartnersChanged}}();}
+\DoxyCodeLine{00101\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_database_manager_a79c6757d12d8f618a62892e295794834}{userStatusChanged}}(\textcolor{keyword}{const}\ QString\&\ username,\ \textcolor{keywordtype}{bool}\ isOnline);}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00103\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00104\ \ \ QStringList\ \doxymbox{\hyperlink{class_database_manager_a4f0e4446078bb9ab286fc12ceadfc3da}{m\_chatPartners}};}
+\DoxyCodeLine{00105\ \ \ \doxymbox{\hyperlink{class_network_manager}{NetworkManager}}*\ \doxymbox{\hyperlink{class_database_manager_a3f67e568e025073f2791d4d48231b816}{m\_networkManager}}\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00106\ \ \ \textcolor{comment}{//\ DatabaseManager()\ =\ default;}}
+\DoxyCodeLine{00107\ \ \ \textcolor{keyword}{static}\ \doxymbox{\hyperlink{class_database_manager_aebfb8cc7427256623ccbe059b30b6450}{DatabaseManager}}*\ \doxymbox{\hyperlink{class_database_manager_ab51bd7673df3cda3c9d4b28603ac4f0e}{m\_instance}};}
+\DoxyCodeLine{00108\ \};}
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00110\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ CLIENT\_APP\_APP\_DATABASEMANAGER\_H\_}}
+
+\end{DoxyCode}

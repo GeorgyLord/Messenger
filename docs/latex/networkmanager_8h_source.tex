@@ -1,0 +1,199 @@
+\doxysection{networkmanager.\+h}
+\hypertarget{networkmanager_8h_source}{}\label{networkmanager_8h_source}\index{client/app/App/networkmanager.h@{client/app/App/networkmanager.h}}
+\doxymbox{\hyperlink{networkmanager_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Copyright\ 2024\ BlueBird\ Team}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#ifndef\ CLIENT\_APP\_APP\_NETWORKMANAGER\_H\_}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#define\ CLIENT\_APP\_APP\_NETWORKMANAGER\_H\_}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <winsock2.h>}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <QDebug>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <QDir>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <QFile>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <QObject>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <QQueue>}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <QTcpSocket>}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <QTemporaryFile>}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <QTextStream>}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ <QTimer>}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ <QFuture>}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ <QFutureWatcher>}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ <QStandardPaths>}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#include\ <QThreadPool>}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#include\ <QtConcurrent/QtConcurrent>}}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{filemanager_8h}{filemanager.h}}"{}}\ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{packetparser_8h}{packetparser.h}}"{}}\ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_file_manager}{FileManager}};}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct_user_info}{UserInfo}}\ \{}
+\DoxyCodeLine{00029\ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{struct_user_info_aeaedfda8110c38a881edeb35e4c84b01}{uid}};}
+\DoxyCodeLine{00030\ \ \ QString\ \doxymbox{\hyperlink{struct_user_info_aa2a344652be014961029c62fb153e106}{username}};}
+\DoxyCodeLine{00031\ \ \ QString\ \doxymbox{\hyperlink{struct_user_info_a5a2b4164832f7fb0985541074eee2866}{description}};}
+\DoxyCodeLine{00032\ \};}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct_sending_mess_file_ab3869f48fdf2c5399cabb1baf1ca604a}{SendingMessFile}}\ \{}
+\DoxyCodeLine{00035\ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{struct_sending_mess_file_adf13a83fb1a922d5f655d5e148218d40}{userId}};}
+\DoxyCodeLine{00036\ \ \ QString\ \doxymbox{\hyperlink{struct_sending_mess_file_ab72ee482750166ebf8a0d33a7a051626}{text}};}
+\DoxyCodeLine{00037\ \ \ QString\ \doxymbox{\hyperlink{struct_sending_mess_file_a6925d9a0cd647155c9f41d78dfca562a}{fileName}};}
+\DoxyCodeLine{00038\ \ \ qint64\ \doxymbox{\hyperlink{struct_sending_mess_file_a32de9aae9e7040802fa2060c8fcbad7e}{fileSize}};}
+\DoxyCodeLine{00039\ \ \ \doxymbox{\hyperlink{struct_sending_mess_file_ab3869f48fdf2c5399cabb1baf1ca604a}{SendingMessFile}}(\textcolor{keywordtype}{int}\ uid,\ QString\ \doxymbox{\hyperlink{struct_sending_mess_file_ab72ee482750166ebf8a0d33a7a051626}{text}},\ QString\ fName,\ qint64\ fSize)}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ :\ \doxymbox{\hyperlink{struct_sending_mess_file_adf13a83fb1a922d5f655d5e148218d40}{userId}}(uid),\ \doxymbox{\hyperlink{struct_sending_mess_file_ab72ee482750166ebf8a0d33a7a051626}{text}}(\doxymbox{\hyperlink{struct_sending_mess_file_ab72ee482750166ebf8a0d33a7a051626}{text}}),\ \doxymbox{\hyperlink{struct_sending_mess_file_a6925d9a0cd647155c9f41d78dfca562a}{fileName}}(fName),\ \doxymbox{\hyperlink{struct_sending_mess_file_a32de9aae9e7040802fa2060c8fcbad7e}{fileSize}}(fSize)\ \{\}}
+\DoxyCodeLine{00041\ \};}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \textcolor{comment}{//\ Q\_DECLARE\_METATYPE(UserInfo)}}
+\DoxyCodeLine{00044\ \textcolor{comment}{//\ Q\_DECLARE\_METATYPE(QList<UserInfo>)}}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_network_manager_a25e5a69c0dba31cc028050c2b6eea855}{NetworkManager}}\ :\ \textcolor{keyword}{public}\ QObject\ \{}
+\DoxyCodeLine{00047\ \ \ Q\_OBJECT}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00050\ \ \ \textcolor{keyword}{enum}\ \doxymbox{\hyperlink{class_network_manager_a7cd16668b1f9457857bee0f88ab4750c}{connectionState}}\ \{}
+\DoxyCodeLine{00051\ \ \ \ \ \doxymbox{\hyperlink{class_network_manager_a7cd16668b1f9457857bee0f88ab4750cac5b627074ae7d32823ab34e4c9fa6e03}{Connecting}},}
+\DoxyCodeLine{00052\ \ \ \ \ \doxymbox{\hyperlink{class_network_manager_a7cd16668b1f9457857bee0f88ab4750ca34f4b7e480c572569db83eb81377a352}{Connected}},}
+\DoxyCodeLine{00053\ \ \ \ \ \doxymbox{\hyperlink{class_network_manager_a7cd16668b1f9457857bee0f88ab4750ca71dfbf9688faceed1d3de79d61e822e3}{Disconnecting}},}
+\DoxyCodeLine{00054\ \ \ \ \ \doxymbox{\hyperlink{class_network_manager_a7cd16668b1f9457857bee0f88ab4750caf7f705bdd8a8791e4c344543df0de273}{Disconnected}},}
+\DoxyCodeLine{00055\ \ \ \ \ \doxymbox{\hyperlink{class_network_manager_a7cd16668b1f9457857bee0f88ab4750ca47072e55e703af96a0eff2b23cdc4278}{Error}}}
+\DoxyCodeLine{00056\ \ \ \};}
+\DoxyCodeLine{00057\ \ \ \textcolor{keyword}{enum}\ \doxymbox{\hyperlink{class_network_manager_a50a214feb7f0228a9b2d435245d252d2}{ReadingFileState}}\ \{}
+\DoxyCodeLine{00058\ \ \ \ \ \doxymbox{\hyperlink{class_network_manager_a50a214feb7f0228a9b2d435245d252d2a2a29d1a86c30bbf024f815cad447df50}{NotFile}},}
+\DoxyCodeLine{00059\ \ \ \ \ \doxymbox{\hyperlink{class_network_manager_a50a214feb7f0228a9b2d435245d252d2a26fcf8bb6cf49a1a03f3799b3e735279}{ReadyForReading}},}
+\DoxyCodeLine{00060\ \ \ \ \ \doxymbox{\hyperlink{class_network_manager_a50a214feb7f0228a9b2d435245d252d2ad162d234cb5a1af9e3558a736f740277}{ReadingFile}},}
+\DoxyCodeLine{00061\ \ \ \ \ \doxymbox{\hyperlink{class_network_manager_a50a214feb7f0228a9b2d435245d252d2af1b35e59ce5a2fcd2a41b0c3dcbafe8d}{ReadingStoped}},}
+\DoxyCodeLine{00062\ \ \ \};}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ \ \ Q\_ENUM(\doxymbox{\hyperlink{class_network_manager_a7cd16668b1f9457857bee0f88ab4750c}{connectionState}})}
+\DoxyCodeLine{00065\ \ \ Q\_ENUM(\doxymbox{\hyperlink{class_network_manager_a50a214feb7f0228a9b2d435245d252d2}{ReadingFileState}})}
+\DoxyCodeLine{00066\ \ \ \textcolor{keyword}{explicit}\ \doxymbox{\hyperlink{class_network_manager_a25e5a69c0dba31cc028050c2b6eea855}{NetworkManager}}(QObject*\ parent\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00067\ \ \ \doxymbox{\hyperlink{class_network_manager_a2cfe4223139cf58587a9f066b956cb23}{\string~NetworkManager}}();}
+\DoxyCodeLine{00068\ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_ad1a5e9d1d2077eae1f351326a1045e52}{connectToServer}}(\textcolor{keyword}{const}\ QString\&\ host,\ qint32\ port);}
+\DoxyCodeLine{00069\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_aec34fd66a60f50291c88c0b3fe901539}{disconnectFromServer}}();}
+\DoxyCodeLine{00070\ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_af4314ad64af92667fb7ee8da384ff83c}{sendRegister}}(\textcolor{keyword}{const}\ QString\&\ username,}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ QString\&\ password,}
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ QString\&\ \doxymbox{\hyperlink{class_network_manager_ac6d09f1f2ea93b45de01d2f9a140b18b}{description}});}
+\DoxyCodeLine{00073\ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a2f815193125adfb0eb520665d8a87f5c}{sendLogin}}(\textcolor{keyword}{const}\ QString\&\ username,\ \textcolor{keyword}{const}\ QString\&\ password);}
+\DoxyCodeLine{00074\ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_aaeda3da2e6f631bea4e1b755bd083958}{sendUnreg}}();}
+\DoxyCodeLine{00075\ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a6d398ab751e46e6bcc8129e3910a8f83}{sendExit}}();}
+\DoxyCodeLine{00076\ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a1db335232404bc017b511dd330623a69}{sendFindUser}}(\textcolor{keyword}{const}\ QString\&\ username);}
+\DoxyCodeLine{00077\ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a5d23bbd2047e9ce3f3cfc9fc8c40a88b}{sendStatusUser}}(\textcolor{keywordtype}{int}\ userID);}
+\DoxyCodeLine{00078\ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a89247a816b38eec8e39aca01e1721153}{sendStatusMess}}(\textcolor{keywordtype}{int}\ messID);}
+\DoxyCodeLine{00079\ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_affa0d89e784a1c8c7ae8c01a515c9182}{sendMess}}(\textcolor{keywordtype}{int}\ userID,\ \textcolor{keyword}{const}\ QString\&\ text);}
+\DoxyCodeLine{00080\ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a3e19d0354ffcb4781e8cefb6959fe385}{sendMessFile}}(\textcolor{keywordtype}{int}\ userID,\ \textcolor{keyword}{const}\ QString\&\ text,}
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ QString\&\ path);}
+\DoxyCodeLine{00082\ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a22ac3062ca5b2ec24da499f631f0b59f}{download}}(\textcolor{keyword}{const}\ QString\&\ fileName,\ \textcolor{keyword}{const}\ QString\&\ path);}
+\DoxyCodeLine{00083\ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_ace46b62468d3cbad729a9274ebc170b0}{stopReadingFile}}();}
+\DoxyCodeLine{00084\ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_aff0cc5fbf995f741f7c4661c18092c68}{continueReadingFile}}();}
+\DoxyCodeLine{00085\ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_network_manager_a01b9f060405d0eb695e022ee0922127f}{getState}}();}
+\DoxyCodeLine{00086\ \ \ Q\_INVOKABLE\ QString\ \doxymbox{\hyperlink{class_network_manager_ab634dc77e80a8ee366c4060346b23da6}{getDownloadFolder}}();}
+\DoxyCodeLine{00087\ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_ad40c7485040c7a94c8e7f901dd50bea9}{testFindUserResponse}}();}
+\DoxyCodeLine{00088\ }
+\DoxyCodeLine{00089\ \ \ \textcolor{comment}{//\ Геттеры}}
+\DoxyCodeLine{00090\ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_network_manager_a5508d2441dd4edaf31838da065f61759}{getCurrentUserId}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_network_manager_a0a61d920d2ccbd7b7b1ee90537e7d0be}{m\_current\_user\_id}};\ \}}
+\DoxyCodeLine{00091\ \ \ Q\_INVOKABLE\ QString\ \doxymbox{\hyperlink{class_network_manager_ad23dc2147854d2ff19ea7e5ed2ec80f2}{getCurrentUsername}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_network_manager_a7e039a518b4e5c4ad1d611822b960208}{m\_current\_username}};\ \}}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00093\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a14904db000d0546ec889dc9238bcd995}{simulateLogin}}(\textcolor{keywordtype}{int}\ userId,\ \textcolor{keyword}{const}\ QString\&\ username);}
+\DoxyCodeLine{00094\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_accaff5b92f8416f99fa33d53ffb01deb}{simulateLoginSuccess}}();}
+\DoxyCodeLine{00095\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_ae981c3c3a22f169237c670fe350d5864}{simulateIncomingMessage}}(\textcolor{keywordtype}{int}\ messId,\ \textcolor{keyword}{const}\ QString\&\ senderName,}
+\DoxyCodeLine{00096\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ id\_user,\ \textcolor{keyword}{const}\ QString\&\ text);}
+\DoxyCodeLine{00097\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a2c819d4db54d68e9fd4f85c930d2c5d1}{setFileManager}}(\doxymbox{\hyperlink{class_file_manager}{FileManager}}*\ fm);}
+\DoxyCodeLine{00098\ \ \ QString\ \doxymbox{\hyperlink{class_network_manager_a041e86220cb237c78323b6c78e2e77a1}{m\_currentSendingPath}};}
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00100\ \ signals:}
+\DoxyCodeLine{00101\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a292d19007c633d266ff3b13c5db852bc}{loginResponse}}(\textcolor{keywordtype}{int}\ userID,\ \textcolor{keyword}{const}\ QString\&\ message);}
+\DoxyCodeLine{00102\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_ad39831299baaec24c62b17534df3e127}{registerResponse}}(\textcolor{keyword}{const}\ QString\&\ message);}
+\DoxyCodeLine{00103\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_aae8d9b5e13ce1cb33d190ee90ec3e7a4}{unregResponse}}(\textcolor{keywordtype}{int}\ code,\ \textcolor{keyword}{const}\ QString\&\ message);}
+\DoxyCodeLine{00104\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_ac64da3e05c9cb1ff1f17cb77b7a6c6d9}{exitResponse}}(\textcolor{keywordtype}{int}\ code,\ \textcolor{keyword}{const}\ QString\&\ message);}
+\DoxyCodeLine{00105\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a786deb4901ac0967248e69748b1003cb}{statusUserResponse}}(\textcolor{keywordtype}{int}\ code,\ \textcolor{keyword}{const}\ QString\&\ message,\ \textcolor{keywordtype}{int}\ userID);}
+\DoxyCodeLine{00106\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_ab707a8344a4056a02d482637edb4db6b}{statusMessResponse}}(\textcolor{keywordtype}{int}\ code,\ \textcolor{keyword}{const}\ QString\&\ message,\ \textcolor{keywordtype}{int}\ messID);}
+\DoxyCodeLine{00107\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_ad4b8458def6ec4891b5bf192bbe66694}{fileShareResponse}}(\textcolor{keywordtype}{int}\ code,\ \textcolor{keyword}{const}\ QString\&\ message,\ \textcolor{keywordtype}{int}\ fileID);}
+\DoxyCodeLine{00108\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_adbccf993df6a1e950a3adae13b6a90f0}{fileDelResponse}}(\textcolor{keywordtype}{int}\ code,\ \textcolor{keyword}{const}\ QString\&\ message,\ \textcolor{keywordtype}{int}\ fileID);}
+\DoxyCodeLine{00109\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_aa00efcb18e078079ffc0a531aa8f1f99}{historyResponse}}(\textcolor{keywordtype}{int}\ code,\ \textcolor{keyword}{const}\ QString\&\ message,}
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ QList<Message>\&\ messages);}
+\DoxyCodeLine{00111\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_abddf912be79468af6fdac94e4b9241dd}{errorResponse}}(\textcolor{keywordtype}{int}\ code,\ \textcolor{keyword}{const}\ QString\&\ message);}
+\DoxyCodeLine{00112\ \ \ \textcolor{comment}{//\ void\ receivedMess(const\ QString\ \&senderName,\ const\ QString\ \&text);}}
+\DoxyCodeLine{00113\ \ \ \textcolor{comment}{//\ \ void\ findUserResponse(const\ QList<int>\ uid);}}
+\DoxyCodeLine{00114\ \ \ \textcolor{comment}{//\ void\ findUserListReceived(const\ QList<UserInfo>\ \&users);}}
+\DoxyCodeLine{00115\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a5e7f5ed94838a1f641d980d7265fba20}{receivedFileInfo}}(\textcolor{keywordtype}{int}\ messid,\ \textcolor{keyword}{const}\ QString\&\ senderName,\ \textcolor{keywordtype}{int}\ userId,}
+\DoxyCodeLine{00116\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ QString\&\ text,\ \textcolor{keyword}{const}\ QString\&\ fileName,}
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ qint64\ fileSize);}
+\DoxyCodeLine{00118\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a724a6926da4bcd957ba6d43971ddc645}{fileLoaded}}(\textcolor{keyword}{const}\ QString\&\ fileName,\ qint64\ fileSize);}
+\DoxyCodeLine{00119\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a7c54310102d3fb1f84ef3b9effb7f50e}{findUserListReceived}}(\textcolor{keyword}{const}\ QVariantList\&\ users);}
+\DoxyCodeLine{00120\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_ad177da7489ca38b94c612752b44de32d}{waitingResponseTimeout}}();}
+\DoxyCodeLine{00121\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_ae79658cccddd6bd30f5570dc47c6a6fc}{simulateRawResponse}}(\textcolor{keyword}{const}\ QString\&\ rawResponse);}
+\DoxyCodeLine{00122\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a5d0e1cda6914ec25c4043a55f258f7f6}{updataListUsers}}();}
+\DoxyCodeLine{00123\ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_network_manager_ac4f34ef39c88183ebedc0de68745df5d}{findUserIdByUsername}}(\textcolor{keyword}{const}\ QVariantList\&\ usersList,}
+\DoxyCodeLine{00124\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ QString\&\ targetUsername);}
+\DoxyCodeLine{00125\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a91dcab994e8c005f13497f651c41582d}{loginSuccess}}();}
+\DoxyCodeLine{00126\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a777e9aba14cc35636cd45ecb0de92672}{connecting}}();}
+\DoxyCodeLine{00127\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_aa2d7233230f2d609c31d9fd064c2f461}{connected}}();}
+\DoxyCodeLine{00128\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a4185c2a53cf3d7d1258a0198e6d9eeb2}{disconnecting}}();}
+\DoxyCodeLine{00129\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a6bf42f8865719cec4edf5b3b71ad59cb}{disconnected}}(}
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ serverWentDown);\ \ \textcolor{comment}{//\ если\ аргумент\ true\ значит\ сервер\ сам\ отключился}}
+\DoxyCodeLine{00131\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a018162f207269f3284c7923c38ac388a}{errorOccured}}(\textcolor{keyword}{const}\ QString\&\ \doxymbox{\hyperlink{class_network_manager_ac6d09f1f2ea93b45de01d2f9a140b18b}{description}});}
+\DoxyCodeLine{00132\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a4a847d01780a0fd6e8825f5c3e29ec4d}{stateChanged}}(\textcolor{keyword}{const}\ QString\&\ \doxymbox{\hyperlink{class_network_manager_ad6d9990eec1489a9d3950f7af220f894}{state}});}
+\DoxyCodeLine{00133\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a7f667fdd32b5dad40068ca58823bce2c}{progress}}(\textcolor{keywordtype}{double}\ procent);}
+\DoxyCodeLine{00134\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a44da41699aec4e46573f18894a7fd454}{sendingFinished}}();}
+\DoxyCodeLine{00135\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_ac69da90c40daf3046058c6fdd4eaa827}{fileDownloaded}}();}
+\DoxyCodeLine{00136\ }
+\DoxyCodeLine{00137\ \ \textcolor{keyword}{private}\ slots:}
+\DoxyCodeLine{00138\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a6dcc4ee84d1509710bc52bb5871a808e}{onFirstReadyRead}}();}
+\DoxyCodeLine{00139\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a52d0389dce4902cc6a778345a830dd10}{onFirstDisconnected}}();}
+\DoxyCodeLine{00140\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_aad623949a41125b4153cdff369d18a60}{onFirstConnected}}();}
+\DoxyCodeLine{00141\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a64e70a461de0c968f4b405f70c03f8e4}{onFirstError}}();}
+\DoxyCodeLine{00142\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a5a4b41a36a8ded906fad512ae269a9f8}{onSecondReadyRead}}();}
+\DoxyCodeLine{00143\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a9024cfb117e19c5a42883a1e6f267a2c}{onSecondDisconnected}}();}
+\DoxyCodeLine{00144\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a912e9ae8d5eb7fdc774fdd2d50ceaf89}{onSecondConnected}}();}
+\DoxyCodeLine{00145\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a95243e70b7ce8c8f81810ca8c356a4a7}{onSecondError}}();}
+\DoxyCodeLine{00146\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a8674ed1f076dc11a900fb453bef490fc}{onSecondBytesWritten}}();}
+\DoxyCodeLine{00147\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a67ae6f570b41e8b6e2d8643a0156a2e4}{onWaitingResponseTimeout}}();}
+\DoxyCodeLine{00148\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_ab711cf384fbc6f25fb4c88f119c2a534}{onWaitingConnectTimeout}}();}
+\DoxyCodeLine{00149\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a84c8e5cd3f4c78b3fe6e4c2f93f2c867}{onWaitingDisconnectTimeout}}();}
+\DoxyCodeLine{00150\ }
+\DoxyCodeLine{00151\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00152\ \ \ \doxymbox{\hyperlink{class_network_manager_a7cd16668b1f9457857bee0f88ab4750c}{connectionState}}\ \doxymbox{\hyperlink{class_network_manager_ad6d9990eec1489a9d3950f7af220f894}{state}}\ =\ \doxymbox{\hyperlink{class_network_manager_a7cd16668b1f9457857bee0f88ab4750caf7f705bdd8a8791e4c344543df0de273}{Disconnected}};}
+\DoxyCodeLine{00153\ \ \ \doxymbox{\hyperlink{class_network_manager_a50a214feb7f0228a9b2d435245d252d2}{ReadingFileState}}\ \doxymbox{\hyperlink{class_network_manager_ad2ade699c9b3f78bf0e9c5eba17f41cb}{readingFileState}}\ =\ \doxymbox{\hyperlink{class_network_manager_a50a214feb7f0228a9b2d435245d252d2a2a29d1a86c30bbf024f815cad447df50}{NotFile}};}
+\DoxyCodeLine{00154\ \ \ QTcpSocket*\ \doxymbox{\hyperlink{class_network_manager_a2dcdc9516de3c624815d69ee137767c7}{socketForCommandsAndReceives}}\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00155\ \ \ QTcpSocket*\ \doxymbox{\hyperlink{class_network_manager_a4a0559bf63cb3f078c4ef7de7daacd06}{socketForData}}\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00156\ \ \ QByteArray\ \doxymbox{\hyperlink{class_network_manager_ae888e4dd16d167752dbf5ea8705b5105}{bufferForCommands}};}
+\DoxyCodeLine{00157\ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_network_manager_a487746f5d1d5ba031f5360913c65a900}{is\_connected}};}
+\DoxyCodeLine{00158\ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_network_manager_a8fe2d0542a51fbda1b7c04dfea0e1413}{firstConnected}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00159\ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_network_manager_a3c9b3888eff5d8858224c9f629ca8fa9}{secondConnected}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00160\ \ \ QTimer*\ \doxymbox{\hyperlink{class_network_manager_a89c575c98453e54663491297f206e68d}{responseWaitingTimer}};}
+\DoxyCodeLine{00161\ \ \ QTimer*\ \doxymbox{\hyperlink{class_network_manager_a687b102ddbc7dffe70ae1010bc8fd8f4}{waitingConnectTimer}};}
+\DoxyCodeLine{00162\ \ \ QTimer*\ \doxymbox{\hyperlink{class_network_manager_a57ef2bef94418f3e084fc4c29b4171be}{waitingDisconnectTimer}};}
+\DoxyCodeLine{00163\ \ \ QQueue<QSharedPointer<MessFile>>\ \doxymbox{\hyperlink{class_network_manager_a1abd9976788cc5c346b1dddf32b0ddc4}{awaitngFilesInfo}};}
+\DoxyCodeLine{00164\ \ \ \textcolor{comment}{//\ QList<QFile*>\ sendingFiles;}}
+\DoxyCodeLine{00165\ \ \ QFile*\ \doxymbox{\hyperlink{class_network_manager_a9ddcabc54689f52bdfe752119bafb90b}{sendingFile}}\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00166\ \ \ \doxymbox{\hyperlink{struct_sending_mess_file}{SendingMessFile}}*\ \doxymbox{\hyperlink{class_network_manager_af14e450137088bb3971ce8ef57d9349f}{sendingFileInfo}}\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00167\ \ \ qint64\ \doxymbox{\hyperlink{class_network_manager_ab81c975835125c15192ebe8c267bf4fe}{bytesSent}}\ =\ 0;}
+\DoxyCodeLine{00168\ \ \ QFile*\ \doxymbox{\hyperlink{class_network_manager_a6e6d7a09d6efcbf1ad5010c004951e9e}{temporaryFile}};}
+\DoxyCodeLine{00169\ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_network_manager_a4aa1c6e9bc25eb042e3db8a06f0318d9}{readingFileId}}\ =\ -\/1;}
+\DoxyCodeLine{00170\ \ \ qint64\ \doxymbox{\hyperlink{class_network_manager_ae87507f8a0f689e2a002cdb3f26bd4dc}{bytesRead}}\ =\ 0;}
+\DoxyCodeLine{00171\ \ \ QFutureWatcher<bool>*\ \doxymbox{\hyperlink{class_network_manager_a7c7295a60eaaf26437cc81ce9fc9b12f}{downloadWatcher}}\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00172\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_ab46146a94b533e0a143e31bd2d87453c}{checkAwaitingFiles}}();}
+\DoxyCodeLine{00173\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a6553517587af5d703d0cffb6845b5ddb}{processingFile}}();}
+\DoxyCodeLine{00174\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_ad785955166434413ee2011b4b52c8aa6}{sendChunk}}();}
+\DoxyCodeLine{00175\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_abffbf0bb06e12be489382f15c6af4e63}{setState}}(\doxymbox{\hyperlink{class_network_manager_a7cd16668b1f9457857bee0f88ab4750c}{connectionState}}\ newState);}
+\DoxyCodeLine{00176\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a91160ea29bb8e178da79146e96e3d715}{abortConnection}}();}
+\DoxyCodeLine{00177\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a75fd63f6c84900e75c0a3429d75d7077}{checkConnected}}();}
+\DoxyCodeLine{00178\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_af8658400ee4870bc51d16897e78f97ef}{checkDisconnected}}();}
+\DoxyCodeLine{00179\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_aede5d84a9b617babbae764ad03040144}{sendText}}(\textcolor{keyword}{const}\ QString\&\ massege);}
+\DoxyCodeLine{00180\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a299bb42009a992897b33e93097e5d01a}{sendFile}}(\textcolor{keyword}{const}\ QString\&\ path);}
+\DoxyCodeLine{00181\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a5735e4378b9becd9519aa11ac079a611}{sendFileInfo}}();}
+\DoxyCodeLine{00182\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a9c5ed53ffb13d9f9bce6a61c5cdc5382}{emitResponseSignals}}(QSharedPointer<Response>\ response);}
+\DoxyCodeLine{00183\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_adfc68ead51e08b307bfbec9fd8a11acc}{emitCommandSignals}}(\textcolor{keyword}{const}\ QVariant\&\ command);}
+\DoxyCodeLine{00184\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_network_manager_a22b05fe7a6b15dcc4319bdc902aa0ffd}{forceRstDisconnect}}(QTcpSocket*\ socket);}
+\DoxyCodeLine{00185\ }
+\DoxyCodeLine{00186\ \ \ \textcolor{comment}{//\ НАСТРОЙКИ\ ПОЛЬЗОВАТЕЛЯ}}
+\DoxyCodeLine{00187\ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_network_manager_a0a61d920d2ccbd7b7b1ee90537e7d0be}{m\_current\_user\_id}}\ =\ -\/1;}
+\DoxyCodeLine{00188\ \ \ QString\ \doxymbox{\hyperlink{class_network_manager_a7e039a518b4e5c4ad1d611822b960208}{m\_current\_username}};}
+\DoxyCodeLine{00189\ \ \ QString\ \doxymbox{\hyperlink{class_network_manager_ac6d09f1f2ea93b45de01d2f9a140b18b}{description}};}
+\DoxyCodeLine{00190\ \ \ \doxymbox{\hyperlink{class_file_manager}{FileManager}}*\ \doxymbox{\hyperlink{class_network_manager_ac151398fdf1dc79f2f4fbbeb0cfc3813}{m\_fileManager}}\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00191\ \};}
+\DoxyCodeLine{00192\ }
+\DoxyCodeLine{00193\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ CLIENT\_APP\_APP\_NETWORKMANAGER\_H\_}}
+
+\end{DoxyCode}

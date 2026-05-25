@@ -1,0 +1,19 @@
+<map id="NetworkManager::loginResponse" name="NetworkManager::loginResponse">
+<area shape="rect" id="Node000001" title=" " alt="" coords="826,127,1041,153"/>
+<area shape="rect" id="Node000002" href="$class_network_manager.html#a9c5ed53ffb13d9f9bce6a61c5cdc5382" title=" " alt="" coords="566,71,778,113"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="840,123,779,114,779,109,845,123"/>
+<area shape="rect" id="Node000008" href="$class_core_connector.html#a9b4e506900a7d057d74b731cecf99f59" title=" " alt="" coords="580,152,764,195"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="814,155,765,164,765,159,808,156"/>
+<area shape="rect" id="Node000003" href="$class_network_manager.html#a6dcc4ee84d1509710bc52bb5871a808e" title=" " alt="" coords="281,5,518,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="589,66,517,47,470,35,470,30,519,41,594,65"/>
+<area shape="rect" id="Node000005" href="$class_network_manager.html#a14904db000d0546ec889dc9238bcd995" title=" " alt="" coords="311,56,488,99"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="548,86,489,85,488,79,553,85"/>
+<area shape="rect" id="Node000007" href="$class_network_manager.html#ad40c7485040c7a94c8e7f901dd50bea9" title=" " alt="" coords="312,123,487,165"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="554,115,488,130,487,125,548,116"/>
+<area shape="rect" id="Node000004" href="$class_network_manager.html#a25e5a69c0dba31cc028050c2b6eea855" title=" " alt="" coords="5,5,233,32"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="263,20,234,21,232,16,268,18"/>
+<area shape="rect" id="Node000006" href="$class_network_manager.html#accaff5b92f8416f99fa33d53ffb01deb" title=" " alt="" coords="30,56,208,99"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="293,78,209,80,208,75,297,76"/>
+<area shape="rect" id="Node000009" href="$main_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="375,189,424,216"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="567,185,425,203,424,197,562,185"/>
+</map>

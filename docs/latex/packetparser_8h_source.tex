@@ -1,0 +1,61 @@
+\doxysection{packetparser.\+h}
+\hypertarget{packetparser_8h_source}{}\label{packetparser_8h_source}\index{client/app/App/packetparser.h@{client/app/App/packetparser.h}}
+\doxymbox{\hyperlink{packetparser_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Copyright\ 2024\ BlueBird\ Team}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#ifndef\ CLIENT\_APP\_APP\_PACKETPARSER\_H\_}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#define\ CLIENT\_APP\_APP\_PACKETPARSER\_H\_}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <QSharedPointer>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <QString>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <QVariant>}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{responses_8h}{responses.h}}"{}}\ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct_mess_file_aad16b2895b4574e6c1c7376ed23f6508}{MessFile}}\ \{}
+\DoxyCodeLine{00013\ \ \ QSharedPointer<const\ FileInfo>\ \doxymbox{\hyperlink{struct_mess_file_a65b42d5818926a6e64d0a27b5327058a}{file}};}
+\DoxyCodeLine{00014\ \ \ QSharedPointer<const\ Message>\ \doxymbox{\hyperlink{struct_mess_file_a8d68d65aa7c76680de32baee31099a3f}{message}};}
+\DoxyCodeLine{00015\ \ \ \doxymbox{\hyperlink{struct_mess_file_aad16b2895b4574e6c1c7376ed23f6508}{MessFile}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00016\ \ \ \doxymbox{\hyperlink{struct_mess_file_a4979328c45cae52dc7ae8be6f566ecd7}{MessFile}}(QSharedPointer<Message>\ \doxymbox{\hyperlink{struct_mess_file_a8d68d65aa7c76680de32baee31099a3f}{message}},\ QSharedPointer<FileInfo>\ fileInfo)}
+\DoxyCodeLine{00017\ \ \ \ \ \ \ :\ \doxymbox{\hyperlink{struct_mess_file_a65b42d5818926a6e64d0a27b5327058a}{file}}(fileInfo),\ \doxymbox{\hyperlink{struct_mess_file_a8d68d65aa7c76680de32baee31099a3f}{message}}(\doxymbox{\hyperlink{struct_mess_file_a8d68d65aa7c76680de32baee31099a3f}{message}})\ \{\}}
+\DoxyCodeLine{00018\ \};}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_packet_parser}{PacketParser}}\ \{}
+\DoxyCodeLine{00021\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00022\ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_packet_parser_a59ef047f6dec9f58b8c6088077f4ad71}{isResponse}}(\textcolor{keyword}{const}\ QByteArray\&\ data);}
+\DoxyCodeLine{00023\ \ \ \textcolor{keyword}{static}\ QSharedPointer<Response>\ \doxymbox{\hyperlink{class_packet_parser_a18601c69f2568834fc734c6bee50d15e}{parseCode}}(\textcolor{keyword}{const}\ QByteArray\&\ data);}
+\DoxyCodeLine{00024\ \ \ \textcolor{keyword}{static}\ QSharedPointer<ErrorResponse>\ \doxymbox{\hyperlink{class_packet_parser_a7acc4d000d924b10eb2815e675ea1ce2}{parseErrors}}(\textcolor{keywordtype}{int}\ code,}
+\DoxyCodeLine{00025\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ QString\&\ description);}
+\DoxyCodeLine{00026\ \ \ \textcolor{keyword}{static}\ QSharedPointer<LoginResponse>\ \doxymbox{\hyperlink{class_packet_parser_a4655c53bb7b23648b578febbec441fbb}{parseLogin}}(\textcolor{keyword}{const}\ QString\&\ message);}
+\DoxyCodeLine{00027\ \ \ \textcolor{keyword}{static}\ QSharedPointer<RegisterResponse>\ \doxymbox{\hyperlink{class_packet_parser_add63a2f0943546bb6b8d289ed3888065}{parseRegister}}();}
+\DoxyCodeLine{00028\ \ \ \textcolor{keyword}{static}\ QSharedPointer<UnregResponse>\ \doxymbox{\hyperlink{class_packet_parser_a2fb61771ffbbad7104d9c0e464c7c13a}{parseUnreg}}();}
+\DoxyCodeLine{00029\ \ \ \textcolor{keyword}{static}\ QSharedPointer<ExitResponse>\ \doxymbox{\hyperlink{class_packet_parser_aaa149b48a7b6d276fc70ed9fffa18eef}{parseExit}}();}
+\DoxyCodeLine{00030\ \ \ \textcolor{keyword}{static}\ QSharedPointer<StatusUserResponse>\ \doxymbox{\hyperlink{class_packet_parser_ab967c8b714df57fe0f56cbe43d69115a}{parseStatusUser}}(}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \textcolor{keyword}{const}\ QString\&\ message);}
+\DoxyCodeLine{00032\ \ \ \textcolor{keyword}{static}\ QSharedPointer<StatusIdMessResponse>\ \doxymbox{\hyperlink{class_packet_parser_adbf014f664ab700dbd05ee7c32cf1af4}{parseStatusMess}}(}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \textcolor{keyword}{const}\ QString\&\ message,\ \textcolor{keywordtype}{bool}\ isDelivered);}
+\DoxyCodeLine{00034\ \ \ \textcolor{keyword}{static}\ QSharedPointer<FileShareResponse>\ \doxymbox{\hyperlink{class_packet_parser_a6891b411839392fcef61856500754064}{parseFileShare}}(}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \textcolor{keyword}{const}\ QString\&\ message);}
+\DoxyCodeLine{00036\ \ \ \textcolor{keyword}{static}\ QSharedPointer<FileDelResponse>\ \doxymbox{\hyperlink{class_packet_parser_a8b6a48722db3bff80c5ca080fe4ba898}{parseFileDel}}(\textcolor{keyword}{const}\ QString\&\ message);}
+\DoxyCodeLine{00037\ \ \ \textcolor{keyword}{static}\ QSharedPointer<HistoryResponse>\ \doxymbox{\hyperlink{class_packet_parser_a0fac719173184350862ea8f63d29afff}{parseHistory}}(\textcolor{keyword}{const}\ QStringList\&\ data);}
+\DoxyCodeLine{00038\ \ \ \textcolor{keyword}{static}\ QSharedPointer<FindUserResponse>\ \doxymbox{\hyperlink{class_packet_parser_acc0b25aa63b31b43f05c2a64a22b3471}{parseFindUser}}(}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \textcolor{keyword}{const}\ QStringList\&\ data);}
+\DoxyCodeLine{00040\ \ \ \textcolor{keyword}{static}\ QVariant\ \doxymbox{\hyperlink{class_packet_parser_a7ab267229a85499c97d1cd409f91ad60}{parseReceivedCommand}}(\textcolor{keyword}{const}\ QByteArray\&\ data);}
+\DoxyCodeLine{00041\ \ \ \textcolor{keyword}{static}\ QSharedPointer<Message>\ \doxymbox{\hyperlink{class_packet_parser_a17e73d140e1143d9abdae487261656c2}{parseReceivedMessage}}(\textcolor{keyword}{const}\ QString\&\ data);}
+\DoxyCodeLine{00042\ \ \ \textcolor{keyword}{static}\ QSharedPointer<MessFile>\ \doxymbox{\hyperlink{class_packet_parser_afe4d7710fd80eff12218d1f4c4df6e5f}{parseReceivedFile}}(\textcolor{keyword}{const}\ QString\&\ data);}
+\DoxyCodeLine{00043\ \ \ \doxymbox{\hyperlink{class_network_manager}{NetworkManager}}*\ \doxymbox{\hyperlink{class_packet_parser_ad4a87f91fffe7f6d5f2a99eb9af7aa92}{m\_networkManager}}\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00044\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_packet_parser_ab54f160e41ca0d41ca48e59a16cf3ae5}{set\_networkManager}}(\doxymbox{\hyperlink{class_network_manager}{NetworkManager}}*\ nm);}
+\DoxyCodeLine{00045\ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_packet_parser_aa5fed8c508a8d224ba3edbe9631d382a}{parseIdFromMessage}}(\textcolor{keyword}{const}\ QString\&\ message);}
+\DoxyCodeLine{00046\ \ \ \textcolor{comment}{//\ void\ setDatabaseManager(DatabaseManager*\ db);}}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00049\ \ \ \textcolor{comment}{//\ DatabaseManager*\ m\_dbManager\ =\ nullptr;}}
+\DoxyCodeLine{00050\ \};}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ Q\_DECLARE\_METATYPE(\doxymbox{\hyperlink{struct_mess_file}{MessFile}})}
+\DoxyCodeLine{00053\ Q\_DECLARE\_METATYPE(QSharedPointer<MessFile>)}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ CLIENT\_APP\_APP\_PACKETPARSER\_H\_}}
+
+\end{DoxyCode}

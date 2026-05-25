@@ -1,0 +1,433 @@
+\doxysection{File\+Manager Class Reference}
+\hypertarget{class_file_manager}{}\label{class_file_manager}\index{FileManager@{FileManager}}
+
+
+{\ttfamily \+\#include $<$filemanager.\+h$>$}
+
+
+
+Inheritance diagram for File\+Manager:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=149pt]{class_file_manager__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for File\+Manager:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_file_manager__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Signals}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{class_file_manager_a72b6891d8c68b17067074a720510ae39}{work\+Dir\+Changed}} ()
+\item 
+void \doxymbox{\hyperlink{class_file_manager_ad6f0ee506cf67d59784ad6a73a67074a}{local\+Files\+Changed}} ()
+\item 
+void \doxymbox{\hyperlink{class_file_manager_a432a48fe77b77b4a8856b3c1f4dda700}{files\+Changed}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{class_file_manager_ada7cdf833b819111f2805d058fb8c5dc}{set\+Network\+Manager}} (\doxymbox{\hyperlink{class_network_manager}{Network\+Manager}} \texorpdfstring{$\ast$}{*}nm)
+\item 
+QString \doxymbox{\hyperlink{class_file_manager_abe9aa6767d411c9a1a37bf91399d8b01}{work\+Dir}} () const
+\item 
+QVariant\+List \doxymbox{\hyperlink{class_file_manager_ac8e745e07f07275eaa9488bd02578440}{local\+Files}} () const
+\item 
+QVariant\+List \doxymbox{\hyperlink{class_file_manager_ab8eb9bda8c81543d6ad3cf4d39ef1a85}{files}} () const
+\item 
+Q\+\_\+\+INVOKABLE void \doxymbox{\hyperlink{class_file_manager_a26b5147bb7fc638fa3bee1f6b326c423}{set\+Work\+Dir}} (const QString \&path)
+\item 
+Q\+\_\+\+INVOKABLE void \doxymbox{\hyperlink{class_file_manager_a7f3a37e42b04416171b7c2bcb737e465}{index\+Folder}} ()
+\item 
+Q\+\_\+\+INVOKABLE void \doxymbox{\hyperlink{class_file_manager_a14ddcc6d8359ba0dd4e1e88279d1bfc8}{start\+Track\+File}} (int file\+ID, const QString \&filename, qint64 size, bool status=true)
+\item 
+Q\+\_\+\+INVOKABLE void \doxymbox{\hyperlink{class_file_manager_aad1a3994d756b60cf8b64346fe3c093f}{remove\+File}} (int index)
+\item 
+void \doxymbox{\hyperlink{class_file_manager_a9fe782288397e350a6390548d290dd53}{update\+Download\+Progress}} ()
+\item 
+void \doxymbox{\hyperlink{class_file_manager_ae12d129d96fc27d6b89d6b63e4cfecbf}{load\+Files\+From\+Database}} ()
+\item 
+void \doxymbox{\hyperlink{class_file_manager_af51100e809e8dd588acd63c53b6ead1a}{update\+File\+In\+List}} (const QString \&file\+Name, const QVariant\+Map \&data)
+\item 
+QString \doxymbox{\hyperlink{class_file_manager_aebf0b6b8e4f8b508d6dd9e7f163c287b}{format\+Size}} (qint64 bytes)
+\item 
+qint64 \doxymbox{\hyperlink{class_file_manager_a90a088f640a1eeffbc906a61201944b6}{parse\+Size\+String\+To\+Bytes}} (const QString \&size\+Str)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static \doxymbox{\hyperlink{class_file_manager}{File\+Manager}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_file_manager_a7e5ee084652605ba6cf1ba01922a8f33}{instance}} (QObject \texorpdfstring{$\ast$}{*}parent=nullptr)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Properties}
+\begin{DoxyCompactItemize}
+\item 
+QVariant\+List \doxymbox{\hyperlink{class_file_manager_af2a7edccce8967419a7ab95d39099fdf}{files}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_file_manager_a95640a056f0016b39f1fd1ecb3d835e8}{File\+Manager}} (QObject \texorpdfstring{$\ast$}{*}parent=nullptr)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_network_manager}{Network\+Manager}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_file_manager_a63e108c6c769a10e1ee7960ec6fe9bda}{m\+\_\+network\+Manager}} = nullptr
+\item 
+QString \doxymbox{\hyperlink{class_file_manager_ab7a611c7cc9593874efee1281bbdb466}{m\+\_\+work\+Dir}}
+\item 
+QVariant\+List \doxymbox{\hyperlink{class_file_manager_a1ad5be5057ba1fdfc2aae5b1336519b3}{m\+\_\+local\+Files}}
+\item 
+QHash$<$ int, QFile \texorpdfstring{$\ast$}{*} $>$ \doxymbox{\hyperlink{class_file_manager_a26a866591e0c7aee252f1a2946c991cd}{m\+\_\+open\+Files}}
+\item 
+QVariant\+List \doxymbox{\hyperlink{class_file_manager_a213ef889371a4ca072dcca3a33cd47fa}{m\+\_\+files}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static \doxymbox{\hyperlink{class_file_manager}{File\+Manager}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_file_manager_a0db4b217b8aa4a66440fcc0484e7e1d9}{m\+\_\+instance}} = nullptr
+\end{DoxyCompactItemize}
+
+
+\label{doc-constructors}
+\Hypertarget{class_file_manager_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_file_manager_a95640a056f0016b39f1fd1ecb3d835e8}\index{FileManager@{FileManager}!FileManager@{FileManager}}
+\index{FileManager@{FileManager}!FileManager@{FileManager}}
+\doxysubsubsection{\texorpdfstring{FileManager()}{FileManager()}}
+{\footnotesize\ttfamily \label{class_file_manager_a95640a056f0016b39f1fd1ecb3d835e8} 
+File\+Manager::\+\+File\+Manager (\begin{DoxyParamCaption}\item[{QObject \texorpdfstring{$\ast$}{*}}]{parent}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}, {\ttfamily [private]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_file_manager_a95640a056f0016b39f1fd1ecb3d835e8_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{doc-func-members}
+\Hypertarget{class_file_manager_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_file_manager_ab8eb9bda8c81543d6ad3cf4d39ef1a85}\index{FileManager@{FileManager}!files@{files}}
+\index{files@{files}!FileManager@{FileManager}}
+\doxysubsubsection{\texorpdfstring{files()}{files()}}
+{\footnotesize\ttfamily \label{class_file_manager_ab8eb9bda8c81543d6ad3cf4d39ef1a85} 
+QVariant\+List File\+Manager::\+files (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_file_manager_a432a48fe77b77b4a8856b3c1f4dda700}\index{FileManager@{FileManager}!filesChanged@{filesChanged}}
+\index{filesChanged@{filesChanged}!FileManager@{FileManager}}
+\doxysubsubsection{\texorpdfstring{filesChanged}{filesChanged}}
+{\footnotesize\ttfamily \label{class_file_manager_a432a48fe77b77b4a8856b3c1f4dda700} 
+void File\+Manager::\+files\+Changed (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_file_manager_a432a48fe77b77b4a8856b3c1f4dda700_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_file_manager_aebf0b6b8e4f8b508d6dd9e7f163c287b}\index{FileManager@{FileManager}!formatSize@{formatSize}}
+\index{formatSize@{formatSize}!FileManager@{FileManager}}
+\doxysubsubsection{\texorpdfstring{formatSize()}{formatSize()}}
+{\footnotesize\ttfamily \label{class_file_manager_aebf0b6b8e4f8b508d6dd9e7f163c287b} 
+QString File\+Manager::\+format\+Size (\begin{DoxyParamCaption}\item[{qint64}]{bytes}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_file_manager_aebf0b6b8e4f8b508d6dd9e7f163c287b_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_file_manager_a7f3a37e42b04416171b7c2bcb737e465}\index{FileManager@{FileManager}!indexFolder@{indexFolder}}
+\index{indexFolder@{indexFolder}!FileManager@{FileManager}}
+\doxysubsubsection{\texorpdfstring{indexFolder()}{indexFolder()}}
+{\footnotesize\ttfamily \label{class_file_manager_a7f3a37e42b04416171b7c2bcb737e465} 
+void File\+Manager::\+index\+Folder (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_file_manager_a7f3a37e42b04416171b7c2bcb737e465_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_file_manager_a7f3a37e42b04416171b7c2bcb737e465_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_file_manager_a7e5ee084652605ba6cf1ba01922a8f33}\index{FileManager@{FileManager}!instance@{instance}}
+\index{instance@{instance}!FileManager@{FileManager}}
+\doxysubsubsection{\texorpdfstring{instance()}{instance()}}
+{\footnotesize\ttfamily \label{class_file_manager_a7e5ee084652605ba6cf1ba01922a8f33} 
+\doxymbox{\hyperlink{class_file_manager}{File\+Manager}} \texorpdfstring{$\ast$}{*} File\+Manager::\+instance (\begin{DoxyParamCaption}\item[{QObject \texorpdfstring{$\ast$}{*}}]{parent}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_file_manager_a7e5ee084652605ba6cf1ba01922a8f33_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_file_manager_a7e5ee084652605ba6cf1ba01922a8f33_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_file_manager_ae12d129d96fc27d6b89d6b63e4cfecbf}\index{FileManager@{FileManager}!loadFilesFromDatabase@{loadFilesFromDatabase}}
+\index{loadFilesFromDatabase@{loadFilesFromDatabase}!FileManager@{FileManager}}
+\doxysubsubsection{\texorpdfstring{loadFilesFromDatabase()}{loadFilesFromDatabase()}}
+{\footnotesize\ttfamily \label{class_file_manager_ae12d129d96fc27d6b89d6b63e4cfecbf} 
+void File\+Manager::\+load\+Files\+From\+Database (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_file_manager_ae12d129d96fc27d6b89d6b63e4cfecbf_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_file_manager_ae12d129d96fc27d6b89d6b63e4cfecbf_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_file_manager_ac8e745e07f07275eaa9488bd02578440}\index{FileManager@{FileManager}!localFiles@{localFiles}}
+\index{localFiles@{localFiles}!FileManager@{FileManager}}
+\doxysubsubsection{\texorpdfstring{localFiles()}{localFiles()}}
+{\footnotesize\ttfamily \label{class_file_manager_ac8e745e07f07275eaa9488bd02578440} 
+QVariant\+List File\+Manager::\+local\+Files (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_file_manager_ad6f0ee506cf67d59784ad6a73a67074a}\index{FileManager@{FileManager}!localFilesChanged@{localFilesChanged}}
+\index{localFilesChanged@{localFilesChanged}!FileManager@{FileManager}}
+\doxysubsubsection{\texorpdfstring{localFilesChanged}{localFilesChanged}}
+{\footnotesize\ttfamily \label{class_file_manager_ad6f0ee506cf67d59784ad6a73a67074a} 
+void File\+Manager::\+local\+Files\+Changed (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+\Hypertarget{class_file_manager_a90a088f640a1eeffbc906a61201944b6}\index{FileManager@{FileManager}!parseSizeStringToBytes@{parseSizeStringToBytes}}
+\index{parseSizeStringToBytes@{parseSizeStringToBytes}!FileManager@{FileManager}}
+\doxysubsubsection{\texorpdfstring{parseSizeStringToBytes()}{parseSizeStringToBytes()}}
+{\footnotesize\ttfamily \label{class_file_manager_a90a088f640a1eeffbc906a61201944b6} 
+qint64 File\+Manager::\+parse\+Size\+String\+To\+Bytes (\begin{DoxyParamCaption}\item[{const QString \&}]{size\+Str}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_file_manager_a90a088f640a1eeffbc906a61201944b6_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_file_manager_aad1a3994d756b60cf8b64346fe3c093f}\index{FileManager@{FileManager}!removeFile@{removeFile}}
+\index{removeFile@{removeFile}!FileManager@{FileManager}}
+\doxysubsubsection{\texorpdfstring{removeFile()}{removeFile()}}
+{\footnotesize\ttfamily \label{class_file_manager_aad1a3994d756b60cf8b64346fe3c093f} 
+void File\+Manager::\+remove\+File (\begin{DoxyParamCaption}\item[{int}]{index}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_file_manager_aad1a3994d756b60cf8b64346fe3c093f_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_file_manager_ada7cdf833b819111f2805d058fb8c5dc}\index{FileManager@{FileManager}!setNetworkManager@{setNetworkManager}}
+\index{setNetworkManager@{setNetworkManager}!FileManager@{FileManager}}
+\doxysubsubsection{\texorpdfstring{setNetworkManager()}{setNetworkManager()}}
+{\footnotesize\ttfamily \label{class_file_manager_ada7cdf833b819111f2805d058fb8c5dc} 
+void File\+Manager::\+set\+Network\+Manager (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_network_manager}{Network\+Manager}} \texorpdfstring{$\ast$}{*}}]{nm}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=316pt]{class_file_manager_ada7cdf833b819111f2805d058fb8c5dc_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_file_manager_a26b5147bb7fc638fa3bee1f6b326c423}\index{FileManager@{FileManager}!setWorkDir@{setWorkDir}}
+\index{setWorkDir@{setWorkDir}!FileManager@{FileManager}}
+\doxysubsubsection{\texorpdfstring{setWorkDir()}{setWorkDir()}}
+{\footnotesize\ttfamily \label{class_file_manager_a26b5147bb7fc638fa3bee1f6b326c423} 
+void File\+Manager::\+set\+Work\+Dir (\begin{DoxyParamCaption}\item[{const QString \&}]{path}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_file_manager_a26b5147bb7fc638fa3bee1f6b326c423_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_file_manager_a14ddcc6d8359ba0dd4e1e88279d1bfc8}\index{FileManager@{FileManager}!startTrackFile@{startTrackFile}}
+\index{startTrackFile@{startTrackFile}!FileManager@{FileManager}}
+\doxysubsubsection{\texorpdfstring{startTrackFile()}{startTrackFile()}}
+{\footnotesize\ttfamily \label{class_file_manager_a14ddcc6d8359ba0dd4e1e88279d1bfc8} 
+void File\+Manager::\+start\+Track\+File (\begin{DoxyParamCaption}\item[{int}]{file\+ID}{, }\item[{const QString \&}]{filename}{, }\item[{qint64}]{size}{, }\item[{bool}]{status}{ = {\ttfamily true}}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_file_manager_a14ddcc6d8359ba0dd4e1e88279d1bfc8_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_file_manager_a14ddcc6d8359ba0dd4e1e88279d1bfc8_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_file_manager_a9fe782288397e350a6390548d290dd53}\index{FileManager@{FileManager}!updateDownloadProgress@{updateDownloadProgress}}
+\index{updateDownloadProgress@{updateDownloadProgress}!FileManager@{FileManager}}
+\doxysubsubsection{\texorpdfstring{updateDownloadProgress()}{updateDownloadProgress()}}
+{\footnotesize\ttfamily \label{class_file_manager_a9fe782288397e350a6390548d290dd53} 
+void File\+Manager::\+update\+Download\+Progress (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_file_manager_a9fe782288397e350a6390548d290dd53_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=301pt]{class_file_manager_a9fe782288397e350a6390548d290dd53_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_file_manager_af51100e809e8dd588acd63c53b6ead1a}\index{FileManager@{FileManager}!updateFileInList@{updateFileInList}}
+\index{updateFileInList@{updateFileInList}!FileManager@{FileManager}}
+\doxysubsubsection{\texorpdfstring{updateFileInList()}{updateFileInList()}}
+{\footnotesize\ttfamily \label{class_file_manager_af51100e809e8dd588acd63c53b6ead1a} 
+void File\+Manager::\+update\+File\+In\+List (\begin{DoxyParamCaption}\item[{const QString \&}]{file\+Name}{, }\item[{const QVariant\+Map \&}]{data}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_file_manager_af51100e809e8dd588acd63c53b6ead1a_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_file_manager_af51100e809e8dd588acd63c53b6ead1a_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_file_manager_abe9aa6767d411c9a1a37bf91399d8b01}\index{FileManager@{FileManager}!workDir@{workDir}}
+\index{workDir@{workDir}!FileManager@{FileManager}}
+\doxysubsubsection{\texorpdfstring{workDir()}{workDir()}}
+{\footnotesize\ttfamily \label{class_file_manager_abe9aa6767d411c9a1a37bf91399d8b01} 
+QString File\+Manager::\+work\+Dir (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_file_manager_a72b6891d8c68b17067074a720510ae39}\index{FileManager@{FileManager}!workDirChanged@{workDirChanged}}
+\index{workDirChanged@{workDirChanged}!FileManager@{FileManager}}
+\doxysubsubsection{\texorpdfstring{workDirChanged}{workDirChanged}}
+{\footnotesize\ttfamily \label{class_file_manager_a72b6891d8c68b17067074a720510ae39} 
+void File\+Manager::\+work\+Dir\+Changed (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_file_manager_a72b6891d8c68b17067074a720510ae39_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{doc-variable-members}
+\Hypertarget{class_file_manager_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_file_manager_a213ef889371a4ca072dcca3a33cd47fa}\index{FileManager@{FileManager}!m\_files@{m\_files}}
+\index{m\_files@{m\_files}!FileManager@{FileManager}}
+\doxysubsubsection{\texorpdfstring{m\_files}{m\_files}}
+{\footnotesize\ttfamily \label{class_file_manager_a213ef889371a4ca072dcca3a33cd47fa} 
+QVariant\+List File\+Manager::\+m\+\_\+files\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_file_manager_a0db4b217b8aa4a66440fcc0484e7e1d9}\index{FileManager@{FileManager}!m\_instance@{m\_instance}}
+\index{m\_instance@{m\_instance}!FileManager@{FileManager}}
+\doxysubsubsection{\texorpdfstring{m\_instance}{m\_instance}}
+{\footnotesize\ttfamily \label{class_file_manager_a0db4b217b8aa4a66440fcc0484e7e1d9} 
+\doxymbox{\hyperlink{class_file_manager}{File\+Manager}} \texorpdfstring{$\ast$}{*} File\+Manager::\+m\+\_\+instance = nullptr\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_file_manager_a1ad5be5057ba1fdfc2aae5b1336519b3}\index{FileManager@{FileManager}!m\_localFiles@{m\_localFiles}}
+\index{m\_localFiles@{m\_localFiles}!FileManager@{FileManager}}
+\doxysubsubsection{\texorpdfstring{m\_localFiles}{m\_localFiles}}
+{\footnotesize\ttfamily \label{class_file_manager_a1ad5be5057ba1fdfc2aae5b1336519b3} 
+QVariant\+List File\+Manager::\+m\+\_\+local\+Files\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_file_manager_a63e108c6c769a10e1ee7960ec6fe9bda}\index{FileManager@{FileManager}!m\_networkManager@{m\_networkManager}}
+\index{m\_networkManager@{m\_networkManager}!FileManager@{FileManager}}
+\doxysubsubsection{\texorpdfstring{m\_networkManager}{m\_networkManager}}
+{\footnotesize\ttfamily \label{class_file_manager_a63e108c6c769a10e1ee7960ec6fe9bda} 
+\doxymbox{\hyperlink{class_network_manager}{Network\+Manager}}\texorpdfstring{$\ast$}{*} File\+Manager::\+m\+\_\+network\+Manager = nullptr\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_file_manager_a26a866591e0c7aee252f1a2946c991cd}\index{FileManager@{FileManager}!m\_openFiles@{m\_openFiles}}
+\index{m\_openFiles@{m\_openFiles}!FileManager@{FileManager}}
+\doxysubsubsection{\texorpdfstring{m\_openFiles}{m\_openFiles}}
+{\footnotesize\ttfamily \label{class_file_manager_a26a866591e0c7aee252f1a2946c991cd} 
+QHash$<$int, QFile\texorpdfstring{$\ast$}{*}$>$ File\+Manager::\+m\+\_\+open\+Files\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_file_manager_ab7a611c7cc9593874efee1281bbdb466}\index{FileManager@{FileManager}!m\_workDir@{m\_workDir}}
+\index{m\_workDir@{m\_workDir}!FileManager@{FileManager}}
+\doxysubsubsection{\texorpdfstring{m\_workDir}{m\_workDir}}
+{\footnotesize\ttfamily \label{class_file_manager_ab7a611c7cc9593874efee1281bbdb466} 
+QString File\+Manager::\+m\+\_\+work\+Dir\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\label{doc-property-members}
+\Hypertarget{class_file_manager_doc-property-members}
+\doxysubsection{Property Documentation}
+\Hypertarget{class_file_manager_af2a7edccce8967419a7ab95d39099fdf}\index{FileManager@{FileManager}!files@{files}}
+\index{files@{files}!FileManager@{FileManager}}
+\doxysubsubsection{\texorpdfstring{files}{files}}
+{\footnotesize\ttfamily \label{class_file_manager_af2a7edccce8967419a7ab95d39099fdf} 
+QVariant\+List File\+Manager::\+files\hspace{0.3cm}{\ttfamily [read]}}
+
+
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+client/\+app/\+\+App/\+\doxymbox{\hyperlink{filemanager_8h}{filemanager.\+h}}\item 
+client/\+app/\+\+App/\+\doxymbox{\hyperlink{filemanager_8cpp}{filemanager.\+cpp}}\end{DoxyCompactItemize}

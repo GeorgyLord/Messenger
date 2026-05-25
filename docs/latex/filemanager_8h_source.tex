@@ -1,0 +1,66 @@
+\doxysection{filemanager.\+h}
+\hypertarget{filemanager_8h_source}{}\label{filemanager_8h_source}\index{client/app/App/filemanager.h@{client/app/App/filemanager.h}}
+\doxymbox{\hyperlink{filemanager_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Copyright\ 2024\ BlueBird\ Team}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#ifndef\ CLIENT\_APP\_APP\_FILEMANAGER\_H\_}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#define\ CLIENT\_APP\_APP\_FILEMANAGER\_H\_}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <QDir>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <QFile>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <QFileInfo>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <QHash>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <QObject>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <QString>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <QVariantList>}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_network_manager}{NetworkManager}};}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_file_manager_a95640a056f0016b39f1fd1ecb3d835e8}{FileManager}}\ :\ \textcolor{keyword}{public}\ QObject\ \{}
+\DoxyCodeLine{00017\ \ \ Q\_OBJECT}
+\DoxyCodeLine{00018\ \ \ Q\_PROPERTY(QVariantList\ \doxymbox{\hyperlink{class_file_manager_af2a7edccce8967419a7ab95d39099fdf}{files}}\ READ\ \doxymbox{\hyperlink{class_file_manager_af2a7edccce8967419a7ab95d39099fdf}{files}}\ NOTIFY\ \doxymbox{\hyperlink{class_file_manager_a432a48fe77b77b4a8856b3c1f4dda700}{filesChanged}})}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00021\ \ \ \textcolor{keyword}{static}\ \doxymbox{\hyperlink{class_file_manager_a95640a056f0016b39f1fd1ecb3d835e8}{FileManager}}*\ \doxymbox{\hyperlink{class_file_manager_a7e5ee084652605ba6cf1ba01922a8f33}{instance}}(QObject*\ parent\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_file_manager_ada7cdf833b819111f2805d058fb8c5dc}{setNetworkManager}}(\doxymbox{\hyperlink{class_network_manager}{NetworkManager}}*\ nm);}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \ \ QString\ \doxymbox{\hyperlink{class_file_manager_abe9aa6767d411c9a1a37bf91399d8b01}{workDir}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_file_manager_ab7a611c7cc9593874efee1281bbdb466}{m\_workDir}};\ \}}
+\DoxyCodeLine{00026\ \ \ QVariantList\ \doxymbox{\hyperlink{class_file_manager_ac8e745e07f07275eaa9488bd02578440}{localFiles}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_file_manager_a1ad5be5057ba1fdfc2aae5b1336519b3}{m\_localFiles}};\ \}}
+\DoxyCodeLine{00027\ \ \ QVariantList\ \doxymbox{\hyperlink{class_file_manager_ab8eb9bda8c81543d6ad3cf4d39ef1a85}{files}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_file_manager_a213ef889371a4ca072dcca3a33cd47fa}{m\_files}};\ \}}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_file_manager_a26b5147bb7fc638fa3bee1f6b326c423}{setWorkDir}}(\textcolor{keyword}{const}\ QString\&\ path);}
+\DoxyCodeLine{00030\ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_file_manager_a7f3a37e42b04416171b7c2bcb737e465}{indexFolder}}();}
+\DoxyCodeLine{00031\ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_file_manager_a14ddcc6d8359ba0dd4e1e88279d1bfc8}{startTrackFile}}(\textcolor{keywordtype}{int}\ fileID,\ \textcolor{keyword}{const}\ QString\&\ filename,}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ qint64\ size,\ \textcolor{keywordtype}{bool}\ status\ =\ \textcolor{keyword}{true});}
+\DoxyCodeLine{00033\ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_file_manager_aad1a3994d756b60cf8b64346fe3c093f}{removeFile}}(\textcolor{keywordtype}{int}\ index);}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_file_manager_a9fe782288397e350a6390548d290dd53}{updateDownloadProgress}}();}
+\DoxyCodeLine{00036\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_file_manager_ae12d129d96fc27d6b89d6b63e4cfecbf}{loadFilesFromDatabase}}();}
+\DoxyCodeLine{00037\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_file_manager_af51100e809e8dd588acd63c53b6ead1a}{updateFileInList}}(\textcolor{keyword}{const}\ QString\&\ fileName,\ \textcolor{keyword}{const}\ QVariantMap\&\ data);}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \ \ QString\ \doxymbox{\hyperlink{class_file_manager_aebf0b6b8e4f8b508d6dd9e7f163c287b}{formatSize}}(qint64\ bytes);}
+\DoxyCodeLine{00040\ \ \ qint64\ \doxymbox{\hyperlink{class_file_manager_a90a088f640a1eeffbc906a61201944b6}{parseSizeStringToBytes}}(\textcolor{keyword}{const}\ QString\&\ sizeStr);}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \ signals:}
+\DoxyCodeLine{00043\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_file_manager_a72b6891d8c68b17067074a720510ae39}{workDirChanged}}();}
+\DoxyCodeLine{00044\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_file_manager_ad6f0ee506cf67d59784ad6a73a67074a}{localFilesChanged}}();}
+\DoxyCodeLine{00045\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_file_manager_a432a48fe77b77b4a8856b3c1f4dda700}{filesChanged}}();}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00048\ \ \ \textcolor{keyword}{explicit}\ \doxymbox{\hyperlink{class_file_manager_a95640a056f0016b39f1fd1ecb3d835e8}{FileManager}}(QObject*\ parent\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \ \ \doxymbox{\hyperlink{class_network_manager}{NetworkManager}}*\ \doxymbox{\hyperlink{class_file_manager_a63e108c6c769a10e1ee7960ec6fe9bda}{m\_networkManager}}\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00051\ \ \ QString\ \doxymbox{\hyperlink{class_file_manager_ab7a611c7cc9593874efee1281bbdb466}{m\_workDir}};}
+\DoxyCodeLine{00052\ \ \ QVariantList\ \doxymbox{\hyperlink{class_file_manager_a1ad5be5057ba1fdfc2aae5b1336519b3}{m\_localFiles}};}
+\DoxyCodeLine{00053\ \ \ QHash<int,\ QFile*>\ \doxymbox{\hyperlink{class_file_manager_a26a866591e0c7aee252f1a2946c991cd}{m\_openFiles}};}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \ \ QVariantList\ \doxymbox{\hyperlink{class_file_manager_a213ef889371a4ca072dcca3a33cd47fa}{m\_files}};}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \ \ \textcolor{keyword}{static}\ \doxymbox{\hyperlink{class_file_manager_a95640a056f0016b39f1fd1ecb3d835e8}{FileManager}}*\ \doxymbox{\hyperlink{class_file_manager_a0db4b217b8aa4a66440fcc0484e7e1d9}{m\_instance}};}
+\DoxyCodeLine{00058\ \};}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ CLIENT\_APP\_APP\_FILEMANAGER\_H\_}}
+
+\end{DoxyCode}

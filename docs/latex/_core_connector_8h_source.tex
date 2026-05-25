@@ -1,0 +1,63 @@
+\doxysection{Core\+Connector.\+h}
+\hypertarget{_core_connector_8h_source}{}\label{_core_connector_8h_source}\index{client/app/App/CoreConnector.h@{client/app/App/CoreConnector.h}}
+\doxymbox{\hyperlink{_core_connector_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Copyright\ 2024\ BlueBird\ Team}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#ifndef\ CLIENT\_APP\_APP\_CORECONNECTOR\_H\_}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#define\ CLIENT\_APP\_APP\_CORECONNECTOR\_H\_}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <QObject>}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_network_manager}{NetworkManager}};}
+\DoxyCodeLine{00009\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_message_model}{MessageModel}};}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_core_connector_a37201f37cb6b8bace247687179712a56}{CoreConnector}}\ :\ \textcolor{keyword}{public}\ QObject\ \{}
+\DoxyCodeLine{00012\ \ \ Q\_OBJECT}
+\DoxyCodeLine{00013\ \ \ Q\_PROPERTY(\textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_core_connector_a140156f26ca019fbb7ac5abc45cf1ebc}{isConnected}}\ READ\ \doxymbox{\hyperlink{class_core_connector_a140156f26ca019fbb7ac5abc45cf1ebc}{isConnected}}\ NOTIFY\ \doxymbox{\hyperlink{class_core_connector_a1383089bc856efa95154ec2d74b6d39d}{connectionStatusChanged}})}
+\DoxyCodeLine{00014\ \ \ Q\_PROPERTY(QString\ \doxymbox{\hyperlink{class_core_connector_ab39e9f5b9557deb524880c83d521a02e}{lastError}}\ READ\ \doxymbox{\hyperlink{class_core_connector_ab39e9f5b9557deb524880c83d521a02e}{lastError}}\ NOTIFY\ \doxymbox{\hyperlink{class_core_connector_a8886dd3dea485ede363b4767f8867e5e}{errorOccurred}})}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \ public:}
+\DoxyCodeLine{00017\ \ \ explicit\ \doxymbox{\hyperlink{class_core_connector_a37201f37cb6b8bace247687179712a56}{CoreConnector}}(QObject\ *parent\ =\ \textcolor{keywordtype}{nullptr});}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_core_connector_a9b4e506900a7d057d74b731cecf99f59}{setNetworkManager}}(\doxymbox{\hyperlink{class_network_manager}{NetworkManager}}\ *nm);}
+\DoxyCodeLine{00020\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_core_connector_a6945733c9074e2ed7a7bc6f3545791ab}{setMessageModel}}(\doxymbox{\hyperlink{class_message_model}{MessageModel}}\ *mm);}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_core_connector_ac19ca23a2242b85ee2bf5129412b6cb2}{login}}(const\ QString\ \&username,\ const\ QString\ \&password);}
+\DoxyCodeLine{00023\ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_core_connector_ab7a07128ff05c764d93b65d96e477b78}{logout}}();}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_core_connector_ae05a36fc1c369e0c8bdd80451c66c5cb}{isLoggedIn}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_core_connector_a7f31b423f296e2c3733d0b9842c0603b}{m\_isLoggedIn}};}
+\DoxyCodeLine{00027\ \ \ \}}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_core_connector_a63ca22bd78a0390faeea7282774c97ab}{isConnected}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_core_connector_ac158239d940da8babc3745a6a8d10f39}{m\_isConnected}};}
+\DoxyCodeLine{00031\ \ \ \}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \ \ QString\ \doxymbox{\hyperlink{class_core_connector_af76f2981fb07f7da4bb44d77a62f49bb}{lastError}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_core_connector_a4a3f0805ef51d291c2a3da269db5e7c3}{m\_lastError}};}
+\DoxyCodeLine{00035\ \ \ \}}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00038\ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_core_connector_ac158239d940da8babc3745a6a8d10f39}{m\_isConnected}};}
+\DoxyCodeLine{00039\ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_core_connector_a7f31b423f296e2c3733d0b9842c0603b}{m\_isLoggedIn}};}
+\DoxyCodeLine{00040\ \ \ QString\ \doxymbox{\hyperlink{class_core_connector_a4a3f0805ef51d291c2a3da269db5e7c3}{m\_lastError}};}
+\DoxyCodeLine{00041\ \ \ QString\ \doxymbox{\hyperlink{class_core_connector_a7b8edd84dfa6f74a133dbb164e0f5cbb}{m\_currentUser}};}
+\DoxyCodeLine{00042\ \ \ \doxymbox{\hyperlink{class_network_manager}{NetworkManager}}\ *\doxymbox{\hyperlink{class_core_connector_a77d44eae5913768d7f55c83b51fa33d4}{m\_networkManager}}\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00043\ \ \ \doxymbox{\hyperlink{class_message_model}{MessageModel}}\ *\doxymbox{\hyperlink{class_core_connector_a5af99fc880b97fdba23cd20dc7db8c90}{m\_messageModel}}\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00044\ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_core_connector_a335919a29a49e54ef98d5c5f1691085a}{m\_currentUserID}};}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \ \textcolor{keyword}{private}\ slots:}
+\DoxyCodeLine{00047\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_core_connector_adef085e660380bfdc2d419fed4f33a05}{onLoginResponse}}(\textcolor{keywordtype}{int}\ userID,\ \textcolor{keyword}{const}\ QString\ \&message);}
+\DoxyCodeLine{00048\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_core_connector_af49cea23fe73efa2b5bb6b793ab49908}{onMessageReceived}}(\textcolor{keyword}{const}\ QString\ \&sender,\ \textcolor{keyword}{const}\ QString\ \&text);}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \ signals:}
+\DoxyCodeLine{00051\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_core_connector_a56570c3639bcf8a9e5d2173e8c521755}{loginSuccess}}();}
+\DoxyCodeLine{00052\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_core_connector_a0c06180ac20794055c624f5a5dbcd576}{loginFailed}}(\textcolor{keyword}{const}\ QString\ \&error);}
+\DoxyCodeLine{00053\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_core_connector_a1383089bc856efa95154ec2d74b6d39d}{connectionStatusChanged}}();}
+\DoxyCodeLine{00054\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_core_connector_a8886dd3dea485ede363b4767f8867e5e}{errorOccurred}}(\textcolor{keyword}{const}\ QString\ \&error);}
+\DoxyCodeLine{00055\ \};}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ CLIENT\_APP\_APP\_CORECONNECTOR\_H\_}}
+
+\end{DoxyCode}

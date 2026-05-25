@@ -1,0 +1,47 @@
+\doxysection{sessionmanager.\+h}
+\hypertarget{sessionmanager_8h_source}{}\label{sessionmanager_8h_source}\index{client/app/App/sessionmanager.h@{client/app/App/sessionmanager.h}}
+\doxymbox{\hyperlink{sessionmanager_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Copyright\ 2024\ BlueBird\ Team}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#ifndef\ CLIENT\_APP\_APP\_SESSIONMANAGER\_H\_}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#define\ CLIENT\_APP\_APP\_SESSIONMANAGER\_H\_}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <QObject>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <QString>}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_session_manager_af762ada8e9d046013de1e16c3d808bf6}{SessionManager}}\ :\ \textcolor{keyword}{public}\ QObject\ \{}
+\DoxyCodeLine{00010\ \ \ \ \ Q\_OBJECT}
+\DoxyCodeLine{00011\ \ \ \ \ Q\_PROPERTY(\textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_session_manager_a65a19713486a4e4eb151c97643d8481f}{userId}}\ READ\ \doxymbox{\hyperlink{class_session_manager_a65a19713486a4e4eb151c97643d8481f}{userId}}\ NOTIFY\ \doxymbox{\hyperlink{class_session_manager_adcad623a373f47e41764ebadcd9bb802}{sessionChanged}})}
+\DoxyCodeLine{00012\ \ \ \ \ Q\_PROPERTY(QString\ \doxymbox{\hyperlink{class_session_manager_ac138258ad7b288f1ad37a622203a91bf}{username}}\ READ\ \doxymbox{\hyperlink{class_session_manager_ac138258ad7b288f1ad37a622203a91bf}{username}}\ NOTIFY\ \doxymbox{\hyperlink{class_session_manager_adcad623a373f47e41764ebadcd9bb802}{sessionChanged}})}
+\DoxyCodeLine{00013\ \ \ \ \ Q\_PROPERTY(\textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_session_manager_a5055ddaa772ba77586e794e9847c513b}{isLoggedIn}}\ READ\ \doxymbox{\hyperlink{class_session_manager_a5055ddaa772ba77586e794e9847c513b}{isLoggedIn}}\ NOTIFY\ \doxymbox{\hyperlink{class_session_manager_adcad623a373f47e41764ebadcd9bb802}{sessionChanged}})}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \ public:}
+\DoxyCodeLine{00016\ \ \ \ \ static\ \doxymbox{\hyperlink{class_session_manager_af762ada8e9d046013de1e16c3d808bf6}{SessionManager}}*\ \doxymbox{\hyperlink{class_session_manager_af5afcf4eae3e0938d80bd2a7f12da529}{instance}}();}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_session_manager_a65a19713486a4e4eb151c97643d8481f}{userId}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_session_manager_a71d46acfcbe8fcbfc3dfb23d4d121753}{m\_userId}};\ \}}
+\DoxyCodeLine{00019\ \ \ \ \ QString\ \doxymbox{\hyperlink{class_session_manager_a6db96612e09b8fa25349d19abfa970f7}{username}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_session_manager_af09eb4001ce7202e95845365c78511fa}{m\_username}};\ \}}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_session_manager_a2b478923de91a2d9271b738912716e4a}{isLoggedIn}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_session_manager_ad14511b733ff6e2822cbf5821c8f4ea4}{m\_isLoggedIn}};\ \}}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_session_manager_a68ef5dc1214e66c36531a0a6b81acb82}{login}}(\textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id},\ \textcolor{keyword}{const}\ QString\ \&name);}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_session_manager_a1bcb46f58fa428cf4b117224a0a43502}{logout}}();}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \ signals:}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_session_manager_adcad623a373f47e41764ebadcd9bb802}{sessionChanged}}();}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keyword}{explicit}\ \doxymbox{\hyperlink{class_session_manager_af762ada8e9d046013de1e16c3d808bf6}{SessionManager}}(QObject\ *parent\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \ \ \ \ \doxymbox{\hyperlink{class_session_manager_a3cec21ec8e0319b44415ab6a34bfccf9}{SessionManager}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_session_manager_af762ada8e9d046013de1e16c3d808bf6}{SessionManager}}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00032\ \ \ \ \ \doxymbox{\hyperlink{class_session_manager_af762ada8e9d046013de1e16c3d808bf6}{SessionManager}}\&\ \doxymbox{\hyperlink{class_session_manager_a4cc6938b8110605e5b720a34aacceabf}{operator=}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_session_manager_af762ada8e9d046013de1e16c3d808bf6}{SessionManager}}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keyword}{static}\ \doxymbox{\hyperlink{class_session_manager_af762ada8e9d046013de1e16c3d808bf6}{SessionManager}}*\ \doxymbox{\hyperlink{class_session_manager_a1e90d5e8e026aca773415af552d9addc}{m\_instance}};}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_session_manager_a71d46acfcbe8fcbfc3dfb23d4d121753}{m\_userId}}\ =\ -\/1;}
+\DoxyCodeLine{00037\ \ \ \ \ QString\ \doxymbox{\hyperlink{class_session_manager_af09eb4001ce7202e95845365c78511fa}{m\_username}}\ =\ \textcolor{stringliteral}{"{}"{}};}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_session_manager_ad14511b733ff6e2822cbf5821c8f4ea4}{m\_isLoggedIn}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00039\ \};}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ CLIENT\_APP\_APP\_SESSIONMANAGER\_H\_}}
+
+\end{DoxyCode}

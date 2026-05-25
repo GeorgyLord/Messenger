@@ -1,0 +1,25 @@
+<map id="CoreConnector" name="CoreConnector">
+<area shape="rect" id="Node000001" title=" " alt="" coords="847,400,957,427"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="781,5,850,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="866,17,923,23,982,38,1007,50,1028,67,1042,89,1047,116,1047,316,1045,333,1039,348,1017,372,987,390,955,402,954,397,985,385,1013,368,1034,345,1040,331,1042,316,1042,116,1037,91,1024,71,1005,55,980,43,922,28,866,23"/>
+<area shape="rect" id="Node000003" href="$class_network_manager.html" title=" " alt="" coords="432,104,553,131"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="763,36,536,106,534,101,768,34"/>
+<area shape="rect" id="Node000005" href="$class_file_manager.html" title=" " alt="" coords="93,203,186,229"/>
+<area shape="poly" id="edge6_Node000005_Node000002" title=" " alt="" coords="763,29,610,59,492,77,398,88,354,96,309,109,259,128,202,157,172,180,151,204,147,200,169,176,199,152,257,124,307,104,353,91,398,83,491,72,610,53,768,27"/>
+<area shape="rect" id="Node000008" href="$class_database_manager.html" title=" " alt="" coords="638,203,766,229"/>
+<area shape="poly" id="edge12_Node000008_Node000002" title=" " alt="" coords="811,45,790,111,774,147,752,180,725,204,722,200,748,177,769,144,785,109,807,49"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="568,121,654,131,747,146,828,169,858,184,879,201,887,217,893,240,901,297,904,401,900,398,896,298,888,241,882,219,875,204,855,188,826,174,746,151,653,136,568,127"/>
+<area shape="poly" id="edge7_Node000005_Node000003" title=" " alt="" coords="415,125,307,138,258,147,224,157,211,168,198,181,163,204,159,200,195,177,207,164,221,152,257,141,307,133,419,122"/>
+<area shape="rect" id="Node000006" href="$class_message_model.html" title=" " alt="" coords="502,301,611,328"/>
+<area shape="poly" id="edge15_Node000006_Node000003" title=" " alt="" coords="493,144,497,186,507,228,526,269,549,302,544,300,522,271,501,230,492,187,491,148"/>
+<area shape="poly" id="edge13_Node000008_Node000003" title=" " alt="" coords="534,135,677,202,672,203,533,140"/>
+<area shape="rect" id="Node000004" href="$struct_sending_mess_file.html" title=" " alt="" coords="5,5,127,32"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="137,33,438,101,435,105,137,39"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="200,210,274,199,312,190,349,176,364,165,380,152,443,130,439,133,382,157,367,169,351,181,314,195,275,204,202,214"/>
+<area shape="poly" id="edge8_Node000005_Node000005" title=" " alt="" coords="201,206,212,216,204,225,187,228,185,223,202,220,207,216,201,211"/>
+<area shape="poly" id="edge9_Node000001_Node000006" title=" " alt="" coords="616,330,770,373,858,400,853,399,769,379,615,335"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="308,203,445,229"/>
+<area shape="poly" id="edge10_Node000006_Node000007" title=" " alt="" coords="408,235,475,275,527,301,522,301,473,280,407,241"/>
+<area shape="poly" id="edge11_Node000006_Node000008" title=" " alt="" coords="673,237,577,303,575,298,668,239"/>
+<area shape="poly" id="edge14_Node000008_Node000008" title=" " alt="" coords="782,207,792,216,784,224,767,228,766,222,782,220,787,216,780,212"/>
+</map>

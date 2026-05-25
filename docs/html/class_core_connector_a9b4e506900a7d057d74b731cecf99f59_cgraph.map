@@ -1,0 +1,11 @@
+<map id="CoreConnector::setNetworkManager" name="CoreConnector::setNetworkManager">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,23,190,65"/>
+<area shape="rect" id="Node000002" href="$class_network_manager.html#a292d19007c633d266ff3b13c5db852bc" title=" " alt="" coords="241,5,456,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="190,32,228,30,223,32,191,37"/>
+<area shape="rect" id="Node000003" href="$class_core_connector.html#adef085e660380bfdc2d419fed4f33a05" title=" " alt="" coords="238,56,459,83"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="190,51,225,56,219,57,190,56"/>
+<area shape="rect" id="Node000004" href="$class_core_connector.html#a1383089bc856efa95154ec2d74b6d39d" title=" " alt="" coords="514,19,695,61"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="459,54,502,52,496,52,460,59"/>
+<area shape="rect" id="Node000005" href="$class_core_connector.html#a56570c3639bcf8a9e5d2173e8c521755" title=" " alt="" coords="507,85,702,112"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="460,79,494,86,489,86,459,85"/>
+</map>

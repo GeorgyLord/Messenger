@@ -1,0 +1,20 @@
+var searchData=
+[
+  ['readingfile_0',['ReadingFile',['../class_network_manager.html#a50a214feb7f0228a9b2d435245d252d2ad162d234cb5a1af9e3558a736f740277',1,'NetworkManager']]],
+  ['readingfileid_1',['readingFileId',['../class_network_manager.html#a4aa1c6e9bc25eb042e3db8a06f0318d9',1,'NetworkManager']]],
+  ['readingfilestate_2',['ReadingFileState',['../class_network_manager.html#a50a214feb7f0228a9b2d435245d252d2',1,'NetworkManager']]],
+  ['readingfilestate_3',['readingFileState',['../class_network_manager.html#ad2ade699c9b3f78bf0e9c5eba17f41cb',1,'NetworkManager']]],
+  ['readingstoped_4',['ReadingStoped',['../class_network_manager.html#a50a214feb7f0228a9b2d435245d252d2af1b35e59ce5a2fcd2a41b0c3dcbafe8d',1,'NetworkManager']]],
+  ['readyforreading_5',['ReadyForReading',['../class_network_manager.html#a50a214feb7f0228a9b2d435245d252d2a26fcf8bb6cf49a1a03f3799b3e735279',1,'NetworkManager']]],
+  ['receivedfileinfo_6',['receivedFileInfo',['../class_network_manager.html#a5e7f5ed94838a1f641d980d7265fba20',1,'NetworkManager']]],
+  ['recipient_7',['recipient',['../struct_d_b_message.html#afaa6d71298331825023888b4cd253796',1,'DBMessage::recipient'],['../struct_message.html#ac70fc43526604cb84c825abaeb233759',1,'Message::recipient']]],
+  ['registerresponse_8',['RegisterResponse',['../struct_register_response.html',1,'RegisterResponse'],['../struct_register_response.html#a97b405db9bae833326790549bc2d9633',1,'RegisterResponse::RegisterResponse()']]],
+  ['registerresponse_9',['registerResponse',['../class_network_manager.html#ad39831299baaec24c62b17534df3e127',1,'NetworkManager']]],
+  ['removefile_10',['removeFile',['../class_file_manager.html#aad1a3994d756b60cf8b64346fe3c093f',1,'FileManager']]],
+  ['response_11',['Response',['../struct_response.html',1,'Response'],['../struct_response.html#a252624122c9ac4691d7299c387288a31',1,'Response::Response()']]],
+  ['responses_2eh_12',['responses.h',['../responses_8h.html',1,'']]],
+  ['responsewaitingtimer_13',['responseWaitingTimer',['../class_network_manager.html#a89c575c98453e54663491297f206e68d',1,'NetworkManager']]],
+  ['rolenames_14',['roleNames',['../class_message_model.html#a84949cc353b5c4c813b51ab3575245b5',1,'MessageModel']]],
+  ['roles_15',['Roles',['../class_message_model.html#aee1c5dbf0ac8afd213e5d0c715111e9a',1,'MessageModel']]],
+  ['rowcount_16',['rowCount',['../class_message_model.html#aecc76740f3d54c882e55a1e493f78bee',1,'MessageModel']]]
+];

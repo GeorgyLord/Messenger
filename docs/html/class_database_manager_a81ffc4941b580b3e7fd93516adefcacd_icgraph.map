@@ -1,0 +1,11 @@
+<map id="DatabaseManager::getChatIdByUsernames" name="DatabaseManager::getChatIdByUsernames">
+<area shape="rect" id="Node000001" title=" " alt="" coords="827,27,1009,69"/>
+<area shape="rect" id="Node000002" href="$class_network_manager.html#adfc68ead51e08b307bfbec9fd8a11acc" title=" " alt="" coords="566,27,779,69"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="809,48,780,51,780,45,814,48"/>
+<area shape="rect" id="Node000003" href="$class_network_manager.html#a6dcc4ee84d1509710bc52bb5871a808e" title=" " alt="" coords="281,5,518,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="548,35,519,34,519,29,553,35"/>
+<area shape="rect" id="Node000005" href="$class_network_manager.html#ae981c3c3a22f169237c670fe350d5864" title=" " alt="" coords="311,56,488,99"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="553,61,489,70,488,65,548,61"/>
+<area shape="rect" id="Node000004" href="$class_network_manager.html#a25e5a69c0dba31cc028050c2b6eea855" title=" " alt="" coords="5,5,233,32"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="262,19,233,21,233,16,268,18"/>
+</map>

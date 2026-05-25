@@ -1,0 +1,28 @@
+var class_file_manager =
+[
+    [ "FileManager", "class_file_manager.html#a95640a056f0016b39f1fd1ecb3d835e8", null ],
+    [ "files", "class_file_manager.html#ab8eb9bda8c81543d6ad3cf4d39ef1a85", null ],
+    [ "filesChanged", "class_file_manager.html#a432a48fe77b77b4a8856b3c1f4dda700", null ],
+    [ "formatSize", "class_file_manager.html#aebf0b6b8e4f8b508d6dd9e7f163c287b", null ],
+    [ "indexFolder", "class_file_manager.html#a7f3a37e42b04416171b7c2bcb737e465", null ],
+    [ "instance", "class_file_manager.html#a7e5ee084652605ba6cf1ba01922a8f33", null ],
+    [ "loadFilesFromDatabase", "class_file_manager.html#ae12d129d96fc27d6b89d6b63e4cfecbf", null ],
+    [ "localFiles", "class_file_manager.html#ac8e745e07f07275eaa9488bd02578440", null ],
+    [ "localFilesChanged", "class_file_manager.html#ad6f0ee506cf67d59784ad6a73a67074a", null ],
+    [ "parseSizeStringToBytes", "class_file_manager.html#a90a088f640a1eeffbc906a61201944b6", null ],
+    [ "removeFile", "class_file_manager.html#aad1a3994d756b60cf8b64346fe3c093f", null ],
+    [ "setNetworkManager", "class_file_manager.html#ada7cdf833b819111f2805d058fb8c5dc", null ],
+    [ "setWorkDir", "class_file_manager.html#a26b5147bb7fc638fa3bee1f6b326c423", null ],
+    [ "startTrackFile", "class_file_manager.html#a14ddcc6d8359ba0dd4e1e88279d1bfc8", null ],
+    [ "updateDownloadProgress", "class_file_manager.html#a9fe782288397e350a6390548d290dd53", null ],
+    [ "updateFileInList", "class_file_manager.html#af51100e809e8dd588acd63c53b6ead1a", null ],
+    [ "workDir", "class_file_manager.html#abe9aa6767d411c9a1a37bf91399d8b01", null ],
+    [ "workDirChanged", "class_file_manager.html#a72b6891d8c68b17067074a720510ae39", null ],
+    [ "m_files", "class_file_manager.html#a213ef889371a4ca072dcca3a33cd47fa", null ],
+    [ "m_instance", "class_file_manager.html#a0db4b217b8aa4a66440fcc0484e7e1d9", null ],
+    [ "m_localFiles", "class_file_manager.html#a1ad5be5057ba1fdfc2aae5b1336519b3", null ],
+    [ "m_networkManager", "class_file_manager.html#a63e108c6c769a10e1ee7960ec6fe9bda", null ],
+    [ "m_openFiles", "class_file_manager.html#a26a866591e0c7aee252f1a2946c991cd", null ],
+    [ "m_workDir", "class_file_manager.html#ab7a611c7cc9593874efee1281bbdb466", null ],
+    [ "files", "class_file_manager.html#af2a7edccce8967419a7ab95d39099fdf", null ]
+];

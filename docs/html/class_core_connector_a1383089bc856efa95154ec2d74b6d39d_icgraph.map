@@ -1,0 +1,11 @@
+<map id="CoreConnector::connectionStatusChanged" name="CoreConnector::connectionStatusChanged">
+<area shape="rect" id="Node000001" title=" " alt="" coords="604,23,785,65"/>
+<area shape="rect" id="Node000002" href="$class_core_connector.html#ab7a07128ff05c764d93b65d96e477b78" title=" " alt="" coords="370,5,522,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="587,33,522,29,522,24,592,33"/>
+<area shape="rect" id="Node000003" href="$class_core_connector.html#adef085e660380bfdc2d419fed4f33a05" title=" " alt="" coords="335,56,556,83"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="591,55,557,61,557,55,586,55"/>
+<area shape="rect" id="Node000004" href="$class_core_connector.html#a9b4e506900a7d057d74b731cecf99f59" title=" " alt="" coords="103,48,287,91"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="317,69,288,72,287,67,322,69"/>
+<area shape="rect" id="Node000005" href="$main_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,56,55,83"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="85,70,55,72,55,67,90,68"/>
+</map>

@@ -1,0 +1,13 @@
+<map id="FileManager::startTrackFile" name="FileManager::startTrackFile">
+<area shape="rect" id="Node000001" title=" " alt="" coords="827,64,1008,91"/>
+<area shape="rect" id="Node000002" href="$class_network_manager.html#adfc68ead51e08b307bfbec9fd8a11acc" title=" " alt="" coords="566,27,779,69"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="809,65,780,63,780,58,814,65"/>
+<area shape="rect" id="Node000006" href="$class_network_manager.html#a3e19d0354ffcb4781e8cefb6959fe385" title=" " alt="" coords="568,93,777,120"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="814,90,778,97,778,91,809,90"/>
+<area shape="rect" id="Node000003" href="$class_network_manager.html#a6dcc4ee84d1509710bc52bb5871a808e" title=" " alt="" coords="281,5,518,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="548,35,519,34,518,29,553,35"/>
+<area shape="rect" id="Node000005" href="$class_network_manager.html#ae981c3c3a22f169237c670fe350d5864" title=" " alt="" coords="311,56,488,99"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="553,61,489,70,488,65,548,61"/>
+<area shape="rect" id="Node000004" href="$class_network_manager.html#a25e5a69c0dba31cc028050c2b6eea855" title=" " alt="" coords="5,5,233,32"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="263,19,233,21,233,16,268,18"/>
+</map>

@@ -1,0 +1,12 @@
+<map id="PacketParser::parseReceivedCommand" name="PacketParser::parseReceivedCommand">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,27,201,69"/>
+<area shape="rect" id="Node000002" href="$class_packet_parser.html#afe4d7710fd80eff12218d1f4c4df6e5f" title=" " alt="" coords="249,5,465,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="201,34,236,32,231,34,202,39"/>
+<area shape="rect" id="Node000005" href="$class_packet_parser.html#a17e73d140e1143d9abdae487261656c2" title=" " alt="" coords="259,56,454,99"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="201,57,246,64,241,64,201,62"/>
+<area shape="rect" id="Node000003" href="$class_session_manager.html#af5afcf4eae3e0938d80bd2a7f12da529" title=" " alt="" coords="513,35,688,61"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="465,29,500,36,494,36,465,34"/>
+<area shape="rect" id="Node000004" href="$class_session_manager.html#af762ada8e9d046013de1e16c3d808bf6" title=" " alt="" coords="736,35,960,61"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="689,45,723,48,718,48,689,51"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="455,63,495,61,500,60,455,68"/>
+</map>

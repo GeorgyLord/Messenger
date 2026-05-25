@@ -1,0 +1,23 @@
+<map id="NetworkManager::sendFile" name="NetworkManager::sendFile">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,63,183,89"/>
+<area shape="rect" id="Node000002" href="$class_network_manager.html#a018162f207269f3284c7923c38ac388a" title=" " alt="" coords="231,12,434,39"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="159,60,254,41,249,44,161,65"/>
+<area shape="rect" id="Node000003" href="$class_network_manager.html#a8674ed1f076dc11a900fb453bef490fc" title=" " alt="" coords="239,137,426,180"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="135,87,256,130,252,133,134,92"/>
+<area shape="rect" id="Node000004" href="$class_network_manager.html#ad785955166434413ee2011b4b52c8aa6" title=" " alt="" coords="496,68,690,95"/>
+<area shape="poly" id="edge11_Node000001_Node000004" title=" " alt="" coords="183,74,481,78,479,83,183,80"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="287,135,285,127,293,118,309,113,332,111,358,113,375,122,369,122,357,118,332,116,310,118,296,123,291,129,292,138"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="406,134,528,100,533,99,408,139"/>
+<area shape="rect" id="Node000008" href="$class_network_manager.html#a5735e4378b9becd9519aa11ac079a611" title=" " alt="" coords="494,143,693,169"/>
+<area shape="poly" id="edge8_Node000003_Node000008" title=" " alt="" coords="426,155,481,157,475,157,426,160"/>
+<area shape="rect" id="Node000010" href="$class_network_manager.html#a44da41699aec4e46573f18894a7fd454" title=" " alt="" coords="482,193,704,220"/>
+<area shape="poly" id="edge10_Node000003_Node000010" title=" " alt="" coords="426,173,504,190,499,190,426,179"/>
+<area shape="rect" id="Node000005" href="$class_database_manager.html#a4bf189ab951f386629341dc3f6935934" title=" " alt="" coords="758,13,942,40"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="659,65,772,43,767,44,660,70"/>
+<area shape="rect" id="Node000007" href="$class_database_manager.html#adf02db0bc26c0ec2216a68c919337771" title=" " alt="" coords="752,64,948,107"/>
+<area shape="poly" id="edge7_Node000004_Node000007" title=" " alt="" coords="691,80,739,83,734,84,691,86"/>
+<area shape="rect" id="Node000006" href="$class_database_manager.html#aebfb8cc7427256623ccbe059b30b6450" title=" " alt="" coords="996,5,1187,48"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="942,24,983,26,977,27,943,29"/>
+<area shape="rect" id="Node000009" href="$class_network_manager.html#aede5d84a9b617babbae764ad03040144" title=" " alt="" coords="759,143,941,169"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="693,153,747,156,741,156,694,159"/>
+</map>

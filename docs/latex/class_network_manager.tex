@@ -1,0 +1,1726 @@
+\doxysection{Network\+Manager Class Reference}
+\hypertarget{class_network_manager}{}\label{class_network_manager}\index{NetworkManager@{NetworkManager}}
+
+
+{\ttfamily \+\#include $<$networkmanager.\+h$>$}
+
+
+
+Inheritance diagram for Network\+Manager:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=170pt]{class_network_manager__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Network\+Manager:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=304pt]{class_network_manager__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+enum \doxymbox{\hyperlink{class_network_manager_a7cd16668b1f9457857bee0f88ab4750c}{connection\+State}} \{ \newline
+\doxymbox{\hyperlink{class_network_manager_a7cd16668b1f9457857bee0f88ab4750cac5b627074ae7d32823ab34e4c9fa6e03}{Connecting}}
+, \doxymbox{\hyperlink{class_network_manager_a7cd16668b1f9457857bee0f88ab4750ca34f4b7e480c572569db83eb81377a352}{Connected}}
+, \doxymbox{\hyperlink{class_network_manager_a7cd16668b1f9457857bee0f88ab4750ca71dfbf9688faceed1d3de79d61e822e3}{Disconnecting}}
+, \doxymbox{\hyperlink{class_network_manager_a7cd16668b1f9457857bee0f88ab4750caf7f705bdd8a8791e4c344543df0de273}{Disconnected}}
+, \newline
+\doxymbox{\hyperlink{class_network_manager_a7cd16668b1f9457857bee0f88ab4750ca47072e55e703af96a0eff2b23cdc4278}{Error}}
+ \}
+\item 
+enum \doxymbox{\hyperlink{class_network_manager_a50a214feb7f0228a9b2d435245d252d2}{Reading\+File\+State}} \{ \doxymbox{\hyperlink{class_network_manager_a50a214feb7f0228a9b2d435245d252d2a2a29d1a86c30bbf024f815cad447df50}{Not\+File}}
+, \doxymbox{\hyperlink{class_network_manager_a50a214feb7f0228a9b2d435245d252d2a26fcf8bb6cf49a1a03f3799b3e735279}{Ready\+For\+Reading}}
+, \doxymbox{\hyperlink{class_network_manager_a50a214feb7f0228a9b2d435245d252d2ad162d234cb5a1af9e3558a736f740277}{Reading\+File}}
+, \doxymbox{\hyperlink{class_network_manager_a50a214feb7f0228a9b2d435245d252d2af1b35e59ce5a2fcd2a41b0c3dcbafe8d}{Reading\+Stoped}}
+ \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Signals}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{class_network_manager_a292d19007c633d266ff3b13c5db852bc}{login\+Response}} (int user\+ID, const QString \&message)
+\item 
+void \doxymbox{\hyperlink{class_network_manager_ad39831299baaec24c62b17534df3e127}{register\+Response}} (const QString \&message)
+\item 
+void \doxymbox{\hyperlink{class_network_manager_aae8d9b5e13ce1cb33d190ee90ec3e7a4}{unreg\+Response}} (int code, const QString \&message)
+\item 
+void \doxymbox{\hyperlink{class_network_manager_ac64da3e05c9cb1ff1f17cb77b7a6c6d9}{exit\+Response}} (int code, const QString \&message)
+\item 
+void \doxymbox{\hyperlink{class_network_manager_a786deb4901ac0967248e69748b1003cb}{status\+User\+Response}} (int code, const QString \&message, int user\+ID)
+\item 
+void \doxymbox{\hyperlink{class_network_manager_ab707a8344a4056a02d482637edb4db6b}{status\+Mess\+Response}} (int code, const QString \&message, int mess\+ID)
+\item 
+void \doxymbox{\hyperlink{class_network_manager_ad4b8458def6ec4891b5bf192bbe66694}{file\+Share\+Response}} (int code, const QString \&message, int file\+ID)
+\item 
+void \doxymbox{\hyperlink{class_network_manager_adbccf993df6a1e950a3adae13b6a90f0}{file\+Del\+Response}} (int code, const QString \&message, int file\+ID)
+\item 
+void \doxymbox{\hyperlink{class_network_manager_aa00efcb18e078079ffc0a531aa8f1f99}{history\+Response}} (int code, const QString \&message, const QList$<$ \doxymbox{\hyperlink{struct_message}{Message}} $>$ \&messages)
+\item 
+void \doxymbox{\hyperlink{class_network_manager_abddf912be79468af6fdac94e4b9241dd}{error\+Response}} (int code, const QString \&message)
+\item 
+void \doxymbox{\hyperlink{class_network_manager_a5e7f5ed94838a1f641d980d7265fba20}{received\+File\+Info}} (int messid, const QString \&sender\+Name, int user\+Id, const QString \&text, const QString \&file\+Name, qint64 file\+Size)
+\item 
+void \doxymbox{\hyperlink{class_network_manager_a724a6926da4bcd957ba6d43971ddc645}{file\+Loaded}} (const QString \&file\+Name, qint64 file\+Size)
+\item 
+void \doxymbox{\hyperlink{class_network_manager_a7c54310102d3fb1f84ef3b9effb7f50e}{find\+User\+List\+Received}} (const QVariant\+List \&users)
+\item 
+void \doxymbox{\hyperlink{class_network_manager_ad177da7489ca38b94c612752b44de32d}{waiting\+Response\+Timeout}} ()
+\item 
+void \doxymbox{\hyperlink{class_network_manager_ae79658cccddd6bd30f5570dc47c6a6fc}{simulate\+Raw\+Response}} (const QString \&raw\+Response)
+\item 
+void \doxymbox{\hyperlink{class_network_manager_a5d0e1cda6914ec25c4043a55f258f7f6}{updata\+List\+Users}} ()
+\item 
+int \doxymbox{\hyperlink{class_network_manager_ac4f34ef39c88183ebedc0de68745df5d}{find\+User\+Id\+By\+Username}} (const QVariant\+List \&users\+List, const QString \&target\+Username)
+\item 
+void \doxymbox{\hyperlink{class_network_manager_a91dcab994e8c005f13497f651c41582d}{login\+Success}} ()
+\item 
+void \doxymbox{\hyperlink{class_network_manager_a777e9aba14cc35636cd45ecb0de92672}{connecting}} ()
+\item 
+void \doxymbox{\hyperlink{class_network_manager_aa2d7233230f2d609c31d9fd064c2f461}{connected}} ()
+\item 
+void \doxymbox{\hyperlink{class_network_manager_a4185c2a53cf3d7d1258a0198e6d9eeb2}{disconnecting}} ()
+\item 
+void \doxymbox{\hyperlink{class_network_manager_a6bf42f8865719cec4edf5b3b71ad59cb}{disconnected}} (bool server\+Went\+Down)
+\item 
+void \doxymbox{\hyperlink{class_network_manager_a018162f207269f3284c7923c38ac388a}{error\+Occured}} (const QString \&\doxymbox{\hyperlink{class_network_manager_ac6d09f1f2ea93b45de01d2f9a140b18b}{description}})
+\item 
+void \doxymbox{\hyperlink{class_network_manager_a4a847d01780a0fd6e8825f5c3e29ec4d}{state\+Changed}} (const QString \&\doxymbox{\hyperlink{class_network_manager_ad6d9990eec1489a9d3950f7af220f894}{state}})
+\item 
+void \doxymbox{\hyperlink{class_network_manager_a7f667fdd32b5dad40068ca58823bce2c}{progress}} (double procent)
+\item 
+void \doxymbox{\hyperlink{class_network_manager_a44da41699aec4e46573f18894a7fd454}{sending\+Finished}} ()
+\item 
+void \doxymbox{\hyperlink{class_network_manager_ac69da90c40daf3046058c6fdd4eaa827}{file\+Downloaded}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_network_manager_a25e5a69c0dba31cc028050c2b6eea855}{Network\+Manager}} (QObject \texorpdfstring{$\ast$}{*}parent=nullptr)
+\item 
+\doxymbox{\hyperlink{class_network_manager_a2cfe4223139cf58587a9f066b956cb23}{\texorpdfstring{$\sim$}{\string~}\+Network\+Manager}} ()
+\item 
+Q\+\_\+\+INVOKABLE void \doxymbox{\hyperlink{class_network_manager_ad1a5e9d1d2077eae1f351326a1045e52}{connect\+To\+Server}} (const QString \&host, qint32 port)
+\item 
+void \doxymbox{\hyperlink{class_network_manager_aec34fd66a60f50291c88c0b3fe901539}{disconnect\+From\+Server}} ()
+\item 
+Q\+\_\+\+INVOKABLE void \doxymbox{\hyperlink{class_network_manager_af4314ad64af92667fb7ee8da384ff83c}{send\+Register}} (const QString \&username, const QString \&password, const QString \&\doxymbox{\hyperlink{class_network_manager_ac6d09f1f2ea93b45de01d2f9a140b18b}{description}})
+\item 
+Q\+\_\+\+INVOKABLE void \doxymbox{\hyperlink{class_network_manager_a2f815193125adfb0eb520665d8a87f5c}{send\+Login}} (const QString \&username, const QString \&password)
+\item 
+Q\+\_\+\+INVOKABLE void \doxymbox{\hyperlink{class_network_manager_aaeda3da2e6f631bea4e1b755bd083958}{send\+Unreg}} ()
+\item 
+Q\+\_\+\+INVOKABLE void \doxymbox{\hyperlink{class_network_manager_a6d398ab751e46e6bcc8129e3910a8f83}{send\+Exit}} ()
+\item 
+Q\+\_\+\+INVOKABLE void \doxymbox{\hyperlink{class_network_manager_a1db335232404bc017b511dd330623a69}{send\+Find\+User}} (const QString \&username)
+\item 
+Q\+\_\+\+INVOKABLE void \doxymbox{\hyperlink{class_network_manager_a5d23bbd2047e9ce3f3cfc9fc8c40a88b}{send\+Status\+User}} (int user\+ID)
+\item 
+Q\+\_\+\+INVOKABLE void \doxymbox{\hyperlink{class_network_manager_a89247a816b38eec8e39aca01e1721153}{send\+Status\+Mess}} (int mess\+ID)
+\item 
+Q\+\_\+\+INVOKABLE void \doxymbox{\hyperlink{class_network_manager_affa0d89e784a1c8c7ae8c01a515c9182}{send\+Mess}} (int user\+ID, const QString \&text)
+\item 
+Q\+\_\+\+INVOKABLE void \doxymbox{\hyperlink{class_network_manager_a3e19d0354ffcb4781e8cefb6959fe385}{send\+Mess\+File}} (int user\+ID, const QString \&text, const QString \&path)
+\item 
+Q\+\_\+\+INVOKABLE void \doxymbox{\hyperlink{class_network_manager_a22ac3062ca5b2ec24da499f631f0b59f}{download}} (const QString \&file\+Name, const QString \&path)
+\item 
+Q\+\_\+\+INVOKABLE void \doxymbox{\hyperlink{class_network_manager_ace46b62468d3cbad729a9274ebc170b0}{stop\+Reading\+File}} ()
+\item 
+Q\+\_\+\+INVOKABLE void \doxymbox{\hyperlink{class_network_manager_aff0cc5fbf995f741f7c4661c18092c68}{continue\+Reading\+File}} ()
+\item 
+Q\+\_\+\+INVOKABLE bool \doxymbox{\hyperlink{class_network_manager_a01b9f060405d0eb695e022ee0922127f}{get\+State}} ()
+\item 
+Q\+\_\+\+INVOKABLE QString \doxymbox{\hyperlink{class_network_manager_ab634dc77e80a8ee366c4060346b23da6}{get\+Download\+Folder}} ()
+\item 
+Q\+\_\+\+INVOKABLE void \doxymbox{\hyperlink{class_network_manager_ad40c7485040c7a94c8e7f901dd50bea9}{test\+Find\+User\+Response}} ()
+\item 
+Q\+\_\+\+INVOKABLE int \doxymbox{\hyperlink{class_network_manager_a5508d2441dd4edaf31838da065f61759}{get\+Current\+User\+Id}} () const
+\item 
+Q\+\_\+\+INVOKABLE QString \doxymbox{\hyperlink{class_network_manager_ad23dc2147854d2ff19ea7e5ed2ec80f2}{get\+Current\+Username}} () const
+\item 
+void \doxymbox{\hyperlink{class_network_manager_a14904db000d0546ec889dc9238bcd995}{simulate\+Login}} (int user\+Id, const QString \&username)
+\item 
+void \doxymbox{\hyperlink{class_network_manager_accaff5b92f8416f99fa33d53ffb01deb}{simulate\+Login\+Success}} ()
+\item 
+void \doxymbox{\hyperlink{class_network_manager_ae981c3c3a22f169237c670fe350d5864}{simulate\+Incoming\+Message}} (int mess\+Id, const QString \&sender\+Name, int id\+\_\+user, const QString \&text)
+\item 
+void \doxymbox{\hyperlink{class_network_manager_a2c819d4db54d68e9fd4f85c930d2c5d1}{set\+File\+Manager}} (\doxymbox{\hyperlink{class_file_manager}{File\+Manager}} \texorpdfstring{$\ast$}{*}fm)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+QString \doxymbox{\hyperlink{class_network_manager_a041e86220cb237c78323b6c78e2e77a1}{m\+\_\+current\+Sending\+Path}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Slots}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{class_network_manager_a6dcc4ee84d1509710bc52bb5871a808e}{on\+First\+Ready\+Read}} ()
+\item 
+void \doxymbox{\hyperlink{class_network_manager_a52d0389dce4902cc6a778345a830dd10}{on\+First\+Disconnected}} ()
+\item 
+void \doxymbox{\hyperlink{class_network_manager_aad623949a41125b4153cdff369d18a60}{on\+First\+Connected}} ()
+\item 
+void \doxymbox{\hyperlink{class_network_manager_a64e70a461de0c968f4b405f70c03f8e4}{on\+First\+Error}} ()
+\item 
+void \doxymbox{\hyperlink{class_network_manager_a5a4b41a36a8ded906fad512ae269a9f8}{on\+Second\+Ready\+Read}} ()
+\item 
+void \doxymbox{\hyperlink{class_network_manager_a9024cfb117e19c5a42883a1e6f267a2c}{on\+Second\+Disconnected}} ()
+\item 
+void \doxymbox{\hyperlink{class_network_manager_a912e9ae8d5eb7fdc774fdd2d50ceaf89}{on\+Second\+Connected}} ()
+\item 
+void \doxymbox{\hyperlink{class_network_manager_a95243e70b7ce8c8f81810ca8c356a4a7}{on\+Second\+Error}} ()
+\item 
+void \doxymbox{\hyperlink{class_network_manager_a8674ed1f076dc11a900fb453bef490fc}{on\+Second\+Bytes\+Written}} ()
+\item 
+void \doxymbox{\hyperlink{class_network_manager_a67ae6f570b41e8b6e2d8643a0156a2e4}{on\+Waiting\+Response\+Timeout}} ()
+\item 
+void \doxymbox{\hyperlink{class_network_manager_ab711cf384fbc6f25fb4c88f119c2a534}{on\+Waiting\+Connect\+Timeout}} ()
+\item 
+void \doxymbox{\hyperlink{class_network_manager_a84c8e5cd3f4c78b3fe6e4c2f93f2c867}{on\+Waiting\+Disconnect\+Timeout}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{class_network_manager_ab46146a94b533e0a143e31bd2d87453c}{check\+Awaiting\+Files}} ()
+\item 
+void \doxymbox{\hyperlink{class_network_manager_a6553517587af5d703d0cffb6845b5ddb}{processing\+File}} ()
+\item 
+void \doxymbox{\hyperlink{class_network_manager_ad785955166434413ee2011b4b52c8aa6}{send\+Chunk}} ()
+\item 
+void \doxymbox{\hyperlink{class_network_manager_abffbf0bb06e12be489382f15c6af4e63}{set\+State}} (\doxymbox{\hyperlink{class_network_manager_a7cd16668b1f9457857bee0f88ab4750c}{connection\+State}} new\+State)
+\item 
+void \doxymbox{\hyperlink{class_network_manager_a91160ea29bb8e178da79146e96e3d715}{abort\+Connection}} ()
+\item 
+void \doxymbox{\hyperlink{class_network_manager_a75fd63f6c84900e75c0a3429d75d7077}{check\+Connected}} ()
+\item 
+void \doxymbox{\hyperlink{class_network_manager_af8658400ee4870bc51d16897e78f97ef}{check\+Disconnected}} ()
+\item 
+void \doxymbox{\hyperlink{class_network_manager_aede5d84a9b617babbae764ad03040144}{send\+Text}} (const QString \&massege)
+\item 
+void \doxymbox{\hyperlink{class_network_manager_a299bb42009a992897b33e93097e5d01a}{send\+File}} (const QString \&path)
+\item 
+void \doxymbox{\hyperlink{class_network_manager_a5735e4378b9becd9519aa11ac079a611}{send\+File\+Info}} ()
+\item 
+void \doxymbox{\hyperlink{class_network_manager_a9c5ed53ffb13d9f9bce6a61c5cdc5382}{emit\+Response\+Signals}} (QShared\+Pointer$<$ \doxymbox{\hyperlink{struct_response}{Response}} $>$ response)
+\item 
+void \doxymbox{\hyperlink{class_network_manager_adfc68ead51e08b307bfbec9fd8a11acc}{emit\+Command\+Signals}} (const QVariant \&command)
+\item 
+void \doxymbox{\hyperlink{class_network_manager_a22b05fe7a6b15dcc4319bdc902aa0ffd}{force\+Rst\+Disconnect}} (QTcp\+Socket \texorpdfstring{$\ast$}{*}socket)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_network_manager_a7cd16668b1f9457857bee0f88ab4750c}{connection\+State}} \doxymbox{\hyperlink{class_network_manager_ad6d9990eec1489a9d3950f7af220f894}{state}} = \doxymbox{\hyperlink{class_network_manager_a7cd16668b1f9457857bee0f88ab4750caf7f705bdd8a8791e4c344543df0de273}{Disconnected}}
+\item 
+\doxymbox{\hyperlink{class_network_manager_a50a214feb7f0228a9b2d435245d252d2}{Reading\+File\+State}} \doxymbox{\hyperlink{class_network_manager_ad2ade699c9b3f78bf0e9c5eba17f41cb}{reading\+File\+State}} = \doxymbox{\hyperlink{class_network_manager_a50a214feb7f0228a9b2d435245d252d2a2a29d1a86c30bbf024f815cad447df50}{Not\+File}}
+\item 
+QTcp\+Socket \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_network_manager_a2dcdc9516de3c624815d69ee137767c7}{socket\+For\+Commands\+And\+Receives}} = nullptr
+\item 
+QTcp\+Socket \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_network_manager_a4a0559bf63cb3f078c4ef7de7daacd06}{socket\+For\+Data}} = nullptr
+\item 
+QByte\+Array \doxymbox{\hyperlink{class_network_manager_ae888e4dd16d167752dbf5ea8705b5105}{buffer\+For\+Commands}}
+\item 
+bool \doxymbox{\hyperlink{class_network_manager_a487746f5d1d5ba031f5360913c65a900}{is\+\_\+connected}}
+\item 
+bool \doxymbox{\hyperlink{class_network_manager_a8fe2d0542a51fbda1b7c04dfea0e1413}{first\+Connected}} = false
+\item 
+bool \doxymbox{\hyperlink{class_network_manager_a3c9b3888eff5d8858224c9f629ca8fa9}{second\+Connected}} = false
+\item 
+QTimer \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_network_manager_a89c575c98453e54663491297f206e68d}{response\+Waiting\+Timer}}
+\item 
+QTimer \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_network_manager_a687b102ddbc7dffe70ae1010bc8fd8f4}{waiting\+Connect\+Timer}}
+\item 
+QTimer \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_network_manager_a57ef2bef94418f3e084fc4c29b4171be}{waiting\+Disconnect\+Timer}}
+\item 
+QQueue$<$ QShared\+Pointer$<$ \doxymbox{\hyperlink{struct_mess_file}{Mess\+File}} $>$ $>$ \doxymbox{\hyperlink{class_network_manager_a1abd9976788cc5c346b1dddf32b0ddc4}{awaitng\+Files\+Info}}
+\item 
+QFile \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_network_manager_a9ddcabc54689f52bdfe752119bafb90b}{sending\+File}} = nullptr
+\item 
+\doxymbox{\hyperlink{struct_sending_mess_file}{Sending\+Mess\+File}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_network_manager_af14e450137088bb3971ce8ef57d9349f}{sending\+File\+Info}} = nullptr
+\item 
+qint64 \doxymbox{\hyperlink{class_network_manager_ab81c975835125c15192ebe8c267bf4fe}{bytes\+Sent}} = 0
+\item 
+QFile \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_network_manager_a6e6d7a09d6efcbf1ad5010c004951e9e}{temporary\+File}}
+\item 
+int \doxymbox{\hyperlink{class_network_manager_a4aa1c6e9bc25eb042e3db8a06f0318d9}{reading\+File\+Id}} = -\/1
+\item 
+qint64 \doxymbox{\hyperlink{class_network_manager_ae87507f8a0f689e2a002cdb3f26bd4dc}{bytes\+Read}} = 0
+\item 
+QFuture\+Watcher$<$ bool $>$ \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_network_manager_a7c7295a60eaaf26437cc81ce9fc9b12f}{download\+Watcher}} = nullptr
+\item 
+int \doxymbox{\hyperlink{class_network_manager_a0a61d920d2ccbd7b7b1ee90537e7d0be}{m\+\_\+current\+\_\+user\+\_\+id}} = -\/1
+\item 
+QString \doxymbox{\hyperlink{class_network_manager_a7e039a518b4e5c4ad1d611822b960208}{m\+\_\+current\+\_\+username}}
+\item 
+QString \doxymbox{\hyperlink{class_network_manager_ac6d09f1f2ea93b45de01d2f9a140b18b}{description}}
+\item 
+\doxymbox{\hyperlink{class_file_manager}{File\+Manager}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_network_manager_ac151398fdf1dc79f2f4fbbeb0cfc3813}{m\+\_\+file\+Manager}} = nullptr
+\end{DoxyCompactItemize}
+
+
+\label{doc-enum-members}
+\Hypertarget{class_network_manager_doc-enum-members}
+\doxysubsection{Member Enumeration Documentation}
+\Hypertarget{class_network_manager_a7cd16668b1f9457857bee0f88ab4750c}\index{NetworkManager@{NetworkManager}!connectionState@{connectionState}}
+\index{connectionState@{connectionState}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{connectionState}{connectionState}}
+{\footnotesize\ttfamily \label{class_network_manager_a7cd16668b1f9457857bee0f88ab4750c} 
+enum \doxymbox{\hyperlink{class_network_manager_a7cd16668b1f9457857bee0f88ab4750c}{Network\+Manager::\+connection\+State}}}
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Connecting@{Connecting}!NetworkManager@{NetworkManager}}
+\index{NetworkManager@{NetworkManager}!Connecting@{Connecting}}
+}\Hypertarget{class_network_manager_a7cd16668b1f9457857bee0f88ab4750cac5b627074ae7d32823ab34e4c9fa6e03}\label{class_network_manager_a7cd16668b1f9457857bee0f88ab4750cac5b627074ae7d32823ab34e4c9fa6e03} 
+Connecting&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Connected@{Connected}!NetworkManager@{NetworkManager}}
+\index{NetworkManager@{NetworkManager}!Connected@{Connected}}
+}\Hypertarget{class_network_manager_a7cd16668b1f9457857bee0f88ab4750ca34f4b7e480c572569db83eb81377a352}\label{class_network_manager_a7cd16668b1f9457857bee0f88ab4750ca34f4b7e480c572569db83eb81377a352} 
+Connected&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Disconnecting@{Disconnecting}!NetworkManager@{NetworkManager}}
+\index{NetworkManager@{NetworkManager}!Disconnecting@{Disconnecting}}
+}\Hypertarget{class_network_manager_a7cd16668b1f9457857bee0f88ab4750ca71dfbf9688faceed1d3de79d61e822e3}\label{class_network_manager_a7cd16668b1f9457857bee0f88ab4750ca71dfbf9688faceed1d3de79d61e822e3} 
+Disconnecting&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Disconnected@{Disconnected}!NetworkManager@{NetworkManager}}
+\index{NetworkManager@{NetworkManager}!Disconnected@{Disconnected}}
+}\Hypertarget{class_network_manager_a7cd16668b1f9457857bee0f88ab4750caf7f705bdd8a8791e4c344543df0de273}\label{class_network_manager_a7cd16668b1f9457857bee0f88ab4750caf7f705bdd8a8791e4c344543df0de273} 
+Disconnected&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Error@{Error}!NetworkManager@{NetworkManager}}
+\index{NetworkManager@{NetworkManager}!Error@{Error}}
+}\Hypertarget{class_network_manager_a7cd16668b1f9457857bee0f88ab4750ca47072e55e703af96a0eff2b23cdc4278}\label{class_network_manager_a7cd16668b1f9457857bee0f88ab4750ca47072e55e703af96a0eff2b23cdc4278} 
+Error&\\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{class_network_manager_a50a214feb7f0228a9b2d435245d252d2}\index{NetworkManager@{NetworkManager}!ReadingFileState@{ReadingFileState}}
+\index{ReadingFileState@{ReadingFileState}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{ReadingFileState}{ReadingFileState}}
+{\footnotesize\ttfamily \label{class_network_manager_a50a214feb7f0228a9b2d435245d252d2} 
+enum \doxymbox{\hyperlink{class_network_manager_a50a214feb7f0228a9b2d435245d252d2}{Network\+Manager::\+\+Reading\+File\+State}}}
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{NotFile@{NotFile}!NetworkManager@{NetworkManager}}
+\index{NetworkManager@{NetworkManager}!NotFile@{NotFile}}
+}\Hypertarget{class_network_manager_a50a214feb7f0228a9b2d435245d252d2a2a29d1a86c30bbf024f815cad447df50}\label{class_network_manager_a50a214feb7f0228a9b2d435245d252d2a2a29d1a86c30bbf024f815cad447df50} 
+Not\+File&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{ReadyForReading@{ReadyForReading}!NetworkManager@{NetworkManager}}
+\index{NetworkManager@{NetworkManager}!ReadyForReading@{ReadyForReading}}
+}\Hypertarget{class_network_manager_a50a214feb7f0228a9b2d435245d252d2a26fcf8bb6cf49a1a03f3799b3e735279}\label{class_network_manager_a50a214feb7f0228a9b2d435245d252d2a26fcf8bb6cf49a1a03f3799b3e735279} 
+Ready\+For\+Reading&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{ReadingFile@{ReadingFile}!NetworkManager@{NetworkManager}}
+\index{NetworkManager@{NetworkManager}!ReadingFile@{ReadingFile}}
+}\Hypertarget{class_network_manager_a50a214feb7f0228a9b2d435245d252d2ad162d234cb5a1af9e3558a736f740277}\label{class_network_manager_a50a214feb7f0228a9b2d435245d252d2ad162d234cb5a1af9e3558a736f740277} 
+Reading\+File&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{ReadingStoped@{ReadingStoped}!NetworkManager@{NetworkManager}}
+\index{NetworkManager@{NetworkManager}!ReadingStoped@{ReadingStoped}}
+}\Hypertarget{class_network_manager_a50a214feb7f0228a9b2d435245d252d2af1b35e59ce5a2fcd2a41b0c3dcbafe8d}\label{class_network_manager_a50a214feb7f0228a9b2d435245d252d2af1b35e59ce5a2fcd2a41b0c3dcbafe8d} 
+Reading\+Stoped&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\label{doc-constructors}
+\Hypertarget{class_network_manager_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_network_manager_a25e5a69c0dba31cc028050c2b6eea855}\index{NetworkManager@{NetworkManager}!NetworkManager@{NetworkManager}}
+\index{NetworkManager@{NetworkManager}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{NetworkManager()}{NetworkManager()}}
+{\footnotesize\ttfamily \label{class_network_manager_a25e5a69c0dba31cc028050c2b6eea855} 
+Network\+Manager::\+\+Network\+Manager (\begin{DoxyParamCaption}\item[{QObject \texorpdfstring{$\ast$}{*}}]{parent}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a25e5a69c0dba31cc028050c2b6eea855_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_a2cfe4223139cf58587a9f066b956cb23}\index{NetworkManager@{NetworkManager}!````~NetworkManager@{\texorpdfstring{$\sim$}{\string~}NetworkManager}}
+\index{````~NetworkManager@{\texorpdfstring{$\sim$}{\string~}NetworkManager}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}NetworkManager()}{\string~NetworkManager()}}
+{\footnotesize\ttfamily \label{class_network_manager_a2cfe4223139cf58587a9f066b956cb23} 
+Network\+Manager::\+\texorpdfstring{$\sim$}{\string~}\+Network\+Manager (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a2cfe4223139cf58587a9f066b956cb23_cgraph}
+\end{center}
+\end{figure}
+
+
+\label{doc-func-members}
+\Hypertarget{class_network_manager_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_network_manager_a91160ea29bb8e178da79146e96e3d715}\index{NetworkManager@{NetworkManager}!abortConnection@{abortConnection}}
+\index{abortConnection@{abortConnection}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{abortConnection()}{abortConnection()}}
+{\footnotesize\ttfamily \label{class_network_manager_a91160ea29bb8e178da79146e96e3d715} 
+void Network\+Manager::\+abort\+Connection (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a91160ea29bb8e178da79146e96e3d715_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a91160ea29bb8e178da79146e96e3d715_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_ab46146a94b533e0a143e31bd2d87453c}\index{NetworkManager@{NetworkManager}!checkAwaitingFiles@{checkAwaitingFiles}}
+\index{checkAwaitingFiles@{checkAwaitingFiles}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{checkAwaitingFiles()}{checkAwaitingFiles()}}
+{\footnotesize\ttfamily \label{class_network_manager_ab46146a94b533e0a143e31bd2d87453c} 
+void Network\+Manager::\+check\+Awaiting\+Files (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_ab46146a94b533e0a143e31bd2d87453c_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_ab46146a94b533e0a143e31bd2d87453c_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_a75fd63f6c84900e75c0a3429d75d7077}\index{NetworkManager@{NetworkManager}!checkConnected@{checkConnected}}
+\index{checkConnected@{checkConnected}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{checkConnected()}{checkConnected()}}
+{\footnotesize\ttfamily \label{class_network_manager_a75fd63f6c84900e75c0a3429d75d7077} 
+void Network\+Manager::\+check\+Connected (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a75fd63f6c84900e75c0a3429d75d7077_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a75fd63f6c84900e75c0a3429d75d7077_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_af8658400ee4870bc51d16897e78f97ef}\index{NetworkManager@{NetworkManager}!checkDisconnected@{checkDisconnected}}
+\index{checkDisconnected@{checkDisconnected}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{checkDisconnected()}{checkDisconnected()}}
+{\footnotesize\ttfamily \label{class_network_manager_af8658400ee4870bc51d16897e78f97ef} 
+void Network\+Manager::\+check\+Disconnected (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_af8658400ee4870bc51d16897e78f97ef_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_af8658400ee4870bc51d16897e78f97ef_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_aa2d7233230f2d609c31d9fd064c2f461}\index{NetworkManager@{NetworkManager}!connected@{connected}}
+\index{connected@{connected}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{connected}{connected}}
+{\footnotesize\ttfamily \label{class_network_manager_aa2d7233230f2d609c31d9fd064c2f461} 
+void Network\+Manager::\+connected (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_aa2d7233230f2d609c31d9fd064c2f461_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_a777e9aba14cc35636cd45ecb0de92672}\index{NetworkManager@{NetworkManager}!connecting@{connecting}}
+\index{connecting@{connecting}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{connecting}{connecting}}
+{\footnotesize\ttfamily \label{class_network_manager_a777e9aba14cc35636cd45ecb0de92672} 
+void Network\+Manager::\+connecting (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a777e9aba14cc35636cd45ecb0de92672_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_ad1a5e9d1d2077eae1f351326a1045e52}\index{NetworkManager@{NetworkManager}!connectToServer@{connectToServer}}
+\index{connectToServer@{connectToServer}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{connectToServer()}{connectToServer()}}
+{\footnotesize\ttfamily \label{class_network_manager_ad1a5e9d1d2077eae1f351326a1045e52} 
+void Network\+Manager::\+connect\+To\+Server (\begin{DoxyParamCaption}\item[{const QString \&}]{host}{, }\item[{qint32}]{port}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_ad1a5e9d1d2077eae1f351326a1045e52_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=294pt]{class_network_manager_ad1a5e9d1d2077eae1f351326a1045e52_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_aff0cc5fbf995f741f7c4661c18092c68}\index{NetworkManager@{NetworkManager}!continueReadingFile@{continueReadingFile}}
+\index{continueReadingFile@{continueReadingFile}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{continueReadingFile()}{continueReadingFile()}}
+{\footnotesize\ttfamily \label{class_network_manager_aff0cc5fbf995f741f7c4661c18092c68} 
+void Network\+Manager::\+continue\+Reading\+File (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_aff0cc5fbf995f741f7c4661c18092c68_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_a6bf42f8865719cec4edf5b3b71ad59cb}\index{NetworkManager@{NetworkManager}!disconnected@{disconnected}}
+\index{disconnected@{disconnected}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{disconnected}{disconnected}}
+{\footnotesize\ttfamily \label{class_network_manager_a6bf42f8865719cec4edf5b3b71ad59cb} 
+void Network\+Manager::\+disconnected (\begin{DoxyParamCaption}\item[{bool}]{server\+Went\+Down}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a6bf42f8865719cec4edf5b3b71ad59cb_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_aec34fd66a60f50291c88c0b3fe901539}\index{NetworkManager@{NetworkManager}!disconnectFromServer@{disconnectFromServer}}
+\index{disconnectFromServer@{disconnectFromServer}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{disconnectFromServer()}{disconnectFromServer()}}
+{\footnotesize\ttfamily \label{class_network_manager_aec34fd66a60f50291c88c0b3fe901539} 
+void Network\+Manager::\+disconnect\+From\+Server (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_aec34fd66a60f50291c88c0b3fe901539_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_aec34fd66a60f50291c88c0b3fe901539_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_a4185c2a53cf3d7d1258a0198e6d9eeb2}\index{NetworkManager@{NetworkManager}!disconnecting@{disconnecting}}
+\index{disconnecting@{disconnecting}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{disconnecting}{disconnecting}}
+{\footnotesize\ttfamily \label{class_network_manager_a4185c2a53cf3d7d1258a0198e6d9eeb2} 
+void Network\+Manager::\+disconnecting (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a4185c2a53cf3d7d1258a0198e6d9eeb2_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_a22ac3062ca5b2ec24da499f631f0b59f}\index{NetworkManager@{NetworkManager}!download@{download}}
+\index{download@{download}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{download()}{download()}}
+{\footnotesize\ttfamily \label{class_network_manager_a22ac3062ca5b2ec24da499f631f0b59f} 
+void Network\+Manager::\+download (\begin{DoxyParamCaption}\item[{const QString \&}]{file\+Name}{, }\item[{const QString \&}]{path}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a22ac3062ca5b2ec24da499f631f0b59f_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_adfc68ead51e08b307bfbec9fd8a11acc}\index{NetworkManager@{NetworkManager}!emitCommandSignals@{emitCommandSignals}}
+\index{emitCommandSignals@{emitCommandSignals}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{emitCommandSignals()}{emitCommandSignals()}}
+{\footnotesize\ttfamily \label{class_network_manager_adfc68ead51e08b307bfbec9fd8a11acc} 
+void Network\+Manager::\+emit\+Command\+Signals (\begin{DoxyParamCaption}\item[{const QVariant \&}]{command}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_adfc68ead51e08b307bfbec9fd8a11acc_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_adfc68ead51e08b307bfbec9fd8a11acc_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_a9c5ed53ffb13d9f9bce6a61c5cdc5382}\index{NetworkManager@{NetworkManager}!emitResponseSignals@{emitResponseSignals}}
+\index{emitResponseSignals@{emitResponseSignals}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{emitResponseSignals()}{emitResponseSignals()}}
+{\footnotesize\ttfamily \label{class_network_manager_a9c5ed53ffb13d9f9bce6a61c5cdc5382} 
+void Network\+Manager::\+emit\+Response\+Signals (\begin{DoxyParamCaption}\item[{QShared\+Pointer$<$ \doxymbox{\hyperlink{struct_response}{Response}} $>$}]{response}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a9c5ed53ffb13d9f9bce6a61c5cdc5382_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a9c5ed53ffb13d9f9bce6a61c5cdc5382_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_a018162f207269f3284c7923c38ac388a}\index{NetworkManager@{NetworkManager}!errorOccured@{errorOccured}}
+\index{errorOccured@{errorOccured}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{errorOccured}{errorOccured}}
+{\footnotesize\ttfamily \label{class_network_manager_a018162f207269f3284c7923c38ac388a} 
+void Network\+Manager::\+error\+Occured (\begin{DoxyParamCaption}\item[{const QString \&}]{description}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a018162f207269f3284c7923c38ac388a_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_abddf912be79468af6fdac94e4b9241dd}\index{NetworkManager@{NetworkManager}!errorResponse@{errorResponse}}
+\index{errorResponse@{errorResponse}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{errorResponse}{errorResponse}}
+{\footnotesize\ttfamily \label{class_network_manager_abddf912be79468af6fdac94e4b9241dd} 
+void Network\+Manager::\+error\+Response (\begin{DoxyParamCaption}\item[{int}]{code}{, }\item[{const QString \&}]{message}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_abddf912be79468af6fdac94e4b9241dd_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_ac64da3e05c9cb1ff1f17cb77b7a6c6d9}\index{NetworkManager@{NetworkManager}!exitResponse@{exitResponse}}
+\index{exitResponse@{exitResponse}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{exitResponse}{exitResponse}}
+{\footnotesize\ttfamily \label{class_network_manager_ac64da3e05c9cb1ff1f17cb77b7a6c6d9} 
+void Network\+Manager::\+exit\+Response (\begin{DoxyParamCaption}\item[{int}]{code}{, }\item[{const QString \&}]{message}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_ac64da3e05c9cb1ff1f17cb77b7a6c6d9_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_adbccf993df6a1e950a3adae13b6a90f0}\index{NetworkManager@{NetworkManager}!fileDelResponse@{fileDelResponse}}
+\index{fileDelResponse@{fileDelResponse}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{fileDelResponse}{fileDelResponse}}
+{\footnotesize\ttfamily \label{class_network_manager_adbccf993df6a1e950a3adae13b6a90f0} 
+void Network\+Manager::\+file\+Del\+Response (\begin{DoxyParamCaption}\item[{int}]{code}{, }\item[{const QString \&}]{message}{, }\item[{int}]{file\+ID}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_adbccf993df6a1e950a3adae13b6a90f0_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_ac69da90c40daf3046058c6fdd4eaa827}\index{NetworkManager@{NetworkManager}!fileDownloaded@{fileDownloaded}}
+\index{fileDownloaded@{fileDownloaded}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{fileDownloaded}{fileDownloaded}}
+{\footnotesize\ttfamily \label{class_network_manager_ac69da90c40daf3046058c6fdd4eaa827} 
+void Network\+Manager::\+file\+Downloaded (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_ac69da90c40daf3046058c6fdd4eaa827_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_a724a6926da4bcd957ba6d43971ddc645}\index{NetworkManager@{NetworkManager}!fileLoaded@{fileLoaded}}
+\index{fileLoaded@{fileLoaded}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{fileLoaded}{fileLoaded}}
+{\footnotesize\ttfamily \label{class_network_manager_a724a6926da4bcd957ba6d43971ddc645} 
+void Network\+Manager::\+file\+Loaded (\begin{DoxyParamCaption}\item[{const QString \&}]{file\+Name}{, }\item[{qint64}]{file\+Size}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a724a6926da4bcd957ba6d43971ddc645_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_ad4b8458def6ec4891b5bf192bbe66694}\index{NetworkManager@{NetworkManager}!fileShareResponse@{fileShareResponse}}
+\index{fileShareResponse@{fileShareResponse}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{fileShareResponse}{fileShareResponse}}
+{\footnotesize\ttfamily \label{class_network_manager_ad4b8458def6ec4891b5bf192bbe66694} 
+void Network\+Manager::\+file\+Share\+Response (\begin{DoxyParamCaption}\item[{int}]{code}{, }\item[{const QString \&}]{message}{, }\item[{int}]{file\+ID}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_ad4b8458def6ec4891b5bf192bbe66694_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_ac4f34ef39c88183ebedc0de68745df5d}\index{NetworkManager@{NetworkManager}!findUserIdByUsername@{findUserIdByUsername}}
+\index{findUserIdByUsername@{findUserIdByUsername}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{findUserIdByUsername}{findUserIdByUsername}}
+{\footnotesize\ttfamily \label{class_network_manager_ac4f34ef39c88183ebedc0de68745df5d} 
+int Network\+Manager::\+find\+User\+Id\+By\+Username (\begin{DoxyParamCaption}\item[{const QVariant\+List \&}]{users\+List}{, }\item[{const QString \&}]{target\+Username}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+\Hypertarget{class_network_manager_a7c54310102d3fb1f84ef3b9effb7f50e}\index{NetworkManager@{NetworkManager}!findUserListReceived@{findUserListReceived}}
+\index{findUserListReceived@{findUserListReceived}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{findUserListReceived}{findUserListReceived}}
+{\footnotesize\ttfamily \label{class_network_manager_a7c54310102d3fb1f84ef3b9effb7f50e} 
+void Network\+Manager::\+find\+User\+List\+Received (\begin{DoxyParamCaption}\item[{const QVariant\+List \&}]{users}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a7c54310102d3fb1f84ef3b9effb7f50e_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_a22b05fe7a6b15dcc4319bdc902aa0ffd}\index{NetworkManager@{NetworkManager}!forceRstDisconnect@{forceRstDisconnect}}
+\index{forceRstDisconnect@{forceRstDisconnect}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{forceRstDisconnect()}{forceRstDisconnect()}}
+{\footnotesize\ttfamily \label{class_network_manager_a22b05fe7a6b15dcc4319bdc902aa0ffd} 
+void Network\+Manager::\+force\+Rst\+Disconnect (\begin{DoxyParamCaption}\item[{QTcp\+Socket \texorpdfstring{$\ast$}{*}}]{socket}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a22b05fe7a6b15dcc4319bdc902aa0ffd_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_a5508d2441dd4edaf31838da065f61759}\index{NetworkManager@{NetworkManager}!getCurrentUserId@{getCurrentUserId}}
+\index{getCurrentUserId@{getCurrentUserId}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{getCurrentUserId()}{getCurrentUserId()}}
+{\footnotesize\ttfamily \label{class_network_manager_a5508d2441dd4edaf31838da065f61759} 
+Q\+\_\+\+INVOKABLE int Network\+Manager::\+get\+Current\+User\+Id (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_network_manager_ad23dc2147854d2ff19ea7e5ed2ec80f2}\index{NetworkManager@{NetworkManager}!getCurrentUsername@{getCurrentUsername}}
+\index{getCurrentUsername@{getCurrentUsername}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{getCurrentUsername()}{getCurrentUsername()}}
+{\footnotesize\ttfamily \label{class_network_manager_ad23dc2147854d2ff19ea7e5ed2ec80f2} 
+Q\+\_\+\+INVOKABLE QString Network\+Manager::\+get\+Current\+Username (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_network_manager_ab634dc77e80a8ee366c4060346b23da6}\index{NetworkManager@{NetworkManager}!getDownloadFolder@{getDownloadFolder}}
+\index{getDownloadFolder@{getDownloadFolder}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{getDownloadFolder()}{getDownloadFolder()}}
+{\footnotesize\ttfamily \label{class_network_manager_ab634dc77e80a8ee366c4060346b23da6} 
+QString Network\+Manager::\+get\+Download\+Folder (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_ab634dc77e80a8ee366c4060346b23da6_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_a01b9f060405d0eb695e022ee0922127f}\index{NetworkManager@{NetworkManager}!getState@{getState}}
+\index{getState@{getState}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{getState()}{getState()}}
+{\footnotesize\ttfamily \label{class_network_manager_a01b9f060405d0eb695e022ee0922127f} 
+bool Network\+Manager::\+get\+State (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_network_manager_aa00efcb18e078079ffc0a531aa8f1f99}\index{NetworkManager@{NetworkManager}!historyResponse@{historyResponse}}
+\index{historyResponse@{historyResponse}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{historyResponse}{historyResponse}}
+{\footnotesize\ttfamily \label{class_network_manager_aa00efcb18e078079ffc0a531aa8f1f99} 
+void Network\+Manager::\+history\+Response (\begin{DoxyParamCaption}\item[{int}]{code}{, }\item[{const QString \&}]{message}{, }\item[{const QList$<$ \doxymbox{\hyperlink{struct_message}{Message}} $>$ \&}]{messages}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_aa00efcb18e078079ffc0a531aa8f1f99_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_a292d19007c633d266ff3b13c5db852bc}\index{NetworkManager@{NetworkManager}!loginResponse@{loginResponse}}
+\index{loginResponse@{loginResponse}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{loginResponse}{loginResponse}}
+{\footnotesize\ttfamily \label{class_network_manager_a292d19007c633d266ff3b13c5db852bc} 
+void Network\+Manager::\+login\+Response (\begin{DoxyParamCaption}\item[{int}]{user\+ID}{, }\item[{const QString \&}]{message}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a292d19007c633d266ff3b13c5db852bc_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_a91dcab994e8c005f13497f651c41582d}\index{NetworkManager@{NetworkManager}!loginSuccess@{loginSuccess}}
+\index{loginSuccess@{loginSuccess}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{loginSuccess}{loginSuccess}}
+{\footnotesize\ttfamily \label{class_network_manager_a91dcab994e8c005f13497f651c41582d} 
+void Network\+Manager::\+login\+Success (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a91dcab994e8c005f13497f651c41582d_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_aad623949a41125b4153cdff369d18a60}\index{NetworkManager@{NetworkManager}!onFirstConnected@{onFirstConnected}}
+\index{onFirstConnected@{onFirstConnected}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{onFirstConnected}{onFirstConnected}}
+{\footnotesize\ttfamily \label{class_network_manager_aad623949a41125b4153cdff369d18a60} 
+void Network\+Manager::\+on\+First\+Connected (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [slot]}}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_aad623949a41125b4153cdff369d18a60_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_aad623949a41125b4153cdff369d18a60_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_a52d0389dce4902cc6a778345a830dd10}\index{NetworkManager@{NetworkManager}!onFirstDisconnected@{onFirstDisconnected}}
+\index{onFirstDisconnected@{onFirstDisconnected}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{onFirstDisconnected}{onFirstDisconnected}}
+{\footnotesize\ttfamily \label{class_network_manager_a52d0389dce4902cc6a778345a830dd10} 
+void Network\+Manager::\+on\+First\+Disconnected (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [slot]}}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a52d0389dce4902cc6a778345a830dd10_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a52d0389dce4902cc6a778345a830dd10_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_a64e70a461de0c968f4b405f70c03f8e4}\index{NetworkManager@{NetworkManager}!onFirstError@{onFirstError}}
+\index{onFirstError@{onFirstError}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{onFirstError}{onFirstError}}
+{\footnotesize\ttfamily \label{class_network_manager_a64e70a461de0c968f4b405f70c03f8e4} 
+void Network\+Manager::\+on\+First\+Error (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [slot]}}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a64e70a461de0c968f4b405f70c03f8e4_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a64e70a461de0c968f4b405f70c03f8e4_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_a6dcc4ee84d1509710bc52bb5871a808e}\index{NetworkManager@{NetworkManager}!onFirstReadyRead@{onFirstReadyRead}}
+\index{onFirstReadyRead@{onFirstReadyRead}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{onFirstReadyRead}{onFirstReadyRead}}
+{\footnotesize\ttfamily \label{class_network_manager_a6dcc4ee84d1509710bc52bb5871a808e} 
+void Network\+Manager::\+on\+First\+Ready\+Read (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [slot]}}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a6dcc4ee84d1509710bc52bb5871a808e_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a6dcc4ee84d1509710bc52bb5871a808e_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_a8674ed1f076dc11a900fb453bef490fc}\index{NetworkManager@{NetworkManager}!onSecondBytesWritten@{onSecondBytesWritten}}
+\index{onSecondBytesWritten@{onSecondBytesWritten}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{onSecondBytesWritten}{onSecondBytesWritten}}
+{\footnotesize\ttfamily \label{class_network_manager_a8674ed1f076dc11a900fb453bef490fc} 
+void Network\+Manager::\+on\+Second\+Bytes\+Written (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [slot]}}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a8674ed1f076dc11a900fb453bef490fc_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a8674ed1f076dc11a900fb453bef490fc_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_a912e9ae8d5eb7fdc774fdd2d50ceaf89}\index{NetworkManager@{NetworkManager}!onSecondConnected@{onSecondConnected}}
+\index{onSecondConnected@{onSecondConnected}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{onSecondConnected}{onSecondConnected}}
+{\footnotesize\ttfamily \label{class_network_manager_a912e9ae8d5eb7fdc774fdd2d50ceaf89} 
+void Network\+Manager::\+on\+Second\+Connected (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [slot]}}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a912e9ae8d5eb7fdc774fdd2d50ceaf89_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a912e9ae8d5eb7fdc774fdd2d50ceaf89_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_a9024cfb117e19c5a42883a1e6f267a2c}\index{NetworkManager@{NetworkManager}!onSecondDisconnected@{onSecondDisconnected}}
+\index{onSecondDisconnected@{onSecondDisconnected}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{onSecondDisconnected}{onSecondDisconnected}}
+{\footnotesize\ttfamily \label{class_network_manager_a9024cfb117e19c5a42883a1e6f267a2c} 
+void Network\+Manager::\+on\+Second\+Disconnected (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [slot]}}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a9024cfb117e19c5a42883a1e6f267a2c_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a9024cfb117e19c5a42883a1e6f267a2c_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_a95243e70b7ce8c8f81810ca8c356a4a7}\index{NetworkManager@{NetworkManager}!onSecondError@{onSecondError}}
+\index{onSecondError@{onSecondError}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{onSecondError}{onSecondError}}
+{\footnotesize\ttfamily \label{class_network_manager_a95243e70b7ce8c8f81810ca8c356a4a7} 
+void Network\+Manager::\+on\+Second\+Error (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [slot]}}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a95243e70b7ce8c8f81810ca8c356a4a7_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a95243e70b7ce8c8f81810ca8c356a4a7_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_a5a4b41a36a8ded906fad512ae269a9f8}\index{NetworkManager@{NetworkManager}!onSecondReadyRead@{onSecondReadyRead}}
+\index{onSecondReadyRead@{onSecondReadyRead}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{onSecondReadyRead}{onSecondReadyRead}}
+{\footnotesize\ttfamily \label{class_network_manager_a5a4b41a36a8ded906fad512ae269a9f8} 
+void Network\+Manager::\+on\+Second\+Ready\+Read (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [slot]}}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a5a4b41a36a8ded906fad512ae269a9f8_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a5a4b41a36a8ded906fad512ae269a9f8_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_ab711cf384fbc6f25fb4c88f119c2a534}\index{NetworkManager@{NetworkManager}!onWaitingConnectTimeout@{onWaitingConnectTimeout}}
+\index{onWaitingConnectTimeout@{onWaitingConnectTimeout}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{onWaitingConnectTimeout}{onWaitingConnectTimeout}}
+{\footnotesize\ttfamily \label{class_network_manager_ab711cf384fbc6f25fb4c88f119c2a534} 
+void Network\+Manager::\+on\+Waiting\+Connect\+Timeout (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [slot]}}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_ab711cf384fbc6f25fb4c88f119c2a534_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_ab711cf384fbc6f25fb4c88f119c2a534_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_a84c8e5cd3f4c78b3fe6e4c2f93f2c867}\index{NetworkManager@{NetworkManager}!onWaitingDisconnectTimeout@{onWaitingDisconnectTimeout}}
+\index{onWaitingDisconnectTimeout@{onWaitingDisconnectTimeout}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{onWaitingDisconnectTimeout}{onWaitingDisconnectTimeout}}
+{\footnotesize\ttfamily \label{class_network_manager_a84c8e5cd3f4c78b3fe6e4c2f93f2c867} 
+void Network\+Manager::\+on\+Waiting\+Disconnect\+Timeout (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [slot]}}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a84c8e5cd3f4c78b3fe6e4c2f93f2c867_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a84c8e5cd3f4c78b3fe6e4c2f93f2c867_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_a67ae6f570b41e8b6e2d8643a0156a2e4}\index{NetworkManager@{NetworkManager}!onWaitingResponseTimeout@{onWaitingResponseTimeout}}
+\index{onWaitingResponseTimeout@{onWaitingResponseTimeout}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{onWaitingResponseTimeout}{onWaitingResponseTimeout}}
+{\footnotesize\ttfamily \label{class_network_manager_a67ae6f570b41e8b6e2d8643a0156a2e4} 
+void Network\+Manager::\+on\+Waiting\+Response\+Timeout (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [slot]}}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a67ae6f570b41e8b6e2d8643a0156a2e4_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a67ae6f570b41e8b6e2d8643a0156a2e4_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_a6553517587af5d703d0cffb6845b5ddb}\index{NetworkManager@{NetworkManager}!processingFile@{processingFile}}
+\index{processingFile@{processingFile}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{processingFile()}{processingFile()}}
+{\footnotesize\ttfamily \label{class_network_manager_a6553517587af5d703d0cffb6845b5ddb} 
+void Network\+Manager::\+processing\+File (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a6553517587af5d703d0cffb6845b5ddb_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a6553517587af5d703d0cffb6845b5ddb_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_a7f667fdd32b5dad40068ca58823bce2c}\index{NetworkManager@{NetworkManager}!progress@{progress}}
+\index{progress@{progress}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{progress}{progress}}
+{\footnotesize\ttfamily \label{class_network_manager_a7f667fdd32b5dad40068ca58823bce2c} 
+void Network\+Manager::\+progress (\begin{DoxyParamCaption}\item[{double}]{procent}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+\Hypertarget{class_network_manager_a5e7f5ed94838a1f641d980d7265fba20}\index{NetworkManager@{NetworkManager}!receivedFileInfo@{receivedFileInfo}}
+\index{receivedFileInfo@{receivedFileInfo}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{receivedFileInfo}{receivedFileInfo}}
+{\footnotesize\ttfamily \label{class_network_manager_a5e7f5ed94838a1f641d980d7265fba20} 
+void Network\+Manager::\+received\+File\+Info (\begin{DoxyParamCaption}\item[{int}]{messid}{, }\item[{const QString \&}]{sender\+Name}{, }\item[{int}]{user\+Id}{, }\item[{const QString \&}]{text}{, }\item[{const QString \&}]{file\+Name}{, }\item[{qint64}]{file\+Size}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a5e7f5ed94838a1f641d980d7265fba20_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_ad39831299baaec24c62b17534df3e127}\index{NetworkManager@{NetworkManager}!registerResponse@{registerResponse}}
+\index{registerResponse@{registerResponse}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{registerResponse}{registerResponse}}
+{\footnotesize\ttfamily \label{class_network_manager_ad39831299baaec24c62b17534df3e127} 
+void Network\+Manager::\+register\+Response (\begin{DoxyParamCaption}\item[{const QString \&}]{message}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_ad39831299baaec24c62b17534df3e127_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_ad785955166434413ee2011b4b52c8aa6}\index{NetworkManager@{NetworkManager}!sendChunk@{sendChunk}}
+\index{sendChunk@{sendChunk}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{sendChunk()}{sendChunk()}}
+{\footnotesize\ttfamily \label{class_network_manager_ad785955166434413ee2011b4b52c8aa6} 
+void Network\+Manager::\+send\+Chunk (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_ad785955166434413ee2011b4b52c8aa6_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_ad785955166434413ee2011b4b52c8aa6_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_a6d398ab751e46e6bcc8129e3910a8f83}\index{NetworkManager@{NetworkManager}!sendExit@{sendExit}}
+\index{sendExit@{sendExit}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{sendExit()}{sendExit()}}
+{\footnotesize\ttfamily \label{class_network_manager_a6d398ab751e46e6bcc8129e3910a8f83} 
+void Network\+Manager::\+send\+Exit (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a6d398ab751e46e6bcc8129e3910a8f83_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_a299bb42009a992897b33e93097e5d01a}\index{NetworkManager@{NetworkManager}!sendFile@{sendFile}}
+\index{sendFile@{sendFile}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{sendFile()}{sendFile()}}
+{\footnotesize\ttfamily \label{class_network_manager_a299bb42009a992897b33e93097e5d01a} 
+void Network\+Manager::\+send\+File (\begin{DoxyParamCaption}\item[{const QString \&}]{path}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a299bb42009a992897b33e93097e5d01a_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a299bb42009a992897b33e93097e5d01a_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_a5735e4378b9becd9519aa11ac079a611}\index{NetworkManager@{NetworkManager}!sendFileInfo@{sendFileInfo}}
+\index{sendFileInfo@{sendFileInfo}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{sendFileInfo()}{sendFileInfo()}}
+{\footnotesize\ttfamily \label{class_network_manager_a5735e4378b9becd9519aa11ac079a611} 
+void Network\+Manager::\+send\+File\+Info (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a5735e4378b9becd9519aa11ac079a611_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a5735e4378b9becd9519aa11ac079a611_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_a1db335232404bc017b511dd330623a69}\index{NetworkManager@{NetworkManager}!sendFindUser@{sendFindUser}}
+\index{sendFindUser@{sendFindUser}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{sendFindUser()}{sendFindUser()}}
+{\footnotesize\ttfamily \label{class_network_manager_a1db335232404bc017b511dd330623a69} 
+void Network\+Manager::\+send\+Find\+User (\begin{DoxyParamCaption}\item[{const QString \&}]{username}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a1db335232404bc017b511dd330623a69_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_a44da41699aec4e46573f18894a7fd454}\index{NetworkManager@{NetworkManager}!sendingFinished@{sendingFinished}}
+\index{sendingFinished@{sendingFinished}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{sendingFinished}{sendingFinished}}
+{\footnotesize\ttfamily \label{class_network_manager_a44da41699aec4e46573f18894a7fd454} 
+void Network\+Manager::\+sending\+Finished (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a44da41699aec4e46573f18894a7fd454_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_a2f815193125adfb0eb520665d8a87f5c}\index{NetworkManager@{NetworkManager}!sendLogin@{sendLogin}}
+\index{sendLogin@{sendLogin}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{sendLogin()}{sendLogin()}}
+{\footnotesize\ttfamily \label{class_network_manager_a2f815193125adfb0eb520665d8a87f5c} 
+void Network\+Manager::\+send\+Login (\begin{DoxyParamCaption}\item[{const QString \&}]{username}{, }\item[{const QString \&}]{password}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a2f815193125adfb0eb520665d8a87f5c_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_affa0d89e784a1c8c7ae8c01a515c9182}\index{NetworkManager@{NetworkManager}!sendMess@{sendMess}}
+\index{sendMess@{sendMess}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{sendMess()}{sendMess()}}
+{\footnotesize\ttfamily \label{class_network_manager_affa0d89e784a1c8c7ae8c01a515c9182} 
+void Network\+Manager::\+send\+Mess (\begin{DoxyParamCaption}\item[{int}]{user\+ID}{, }\item[{const QString \&}]{text}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_affa0d89e784a1c8c7ae8c01a515c9182_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_a3e19d0354ffcb4781e8cefb6959fe385}\index{NetworkManager@{NetworkManager}!sendMessFile@{sendMessFile}}
+\index{sendMessFile@{sendMessFile}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{sendMessFile()}{sendMessFile()}}
+{\footnotesize\ttfamily \label{class_network_manager_a3e19d0354ffcb4781e8cefb6959fe385} 
+void Network\+Manager::\+send\+Mess\+File (\begin{DoxyParamCaption}\item[{int}]{user\+ID}{, }\item[{const QString \&}]{text}{, }\item[{const QString \&}]{path}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a3e19d0354ffcb4781e8cefb6959fe385_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_af4314ad64af92667fb7ee8da384ff83c}\index{NetworkManager@{NetworkManager}!sendRegister@{sendRegister}}
+\index{sendRegister@{sendRegister}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{sendRegister()}{sendRegister()}}
+{\footnotesize\ttfamily \label{class_network_manager_af4314ad64af92667fb7ee8da384ff83c} 
+void Network\+Manager::\+send\+Register (\begin{DoxyParamCaption}\item[{const QString \&}]{username}{, }\item[{const QString \&}]{password}{, }\item[{const QString \&}]{description}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_af4314ad64af92667fb7ee8da384ff83c_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_a89247a816b38eec8e39aca01e1721153}\index{NetworkManager@{NetworkManager}!sendStatusMess@{sendStatusMess}}
+\index{sendStatusMess@{sendStatusMess}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{sendStatusMess()}{sendStatusMess()}}
+{\footnotesize\ttfamily \label{class_network_manager_a89247a816b38eec8e39aca01e1721153} 
+void Network\+Manager::\+send\+Status\+Mess (\begin{DoxyParamCaption}\item[{int}]{mess\+ID}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a89247a816b38eec8e39aca01e1721153_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_a5d23bbd2047e9ce3f3cfc9fc8c40a88b}\index{NetworkManager@{NetworkManager}!sendStatusUser@{sendStatusUser}}
+\index{sendStatusUser@{sendStatusUser}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{sendStatusUser()}{sendStatusUser()}}
+{\footnotesize\ttfamily \label{class_network_manager_a5d23bbd2047e9ce3f3cfc9fc8c40a88b} 
+void Network\+Manager::\+send\+Status\+User (\begin{DoxyParamCaption}\item[{int}]{user\+ID}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a5d23bbd2047e9ce3f3cfc9fc8c40a88b_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=320pt]{class_network_manager_a5d23bbd2047e9ce3f3cfc9fc8c40a88b_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_aede5d84a9b617babbae764ad03040144}\index{NetworkManager@{NetworkManager}!sendText@{sendText}}
+\index{sendText@{sendText}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{sendText()}{sendText()}}
+{\footnotesize\ttfamily \label{class_network_manager_aede5d84a9b617babbae764ad03040144} 
+void Network\+Manager::\+send\+Text (\begin{DoxyParamCaption}\item[{const QString \&}]{massege}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_aede5d84a9b617babbae764ad03040144_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_aaeda3da2e6f631bea4e1b755bd083958}\index{NetworkManager@{NetworkManager}!sendUnreg@{sendUnreg}}
+\index{sendUnreg@{sendUnreg}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{sendUnreg()}{sendUnreg()}}
+{\footnotesize\ttfamily \label{class_network_manager_aaeda3da2e6f631bea4e1b755bd083958} 
+void Network\+Manager::\+send\+Unreg (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_aaeda3da2e6f631bea4e1b755bd083958_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_a2c819d4db54d68e9fd4f85c930d2c5d1}\index{NetworkManager@{NetworkManager}!setFileManager@{setFileManager}}
+\index{setFileManager@{setFileManager}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{setFileManager()}{setFileManager()}}
+{\footnotesize\ttfamily \label{class_network_manager_a2c819d4db54d68e9fd4f85c930d2c5d1} 
+void Network\+Manager::\+set\+File\+Manager (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_file_manager}{File\+Manager}} \texorpdfstring{$\ast$}{*}}]{fm}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_network_manager_abffbf0bb06e12be489382f15c6af4e63}\index{NetworkManager@{NetworkManager}!setState@{setState}}
+\index{setState@{setState}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{setState()}{setState()}}
+{\footnotesize\ttfamily \label{class_network_manager_abffbf0bb06e12be489382f15c6af4e63} 
+void Network\+Manager::\+set\+State (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_network_manager_a7cd16668b1f9457857bee0f88ab4750c}{connection\+State}}}]{new\+State}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_abffbf0bb06e12be489382f15c6af4e63_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_abffbf0bb06e12be489382f15c6af4e63_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_ae981c3c3a22f169237c670fe350d5864}\index{NetworkManager@{NetworkManager}!simulateIncomingMessage@{simulateIncomingMessage}}
+\index{simulateIncomingMessage@{simulateIncomingMessage}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{simulateIncomingMessage()}{simulateIncomingMessage()}}
+{\footnotesize\ttfamily \label{class_network_manager_ae981c3c3a22f169237c670fe350d5864} 
+void Network\+Manager::\+simulate\+Incoming\+Message (\begin{DoxyParamCaption}\item[{int}]{mess\+Id}{, }\item[{const QString \&}]{sender\+Name}{, }\item[{int}]{id\+\_\+user}{, }\item[{const QString \&}]{text}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_ae981c3c3a22f169237c670fe350d5864_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_a14904db000d0546ec889dc9238bcd995}\index{NetworkManager@{NetworkManager}!simulateLogin@{simulateLogin}}
+\index{simulateLogin@{simulateLogin}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{simulateLogin()}{simulateLogin()}}
+{\footnotesize\ttfamily \label{class_network_manager_a14904db000d0546ec889dc9238bcd995} 
+void Network\+Manager::\+simulate\+Login (\begin{DoxyParamCaption}\item[{int}]{user\+Id}{, }\item[{const QString \&}]{username}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a14904db000d0546ec889dc9238bcd995_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a14904db000d0546ec889dc9238bcd995_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_accaff5b92f8416f99fa33d53ffb01deb}\index{NetworkManager@{NetworkManager}!simulateLoginSuccess@{simulateLoginSuccess}}
+\index{simulateLoginSuccess@{simulateLoginSuccess}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{simulateLoginSuccess()}{simulateLoginSuccess()}}
+{\footnotesize\ttfamily \label{class_network_manager_accaff5b92f8416f99fa33d53ffb01deb} 
+void Network\+Manager::\+simulate\+Login\+Success (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_accaff5b92f8416f99fa33d53ffb01deb_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_ae79658cccddd6bd30f5570dc47c6a6fc}\index{NetworkManager@{NetworkManager}!simulateRawResponse@{simulateRawResponse}}
+\index{simulateRawResponse@{simulateRawResponse}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{simulateRawResponse}{simulateRawResponse}}
+{\footnotesize\ttfamily \label{class_network_manager_ae79658cccddd6bd30f5570dc47c6a6fc} 
+void Network\+Manager::\+simulate\+Raw\+Response (\begin{DoxyParamCaption}\item[{const QString \&}]{raw\+Response}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+\Hypertarget{class_network_manager_a4a847d01780a0fd6e8825f5c3e29ec4d}\index{NetworkManager@{NetworkManager}!stateChanged@{stateChanged}}
+\index{stateChanged@{stateChanged}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{stateChanged}{stateChanged}}
+{\footnotesize\ttfamily \label{class_network_manager_a4a847d01780a0fd6e8825f5c3e29ec4d} 
+void Network\+Manager::\+state\+Changed (\begin{DoxyParamCaption}\item[{const QString \&}]{state}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a4a847d01780a0fd6e8825f5c3e29ec4d_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_ab707a8344a4056a02d482637edb4db6b}\index{NetworkManager@{NetworkManager}!statusMessResponse@{statusMessResponse}}
+\index{statusMessResponse@{statusMessResponse}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{statusMessResponse}{statusMessResponse}}
+{\footnotesize\ttfamily \label{class_network_manager_ab707a8344a4056a02d482637edb4db6b} 
+void Network\+Manager::\+status\+Mess\+Response (\begin{DoxyParamCaption}\item[{int}]{code}{, }\item[{const QString \&}]{message}{, }\item[{int}]{mess\+ID}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_ab707a8344a4056a02d482637edb4db6b_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_a786deb4901ac0967248e69748b1003cb}\index{NetworkManager@{NetworkManager}!statusUserResponse@{statusUserResponse}}
+\index{statusUserResponse@{statusUserResponse}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{statusUserResponse}{statusUserResponse}}
+{\footnotesize\ttfamily \label{class_network_manager_a786deb4901ac0967248e69748b1003cb} 
+void Network\+Manager::\+status\+User\+Response (\begin{DoxyParamCaption}\item[{int}]{code}{, }\item[{const QString \&}]{message}{, }\item[{int}]{user\+ID}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_a786deb4901ac0967248e69748b1003cb_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_ace46b62468d3cbad729a9274ebc170b0}\index{NetworkManager@{NetworkManager}!stopReadingFile@{stopReadingFile}}
+\index{stopReadingFile@{stopReadingFile}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{stopReadingFile()}{stopReadingFile()}}
+{\footnotesize\ttfamily \label{class_network_manager_ace46b62468d3cbad729a9274ebc170b0} 
+void Network\+Manager::\+stop\+Reading\+File (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_network_manager_ad40c7485040c7a94c8e7f901dd50bea9}\index{NetworkManager@{NetworkManager}!testFindUserResponse@{testFindUserResponse}}
+\index{testFindUserResponse@{testFindUserResponse}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{testFindUserResponse()}{testFindUserResponse()}}
+{\footnotesize\ttfamily \label{class_network_manager_ad40c7485040c7a94c8e7f901dd50bea9} 
+void Network\+Manager::\+test\+Find\+User\+Response (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_ad40c7485040c7a94c8e7f901dd50bea9_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_aae8d9b5e13ce1cb33d190ee90ec3e7a4}\index{NetworkManager@{NetworkManager}!unregResponse@{unregResponse}}
+\index{unregResponse@{unregResponse}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{unregResponse}{unregResponse}}
+{\footnotesize\ttfamily \label{class_network_manager_aae8d9b5e13ce1cb33d190ee90ec3e7a4} 
+void Network\+Manager::\+unreg\+Response (\begin{DoxyParamCaption}\item[{int}]{code}{, }\item[{const QString \&}]{message}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_aae8d9b5e13ce1cb33d190ee90ec3e7a4_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_network_manager_a5d0e1cda6914ec25c4043a55f258f7f6}\index{NetworkManager@{NetworkManager}!updataListUsers@{updataListUsers}}
+\index{updataListUsers@{updataListUsers}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{updataListUsers}{updataListUsers}}
+{\footnotesize\ttfamily \label{class_network_manager_a5d0e1cda6914ec25c4043a55f258f7f6} 
+void Network\+Manager::\+updata\+List\+Users (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+\Hypertarget{class_network_manager_ad177da7489ca38b94c612752b44de32d}\index{NetworkManager@{NetworkManager}!waitingResponseTimeout@{waitingResponseTimeout}}
+\index{waitingResponseTimeout@{waitingResponseTimeout}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{waitingResponseTimeout}{waitingResponseTimeout}}
+{\footnotesize\ttfamily \label{class_network_manager_ad177da7489ca38b94c612752b44de32d} 
+void Network\+Manager::\+waiting\+Response\+Timeout (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_network_manager_ad177da7489ca38b94c612752b44de32d_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{doc-variable-members}
+\Hypertarget{class_network_manager_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_network_manager_a1abd9976788cc5c346b1dddf32b0ddc4}\index{NetworkManager@{NetworkManager}!awaitngFilesInfo@{awaitngFilesInfo}}
+\index{awaitngFilesInfo@{awaitngFilesInfo}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{awaitngFilesInfo}{awaitngFilesInfo}}
+{\footnotesize\ttfamily \label{class_network_manager_a1abd9976788cc5c346b1dddf32b0ddc4} 
+QQueue$<$QShared\+Pointer$<$\doxymbox{\hyperlink{struct_mess_file}{Mess\+File}}$>$ $>$ Network\+Manager::\+awaitng\+Files\+Info\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_network_manager_ae888e4dd16d167752dbf5ea8705b5105}\index{NetworkManager@{NetworkManager}!bufferForCommands@{bufferForCommands}}
+\index{bufferForCommands@{bufferForCommands}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{bufferForCommands}{bufferForCommands}}
+{\footnotesize\ttfamily \label{class_network_manager_ae888e4dd16d167752dbf5ea8705b5105} 
+QByte\+Array Network\+Manager::\+buffer\+For\+Commands\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_network_manager_ae87507f8a0f689e2a002cdb3f26bd4dc}\index{NetworkManager@{NetworkManager}!bytesRead@{bytesRead}}
+\index{bytesRead@{bytesRead}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{bytesRead}{bytesRead}}
+{\footnotesize\ttfamily \label{class_network_manager_ae87507f8a0f689e2a002cdb3f26bd4dc} 
+qint64 Network\+Manager::\+bytes\+Read = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_network_manager_ab81c975835125c15192ebe8c267bf4fe}\index{NetworkManager@{NetworkManager}!bytesSent@{bytesSent}}
+\index{bytesSent@{bytesSent}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{bytesSent}{bytesSent}}
+{\footnotesize\ttfamily \label{class_network_manager_ab81c975835125c15192ebe8c267bf4fe} 
+qint64 Network\+Manager::\+bytes\+Sent = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_network_manager_ac6d09f1f2ea93b45de01d2f9a140b18b}\index{NetworkManager@{NetworkManager}!description@{description}}
+\index{description@{description}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{description}{description}}
+{\footnotesize\ttfamily \label{class_network_manager_ac6d09f1f2ea93b45de01d2f9a140b18b} 
+QString Network\+Manager::\+description\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_network_manager_a7c7295a60eaaf26437cc81ce9fc9b12f}\index{NetworkManager@{NetworkManager}!downloadWatcher@{downloadWatcher}}
+\index{downloadWatcher@{downloadWatcher}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{downloadWatcher}{downloadWatcher}}
+{\footnotesize\ttfamily \label{class_network_manager_a7c7295a60eaaf26437cc81ce9fc9b12f} 
+QFuture\+Watcher$<$bool$>$\texorpdfstring{$\ast$}{*} Network\+Manager::\+download\+Watcher = nullptr\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_network_manager_a8fe2d0542a51fbda1b7c04dfea0e1413}\index{NetworkManager@{NetworkManager}!firstConnected@{firstConnected}}
+\index{firstConnected@{firstConnected}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{firstConnected}{firstConnected}}
+{\footnotesize\ttfamily \label{class_network_manager_a8fe2d0542a51fbda1b7c04dfea0e1413} 
+bool Network\+Manager::\+first\+Connected = false\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_network_manager_a487746f5d1d5ba031f5360913c65a900}\index{NetworkManager@{NetworkManager}!is\_connected@{is\_connected}}
+\index{is\_connected@{is\_connected}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{is\_connected}{is\_connected}}
+{\footnotesize\ttfamily \label{class_network_manager_a487746f5d1d5ba031f5360913c65a900} 
+bool Network\+Manager::\+is\+\_\+connected\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_network_manager_a0a61d920d2ccbd7b7b1ee90537e7d0be}\index{NetworkManager@{NetworkManager}!m\_current\_user\_id@{m\_current\_user\_id}}
+\index{m\_current\_user\_id@{m\_current\_user\_id}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{m\_current\_user\_id}{m\_current\_user\_id}}
+{\footnotesize\ttfamily \label{class_network_manager_a0a61d920d2ccbd7b7b1ee90537e7d0be} 
+int Network\+Manager::\+m\+\_\+current\+\_\+user\+\_\+id = -\/1\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_network_manager_a7e039a518b4e5c4ad1d611822b960208}\index{NetworkManager@{NetworkManager}!m\_current\_username@{m\_current\_username}}
+\index{m\_current\_username@{m\_current\_username}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{m\_current\_username}{m\_current\_username}}
+{\footnotesize\ttfamily \label{class_network_manager_a7e039a518b4e5c4ad1d611822b960208} 
+QString Network\+Manager::\+m\+\_\+current\+\_\+username\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_network_manager_a041e86220cb237c78323b6c78e2e77a1}\index{NetworkManager@{NetworkManager}!m\_currentSendingPath@{m\_currentSendingPath}}
+\index{m\_currentSendingPath@{m\_currentSendingPath}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{m\_currentSendingPath}{m\_currentSendingPath}}
+{\footnotesize\ttfamily \label{class_network_manager_a041e86220cb237c78323b6c78e2e77a1} 
+QString Network\+Manager::\+m\+\_\+current\+Sending\+Path}
+
+\Hypertarget{class_network_manager_ac151398fdf1dc79f2f4fbbeb0cfc3813}\index{NetworkManager@{NetworkManager}!m\_fileManager@{m\_fileManager}}
+\index{m\_fileManager@{m\_fileManager}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{m\_fileManager}{m\_fileManager}}
+{\footnotesize\ttfamily \label{class_network_manager_ac151398fdf1dc79f2f4fbbeb0cfc3813} 
+\doxymbox{\hyperlink{class_file_manager}{File\+Manager}}\texorpdfstring{$\ast$}{*} Network\+Manager::\+m\+\_\+file\+Manager = nullptr\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_network_manager_a4aa1c6e9bc25eb042e3db8a06f0318d9}\index{NetworkManager@{NetworkManager}!readingFileId@{readingFileId}}
+\index{readingFileId@{readingFileId}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{readingFileId}{readingFileId}}
+{\footnotesize\ttfamily \label{class_network_manager_a4aa1c6e9bc25eb042e3db8a06f0318d9} 
+int Network\+Manager::\+reading\+File\+Id = -\/1\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_network_manager_ad2ade699c9b3f78bf0e9c5eba17f41cb}\index{NetworkManager@{NetworkManager}!readingFileState@{readingFileState}}
+\index{readingFileState@{readingFileState}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{readingFileState}{readingFileState}}
+{\footnotesize\ttfamily \label{class_network_manager_ad2ade699c9b3f78bf0e9c5eba17f41cb} 
+\doxymbox{\hyperlink{class_network_manager_a50a214feb7f0228a9b2d435245d252d2}{Reading\+File\+State}} Network\+Manager::\+reading\+File\+State = \doxymbox{\hyperlink{class_network_manager_a50a214feb7f0228a9b2d435245d252d2a2a29d1a86c30bbf024f815cad447df50}{Not\+File}}\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_network_manager_a89c575c98453e54663491297f206e68d}\index{NetworkManager@{NetworkManager}!responseWaitingTimer@{responseWaitingTimer}}
+\index{responseWaitingTimer@{responseWaitingTimer}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{responseWaitingTimer}{responseWaitingTimer}}
+{\footnotesize\ttfamily \label{class_network_manager_a89c575c98453e54663491297f206e68d} 
+QTimer\texorpdfstring{$\ast$}{*} Network\+Manager::\+response\+Waiting\+Timer\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_network_manager_a3c9b3888eff5d8858224c9f629ca8fa9}\index{NetworkManager@{NetworkManager}!secondConnected@{secondConnected}}
+\index{secondConnected@{secondConnected}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{secondConnected}{secondConnected}}
+{\footnotesize\ttfamily \label{class_network_manager_a3c9b3888eff5d8858224c9f629ca8fa9} 
+bool Network\+Manager::\+second\+Connected = false\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_network_manager_a9ddcabc54689f52bdfe752119bafb90b}\index{NetworkManager@{NetworkManager}!sendingFile@{sendingFile}}
+\index{sendingFile@{sendingFile}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{sendingFile}{sendingFile}}
+{\footnotesize\ttfamily \label{class_network_manager_a9ddcabc54689f52bdfe752119bafb90b} 
+QFile\texorpdfstring{$\ast$}{*} Network\+Manager::\+sending\+File = nullptr\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_network_manager_af14e450137088bb3971ce8ef57d9349f}\index{NetworkManager@{NetworkManager}!sendingFileInfo@{sendingFileInfo}}
+\index{sendingFileInfo@{sendingFileInfo}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{sendingFileInfo}{sendingFileInfo}}
+{\footnotesize\ttfamily \label{class_network_manager_af14e450137088bb3971ce8ef57d9349f} 
+\doxymbox{\hyperlink{struct_sending_mess_file}{Sending\+Mess\+File}}\texorpdfstring{$\ast$}{*} Network\+Manager::\+sending\+File\+Info = nullptr\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_network_manager_a2dcdc9516de3c624815d69ee137767c7}\index{NetworkManager@{NetworkManager}!socketForCommandsAndReceives@{socketForCommandsAndReceives}}
+\index{socketForCommandsAndReceives@{socketForCommandsAndReceives}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{socketForCommandsAndReceives}{socketForCommandsAndReceives}}
+{\footnotesize\ttfamily \label{class_network_manager_a2dcdc9516de3c624815d69ee137767c7} 
+QTcp\+Socket\texorpdfstring{$\ast$}{*} Network\+Manager::\+socket\+For\+Commands\+And\+Receives = nullptr\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_network_manager_a4a0559bf63cb3f078c4ef7de7daacd06}\index{NetworkManager@{NetworkManager}!socketForData@{socketForData}}
+\index{socketForData@{socketForData}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{socketForData}{socketForData}}
+{\footnotesize\ttfamily \label{class_network_manager_a4a0559bf63cb3f078c4ef7de7daacd06} 
+QTcp\+Socket\texorpdfstring{$\ast$}{*} Network\+Manager::\+socket\+For\+Data = nullptr\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_network_manager_ad6d9990eec1489a9d3950f7af220f894}\index{NetworkManager@{NetworkManager}!state@{state}}
+\index{state@{state}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{state}{state}}
+{\footnotesize\ttfamily \label{class_network_manager_ad6d9990eec1489a9d3950f7af220f894} 
+\doxymbox{\hyperlink{class_network_manager_a7cd16668b1f9457857bee0f88ab4750c}{connection\+State}} Network\+Manager::\+state = \doxymbox{\hyperlink{class_network_manager_a7cd16668b1f9457857bee0f88ab4750caf7f705bdd8a8791e4c344543df0de273}{Disconnected}}\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_network_manager_a6e6d7a09d6efcbf1ad5010c004951e9e}\index{NetworkManager@{NetworkManager}!temporaryFile@{temporaryFile}}
+\index{temporaryFile@{temporaryFile}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{temporaryFile}{temporaryFile}}
+{\footnotesize\ttfamily \label{class_network_manager_a6e6d7a09d6efcbf1ad5010c004951e9e} 
+QFile\texorpdfstring{$\ast$}{*} Network\+Manager::\+temporary\+File\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_network_manager_a687b102ddbc7dffe70ae1010bc8fd8f4}\index{NetworkManager@{NetworkManager}!waitingConnectTimer@{waitingConnectTimer}}
+\index{waitingConnectTimer@{waitingConnectTimer}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{waitingConnectTimer}{waitingConnectTimer}}
+{\footnotesize\ttfamily \label{class_network_manager_a687b102ddbc7dffe70ae1010bc8fd8f4} 
+QTimer\texorpdfstring{$\ast$}{*} Network\+Manager::\+waiting\+Connect\+Timer\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_network_manager_a57ef2bef94418f3e084fc4c29b4171be}\index{NetworkManager@{NetworkManager}!waitingDisconnectTimer@{waitingDisconnectTimer}}
+\index{waitingDisconnectTimer@{waitingDisconnectTimer}!NetworkManager@{NetworkManager}}
+\doxysubsubsection{\texorpdfstring{waitingDisconnectTimer}{waitingDisconnectTimer}}
+{\footnotesize\ttfamily \label{class_network_manager_a57ef2bef94418f3e084fc4c29b4171be} 
+QTimer\texorpdfstring{$\ast$}{*} Network\+Manager::\+waiting\+Disconnect\+Timer\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+client/\+app/\+\+App/\+\doxymbox{\hyperlink{networkmanager_8h}{networkmanager.\+h}}\item 
+client/\+app/\+\+App/\+\doxymbox{\hyperlink{networkmanager_8cpp}{networkmanager.\+cpp}}\end{DoxyCompactItemize}

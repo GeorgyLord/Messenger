@@ -1,0 +1,15 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,132,75,159"/>
+<area shape="rect" id="Node000001" href="$class_core_connector.html" title=" " alt="" coords="132,5,241,32"/>
+<area shape="poly" id="edge2_Node000000_Node000001" title=" " alt="" coords="55,118,83,79,121,42,144,31,141,35,124,46,87,83,59,120"/>
+<area shape="rect" id="Node000002" href="$class_database_manager.html" title=" " alt="" coords="123,56,250,83"/>
+<area shape="poly" id="edge3_Node000000_Node000002" title=" " alt="" coords="72,121,121,92,150,81,146,85,124,97,76,125"/>
+<area shape="rect" id="Node000003" href="$class_file_manager.html" title=" " alt="" coords="140,107,232,133"/>
+<area shape="poly" id="edge4_Node000000_Node000003" title=" " alt="" coords="89,134,142,126,138,130,91,139"/>
+<area shape="rect" id="Node000004" href="$class_hash_c_r_c.html" title=" " alt="" coords="145,157,228,184"/>
+<area shape="poly" id="edge5_Node000000_Node000004" title=" " alt="" coords="90,151,147,162,143,165,90,157"/>
+<area shape="rect" id="Node000005" href="$class_network_manager.html" title=" " alt="" coords="126,208,246,235"/>
+<area shape="poly" id="edge6_Node000000_Node000005" title=" " alt="" coords="74,165,124,194,150,207,145,208,121,198,74,170"/>
+<area shape="rect" id="Node000006" href="$class_session_manager.html" title=" " alt="" coords="127,259,246,285"/>
+<area shape="poly" id="edge7_Node000000_Node000006" title=" " alt="" coords="58,169,87,208,124,245,145,258,140,258,121,249,83,212,56,174"/>
+</map>
