@@ -13,8 +13,9 @@ build:
     - qt6
   script:
     - Write-Host "=== Сборка проекта ==="
-    - Remove-Item -Path docs -Recurse -Force -ErrorAction SilentlyContinue
+    - if (Test-Path docs) { Remove-Item -Path docs -Recurse -Force -ErrorAction SilentlyContinue }
     - Set-Location client/app/App
+    - if (Test-Path build) { Remove-Item -Path build -Recurse -Force -ErrorAction SilentlyContinue }
     - mkdir build -Force
     - Set-Location build
     - cmake .. -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=ON
