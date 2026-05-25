@@ -4,9 +4,17 @@ stages:
 
 variables:
   QT_QPA_PLATFORM: offscreen
+  GIT_STRATEGY: clone
+  GIT_DEPTH: 1
 
 before_script:
+  # Включаем поддержку длинных путей на Windows
   - git config core.longpaths true
+  # Удаляем проблемную папку docs перед checkout
+  - if (Test-Path docs) { Remove-Item -Path docs -Recurse -Force -ErrorAction SilentlyContinue }
+  # Очищаем другие временные папки
+  - if (Test-Path "*/build") { Get-ChildItem -Path . -Directory -Recurse -Filter "build" | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue }
+  - if (Test-Path "*/*_autogen") { Get-ChildItem -Path . -Directory -Recurse -Filter "*_autogen" | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue }
 
 build:
   stage: build
@@ -16,8 +24,10 @@ build:
     - qt6
   script:
     - Write-Host "=== Сборка проекта ==="
-    - Remove-Item -Path docs -Recurse -Force -ErrorAction SilentlyContinue
+    # Дополнительная очистка docs на всякий случай
+    - if (Test-Path docs) { Remove-Item -Path docs -Recurse -Force -ErrorAction SilentlyContinue }
     - Set-Location client/app/App
+    - if (Test-Path build) { Remove-Item -Path build -Recurse -Force -ErrorAction SilentlyContinue }
     - mkdir build -Force
     - Set-Location build
     - cmake .. -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=ON
@@ -29,6 +39,10 @@ build:
       - client/app/App/build/packetparser_test.exe
       - client/app/App/build/session_test.exe
     expire_in: 1 week
+  after_script:
+    # Очистка после сборки
+    - Write-Host "=== Очистка временных файлов ==="
+    - if (Test-Path client/app/App/build/CMakeFiles) { Remove-Item -Path client/app/App/build/CMakeFiles -Recurse -Force -ErrorAction SilentlyContinue }
 
 test_db:
   stage: test
