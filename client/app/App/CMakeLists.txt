@@ -28,6 +28,8 @@ qt_add_executable(appApp
     sessionmanager.h
     filemanager.cpp
     filemanager.h
+    filerepository.cpp
+    filerepository.h
 )
 
 add_custom_command(TARGET appApp POST_BUILD
@@ -50,6 +52,7 @@ qt_add_qml_module(appApp
         filemanager.h
         filemanager.cpp
         SOURCES hashcrc.h hashcrc.cpp
+        SOURCES filerepository.h filerepository.cpp
 )
 
 set_target_properties(appApp PROPERTIES
@@ -172,6 +175,7 @@ if(BUILD_TESTS)
         ${TEST_DIR}/test_databasemanager.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/databasemanager.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/sessionmanager.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/filerepository.cpp
     )
     target_compile_options(db_test PRIVATE ${COVERAGE_FLAGS})
     target_link_libraries(db_test
