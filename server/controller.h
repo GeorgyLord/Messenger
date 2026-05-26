@@ -98,7 +98,7 @@ class Controller {
   std::string get_user_data(int client_sd);
   std::string get_user_address(int sd);
   void change_mess_status(int mess_id);
-  int get_awaiting_message(int sd, std::string* cmd, std::string* data);
+  int get_awaiting_message(int sd, std::string& cmd, std::string& data);
   void set_input_data(int sd, const std::string& data);
   int delete_tmp_file(int id);
   std::string handle_download(const std::vector<std::string>& args,

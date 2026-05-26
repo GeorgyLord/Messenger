@@ -448,8 +448,8 @@ void Controller::change_mess_status(int mess_id) {
   delete_tmp_file(mess_id);
 }
 
-int Controller::get_awaiting_message(int client_sd, std::string* cmd,
-                                     std::string* data) {
+int Controller::get_awaiting_message(int client_sd, std::string& cmd,
+                                     std::string& data) {
   MessageResult mesr;
   std::map<int, Session*>::iterator it;
 

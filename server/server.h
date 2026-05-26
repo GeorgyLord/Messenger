@@ -12,7 +12,6 @@
 // Constants
 const int kDefaultTcpPort = 8002;
 const size_t kPacketSize = 4096;
-const size_t kPacketSizeData = 1024 * 1024;
 
 const char kPromptStr[] = "Welcome to Messenger. NetID = ";
 
@@ -40,10 +39,10 @@ class Server {
   void create_sockets();
   void bind_sockets();
   void make_sockets_listen();
-  void set_sockets(int* max_socket_descriptor, fd_set* readfds);
+  void set_sockets(int& max_socket_descriptor, fd_set& readfds);
   void accept_connections_from_data();
   void accept_connections_from_command();
-  void handle_clients_requests(fd_set* readfds);
+  void handle_clients_requests(fd_set& readfds);
   void send_and_receive_data(char* buffer, int sd);
 };
 

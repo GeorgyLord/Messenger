@@ -78,7 +78,7 @@ int main(int argc, char* argv[]) {
     return 1;
   }
 
-  daemonize();
+  //daemonize();
   Server server(port, &db);
 
   server.create_tmp_dir(kTempDirName);
