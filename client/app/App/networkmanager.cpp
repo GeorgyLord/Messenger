@@ -339,6 +339,12 @@ void NetworkManager::emitCommandSignals(const QVariant& command) {
       current_chat_id = DatabaseManager::instance()->createChat(partnerName);
     }
 
+    DatabaseManager::instance()->saveMessage(
+        messFile->message->id, current_chat_id, messFile->message->text,
+        messFile->message->sender, messFile->message->recipient, 1,
+        QDateTime::currentDateTime().toSecsSinceEpoch(),
+        1, getDownloadFolder() + "/" + messFile->file->fileName);
+
     if (readingFileState == NotFile) {
       readingFileState = ReadyForReading;
     }
