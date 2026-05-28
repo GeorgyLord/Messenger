@@ -1,103 +1,104 @@
-// Copyright 2024 BlueBird Team
-
 #pragma once
 
 #include <mysql/mysql.h>
 #include <algorithm>
-#include <cstdlib>
+#include <string>
 #include <cstring>
 #include <sstream>
-#include <string>
 #include <vector>
+#include <cstdlib>
 
-#include "old_logger.h"  // NOLINT(build/include_subdir)
+#include "old_logger.h"
 
-const char kDbName[] = "messenger_db";
-const char kUsersLimit[] = "10";
-const char kFilesLimit[] = "10";
-const char kHistoryLimit[] = "100";
+#define DB_NAME "messenger_db"
 
-// Message status constants
-const int kStatusNone = -1;
-const int kStatusAwaiting = 0;
-const int kStatusDelivered = 1;
-const int kStatusAny = 2;
 
-// Role constants
-const int kRoleSender = 0;
-const int kRoleReceiver = 1;
-const int kRoleAny = 2;
+#define USERS_LIMIT   "10"
+#define FILES_LIMIT   "10"
+#define HISTORY_LIMIT "100" // This requires some thought. Ideally, the history should fit into a 4KB buffer.
+
+using namespace std;
+
+enum {
+    STATUS_NONE = -1,
+    STATUS_AWAITING = 0,
+    STATUS_DELIVERED = 1,
+    STATUS_ANY = 2
+};
+
+enum
+{
+    ROLE_SENDER = 0,
+    ROLE_RECEIVER = 1,
+    ROLE_ANY = 2
+};
 
 struct FileResult {
-  int id;
-  uintmax_t size;
-  uintmax_t hash;
-  std::string description;
+    int id;
+    uintmax_t size; 
+    uintmax_t hash;
+    string description;
 };
 
 struct UserResult {
-  int id;
-  std::string name;
-  std::string description;
+    int id;
+    string name;
+    string description;
 };
 
 struct MessageResult {
-  int id;
-  std::string sender;
-  std::string receiver;
-  std::string context;
-  std::string attached_file;
-  std::string date_time;
-  int status;
+    int id;
+    string sender;   
+    string receiver; 
+    string context;
+    string Attached_file;
+    string date_time;
+    int status;
 };
 
 struct Owner {
-  int user_id;
-  std::string local_file_name;
+    int user_id;
+    string local_file_name;
 };
 
-class DataBase {
- public:
-  DataBase();
-  ~DataBase();
+class DataBase
+{
+private:
+    MYSQL* conn;
 
-  bool is_connected() const { return conn_ != nullptr; }
 
-  int new_account(const std::string& name, const std::string& pass,
-                  const std::string& desc);
-  int del_account(const std::string& name);
-  int user_auth(std::string& name, std::string& pass);
+    int IsSharedFileExists(uintmax_t size, uintmax_t crc32);
+    int AddFileBinding(int fileID, int UserID, const string& local_file_name);
 
-  int find_user(const std::string& name, std::vector<UserResult>* result);
-  int get_user_id(const std::string& name);
-  bool check_user_id(const std::string& id);
+public:
+    DataBase();
+    ~DataBase();
 
-  int new_shared_file(const std::string& desc, const std::string& name,
-                      uintmax_t size, uintmax_t crc32, int user_id);
-  int del_shared_file(int file_id, int user_id);
-  int find_shared_file(const std::string& desc,
-                       std::vector<FileResult>* result);
-  bool check_file_id(int file_id, int user_id);
+    bool IsConnect() { return conn ? true : false; }
 
-  int new_message(std::string& sender_name, int receiver_id,
-                  const std::string& text,
-                  const std::string& attach_file_name, int status);
-  int get_message_status(int mess_id);
-  int set_message_status(int mess_id);
-  int get_history(const std::string& user, int role, int status,
-                  std::vector<MessageResult>* result);
-  bool check_mess_id(int mess_id);
+    int NewAccount(string& name, string& pass, const string& desc);
+    int DelAccount(const string& name);
+    int UserAuth(string& name, string& pass);
 
-  int new_log_record(const std::string& str);
+    int FindUser(const string& name, vector<UserResult>* pRes); 
+    int GetUserID(const string& name);
+    bool CheckUserID(const string& id);
 
-  int get_file_owners(int file_id, std::vector<Owner>* result);
-  int update_file_counter(int file_id);
-  uintmax_t get_file_size(int file_id);
+    int NewSharedFile(const string& desc, const string& name, uintmax_t size, uintmax_t crc32, int userID); 
+    int DelSharedFile(int fileID, int UserID); 
+    int FindSharedFile(const string& desc, vector<FileResult>* pRes); 
+    bool CheckFileID(int FileID, int UserID);
 
- private:
-  MYSQL* conn_;
+    int NewMessage(string& sender_name, int receiverID, const string& text, const string& attach_file_name, int status); 
+    int GetMessageStatus(int messID);
+    int SetMessageStatus(int messID);
+    int GetHistory(string& user, int role, int status, vector<MessageResult>* pRes);
+    bool CheckMessID(int messID);
 
-  int is_shared_file_exists(uintmax_t size, uintmax_t crc32);
-  int add_file_binding(int file_id, int user_id,
-                       const std::string& local_file_name);
+    int NewLogRecord(const string& str);
+
+    int GetFileOwners(int fileID, vector<Owner>* pRes); 
+    int UpdateFileCounter(int fileID);
+    uintmax_t GetFileSize(int fileID);
 };
+
