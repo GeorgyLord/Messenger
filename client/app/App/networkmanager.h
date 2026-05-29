@@ -188,6 +188,7 @@ class NetworkManager : public QObject {
   QString m_current_username;
   QString description;
   FileManager* m_fileManager = nullptr;
+  // QString m_path_sending_file =
 };
 
 #endif  // CLIENT_APP_APP_NETWORKMANAGER_H_
