@@ -103,6 +103,7 @@ int main(int argc, char *argv[]) {
             }
         }
         fileManager->updateDownloadProgress();
+        // FileManager::instance()->loadFilesFromDatabase();
     });
     QObject::connect(client, &NetworkManager::loginSuccess, [statusTimer]() {
         qDebug() << "[Main->StatusTimer] запускаем таймер статусов";

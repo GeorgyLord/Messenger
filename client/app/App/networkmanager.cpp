@@ -563,9 +563,9 @@ void NetworkManager::sendFile(const QString& path) {
 }
 
 void NetworkManager::sendChunk() {
-  qDebug() << "[NM] 007";
-  qDebug() << "[NM] sendingFile = " << this->sendingFile;
-  qDebug() << "[NM] sendingFileInfo = " << this->sendingFileInfo;
+  //qDebug() << "[NM] 007";
+  //qDebug() << "[NM] sendingFile = " << this->sendingFile;
+  //qDebug() << "[NM] sendingFileInfo = " << this->sendingFileInfo;
   QByteArray data =
       sendingFile->read(qMin(64 * 1024, sendingFileInfo->fileSize - bytesSent));
 
@@ -585,6 +585,7 @@ void NetworkManager::sendChunk() {
       m_fileManager->updateFileInList(sendingFileInfo->fileName, updateData);
     }
   }
+  FileManager::instance()->loadFilesFromDatabase();
   emit currentProgress;
 }
 

@@ -50,12 +50,12 @@ bool FileRepository::saveFileRecord(const QString& filename,
                                     double progress,
                                     const QString& status,
                                     bool isDownload) {
+
     QSqlQuery query;
     query.prepare(R"(
         INSERT OR REPLACE INTO local_files
         (filename, path, size, progress, status, is_download, timestamp)
-        VALUES (:filename, :path, :size, :progress, :status,
-                :is_download, :timestamp)
+        VALUES (:filename, :path, :size, :progress, :status, :is_download, :timestamp)
     )");
 
     query.bindValue(":filename", filename);

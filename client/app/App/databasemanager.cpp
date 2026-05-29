@@ -45,6 +45,14 @@ bool DatabaseManager::initialize(const QString& dbPath) {
   return createTables();
 }
 
+qint64 DatabaseManager::getFileSize(const QString& filePath) {
+    QFileInfo fi(filePath);
+    if (fi.exists()) {
+        return fi.size();
+    }
+    return 0;
+}
+
 bool DatabaseManager::createTables() {
   qDebug() << "[DatabaseManager] Проверка/создание таблиц...";
 
@@ -674,6 +682,7 @@ bool DatabaseManager::saveFileRecord(const QString& filename,
                                      const QString& path, qint64 size,
                                      double progress, const QString& status,
                                      bool isDownload) {
+  qDebug() << "[DB->saveFileRecord] filename =" << filename;
   return FileRepository::saveFileRecord(filename, path, size, progress, status,
                                         isDownload);
 }
