@@ -39,6 +39,9 @@ bool DatabaseManager::initialize(const QString& dbPath) {
     return false;
   }
   qDebug() << "[DatabaseManager] База данных открыта:" << path;
+
+  qDebug() << "[DatabaseManager] Обнуляем статусы пользователей";
+  resetOnlineStatuses();
   return createTables();
 }
 
@@ -690,4 +693,14 @@ bool DatabaseManager::deleteFileRecord(const QString& path) {
 
 bool DatabaseManager::clearSharedFiles(const QString& folderPath) {
   return FileRepository::clearSharedFiles(folderPath);
+}
+
+void DatabaseManager::resetOnlineStatuses() {
+    QSqlQuery query;
+    if (!query.exec("UPDATE local_users SET is_online = 0")) {
+        qDebug() << "[DatabaseManager] Ошибка при сбросе статусов online:"
+                 << query.lastError().text();
+    } else {
+        qDebug() << "[DatabaseManager] Все пользователи переведены в offline при запуске.";
+    }
 }

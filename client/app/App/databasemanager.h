@@ -105,6 +105,7 @@ class DatabaseManager : public QObject {
   NetworkManager* m_networkManager = nullptr;
   // DatabaseManager() = default;
   static DatabaseManager* m_instance;
+  void resetOnlineStatuses();
 };
 
 #endif  // CLIENT_APP_APP_DATABASEMANAGER_H_
