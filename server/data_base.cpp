@@ -71,7 +71,8 @@ int DataBase::NewAccount(string& name, string& pass, const string& desc)
 int DataBase::DelAccount(const string& name)
 {
     stringstream query;
-
+    
+    sanitize(name);
     query << "DELETE FROM Users WHERE User = ";
     query << "'" << name << "'";
 
@@ -112,6 +113,8 @@ int DataBase::FindUser(const string& name, vector<UserResult>* pRes)
     stringstream query;
     MYSQL_RES* res;
     MYSQL_ROW row;
+
+    sanitize(name);
 
     query << "SELECT ID, User, Description FROM Users WHERE User LIKE '%" << name << "%' LIMIT " USERS_LIMIT; 
 
@@ -168,6 +171,8 @@ int DataBase::GetUserID(const string& name)
     MYSQL_ROW row;
     int userID = 0; 
 
+    sanitize(name);
+
     query << "SELECT ID FROM Users WHERE User = '" << name << "'"; 
 
     if (mysql_query(conn, query.str().c_str())) return false;
@@ -192,6 +197,8 @@ int DataBase::NewSharedFile(const string& desc, const string& name, uintmax_t si
 {
     stringstream query;
 
+    sanitize(desc);
+    sanitize(name);
     
     int fileID = IsSharedFileExists(size, crc32);
     if (fileID > 0)
@@ -238,6 +245,8 @@ int DataBase::FindSharedFile(const string& desc, vector<FileResult>* pRes)
     stringstream query;
     MYSQL_RES* res;
     MYSQL_ROW row;
+
+    sanitize(desc);
 
     query << "SELECT ID, File_size, Hash_sum, Description "
           << "FROM Files WHERE Description LIKE '%" << desc << "%' LIMIT " FILES_LIMIT;
@@ -294,6 +303,10 @@ int DataBase::NewMessage(string& sender_name, int receiverID, const string& text
 {
     stringstream query;
     
+    sanitize(sender_name);
+    sanitize(text);
+    sanitize(attach_file_name);
+
     query << "INSERT INTO Messages (Sender, Receiver, Context, Attached_file, Status) VALUES(";
     query << "'" << sender_name << "', "; 
     query << "(SELECT User FROM Users WHERE ID = " << receiverID << "), "; 
@@ -353,7 +366,8 @@ int DataBase::GetHistory(string& user, int role, int status, vector<MessageResul
     MYSQL_RES* res;
     MYSQL_ROW row;
 
-    
+    sanitize(user);
+
     query << "SELECT ID, Sender, Receiver, Context, Attached_file, Created_at, Status FROM Messages WHERE ";
 
     if (role == ROLE_SENDER)
@@ -448,6 +462,8 @@ int DataBase::IsSharedFileExists(uintmax_t size, uintmax_t crc32)
 int DataBase::AddFileBinding(int fileID, int userID, const string& local_file_name)
 {
     stringstream query;
+
+    sanitize(local_file_name);
 
     query << "INSERT INTO Bindings (User_ID, File_ID, File_name) VALUES(";
     query << userID << ", ";
