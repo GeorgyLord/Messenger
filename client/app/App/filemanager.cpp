@@ -72,8 +72,8 @@ void FileManager::updateFileInList(const QString& fileName,
   if (!found) {
     m_files.append(data);
   }
-  // qDebug() << "----------";
-  // qDebug() << m_files.size();
+  qDebug() << "----------";
+  qDebug() << m_files.size();
   emit filesChanged();
 }
 
@@ -144,7 +144,7 @@ void FileManager::startTrackFile(int fileID, const QString& file_path,
 }
 
 void FileManager::updateDownloadProgress() {
-  QString downloadFolder = m_networkManager->getDownloadFolder();
+  //QString downloadFolder = m_networkManager->getDownloadFolder();
 
   /*
   for (int i = 0; i < m_files.size(); ++i) {
@@ -186,6 +186,7 @@ void FileManager::updateDownloadProgress() {
   */
   // emit filesChanged();
 
+  /*
   bool changed = false;
 
   for (int i = 0; i < m_files.size(); ++i) {
@@ -237,6 +238,45 @@ void FileManager::updateDownloadProgress() {
   if (changed) {
     emit filesChanged();
   }
+  */
+  bool changed = false;
+
+  for (int i = 0; i < m_files.size(); ++i) {
+      QVariantMap fileMap = m_files[i].toMap();
+      QString localPath = fileMap["localPath"].toString();
+      bool isDownload = fileMap["isDownload"].toBool();
+
+      if (localPath.isEmpty()) continue;
+
+      QFileInfo fileInfo(localPath);
+      if (fileInfo.exists()) {
+          qint64 currentSizeOnDisk = fileInfo.size();
+          qint64 totalSize = parseSizeStringToBytes(fileMap["fileSize"].toString());
+
+          if (totalSize > 0) {
+              double newProgress = static_cast<double>(currentSizeOnDisk) / totalSize;
+              newProgress = qMin(1.0, newProgress);
+
+              // Сравниваем текущий прогресс в модели с новым
+              if (qAbs(fileMap["progress"].toDouble() - newProgress) > 0.01) {
+                  fileMap["progress"] = newProgress;
+
+                  // Определяем статус
+                  QString newStatus = isDownload ? (newProgress >= 1.0 ? "Завершено" : "Загрузка...") : "Раздается";
+                  fileMap["status"] = newStatus;
+
+                  // !!! ВАЖНО: Сохраняем новый прогресс в БД
+                  DatabaseManager::instance()->updateFileProgress(localPath, newProgress, newStatus);
+
+                  m_files[i] = fileMap;
+                  changed = true;
+              }
+          }
+      }
+  }
+  if (changed) {
+      emit filesChanged();
+  }
 }
 
 qint64 FileManager::parseSizeStringToBytes(const QString& sizeStr) {
@@ -268,11 +308,23 @@ void FileManager::loadFilesFromDatabase() {
   m_files.clear();
 
   for (QVariantMap& fileData : dbFiles) {
-    qint64 bytes = fileData["fileSize"].toLongLong();
-    fileData["fileSize"] = formatSize(bytes);
-    fileData.remove("fileSizeBytes");
+    // qint64 bytes = fileData["fileSize"].toLongLong();
+    // fileData["fileSize"] = formatSize(bytes);
+    // //fileData.remove("fileSizeBytes");
+    // fileData["isDownload"] = 0;
+    // fileData["fileName"] = "fileName";
 
-    m_files.append(fileData);
+    QVariantMap uiItem;
+    uiItem["fileName"] = fileData["filename"].toString();
+    uiItem["localPath"] = fileData["path"].toString();
+    qint64 sizeInBytes = fileData["size"].toLongLong();
+    uiItem["fileSize"] = formatSize(sizeInBytes);
+    uiItem["progress"] = fileData["progress"].toDouble();
+    uiItem["status"] = fileData["status"].toString();
+    uiItem["isDownload"] = fileData["is_download"].toBool();
+    uiItem["speed"] = "0 B/s";
+
+    m_files.append(uiItem);
   }
 
   qDebug() << "[FM] Загружено файлов из БД:" << m_files.size();

@@ -20,8 +20,7 @@ void CoreConnector::setNetworkManager(NetworkManager* nm) {
 void CoreConnector::setMessageModel(MessageModel* mm) { m_messageModel = mm; }
 
 void CoreConnector::login(const QString& username, const QString& password) {
-  qDebug() << "[core connector] Login username:" << username
-           << " password:" << password;
+  qDebug() << "[core connector] Login username:" << username;
   m_networkManager->sendLogin(username, password);
 }
 

@@ -327,8 +327,10 @@ Item  {
 
             if (chosenFilePath !== ""){
               //var fileNameOnly = chosenFilePath.split('/').pop();
+              var fileSize = databaseManager.getFileSize(chosenFilePath)
               console.log("Отпрвка файла (кому):", currentChatPartner, partnerId, chosenFilePath)
               databaseManager.qsaveMessage(-1, chatId, teee.text, myName, partnerName, 0, currentTime, 1, chosenFilePath)
+              fileManager.startTrackFile(-1, chosenFilePath, fileSize, 0)
               networkManager.sendMessFile(partnerId, teee.text, chosenFilePath);
             }
             else{

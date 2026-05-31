@@ -339,6 +339,12 @@ void NetworkManager::emitCommandSignals(const QVariant& command) {
       current_chat_id = DatabaseManager::instance()->createChat(partnerName);
     }
 
+    DatabaseManager::instance()->saveMessage(
+        messFile->message->id, current_chat_id, messFile->message->text,
+        messFile->message->sender, messFile->message->recipient, 1,
+        QDateTime::currentDateTime().toSecsSinceEpoch(),
+        1, getDownloadFolder() + "/" + messFile->file->fileName);
+
     if (readingFileState == NotFile) {
       readingFileState = ReadyForReading;
     }
@@ -557,9 +563,9 @@ void NetworkManager::sendFile(const QString& path) {
 }
 
 void NetworkManager::sendChunk() {
-  qDebug() << "[NM] 007";
-  qDebug() << "[NM] sendingFile = " << this->sendingFile;
-  qDebug() << "[NM] sendingFileInfo = " << this->sendingFileInfo;
+  //qDebug() << "[NM] 007";
+  //qDebug() << "[NM] sendingFile = " << this->sendingFile;
+  //qDebug() << "[NM] sendingFileInfo = " << this->sendingFileInfo;
   QByteArray data =
       sendingFile->read(qMin(64 * 1024, sendingFileInfo->fileSize - bytesSent));
 
@@ -579,6 +585,7 @@ void NetworkManager::sendChunk() {
       m_fileManager->updateFileInList(sendingFileInfo->fileName, updateData);
     }
   }
+  FileManager::instance()->loadFilesFromDatabase();
   emit currentProgress;
 }
 

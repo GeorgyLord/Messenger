@@ -42,6 +42,7 @@ class DatabaseManager : public QObject {
 
   // int saveMessage(const QString &text, const int &id_sender, const int
   // &id_recipient, int status, qint64 time);
+  Q_INVOKABLE qint64 getFileSize(const QString& filePath);
   int saveMessage(int id, int id_chat, const QString& text,
                   const QString& sender, const QString& recipient, int status,
                   qint64 timestamp, bool isFile = false, QString filePath = "");
@@ -88,7 +89,7 @@ class DatabaseManager : public QObject {
   bool assignServerId(int serverId, int newStatus);
   Q_INVOKABLE bool getUserOnlineStatus(const QString& username);
   Q_INVOKABLE bool openFolderAndSelectFile(const QString& localPath);
-  bool saveFileRecord(const QString& filename, const QString& path, qint64 size,
+  Q_INVOKABLE bool saveFileRecord(const QString& filename, const QString& path, qint64 size,
                       double progress, const QString& status, bool isDownload);
   bool updateFileProgress(const QString& path, double progress,
                           const QString& status);
@@ -105,6 +106,7 @@ class DatabaseManager : public QObject {
   NetworkManager* m_networkManager = nullptr;
   // DatabaseManager() = default;
   static DatabaseManager* m_instance;
+  void resetOnlineStatuses();
 };
 
 #endif  // CLIENT_APP_APP_DATABASEMANAGER_H_

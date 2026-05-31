@@ -81,8 +81,8 @@ int main(int argc, char *argv[]) {
     engine.loadFromModule("App", "Main");
 
 
-    QString host = "192.168.1.10";
-    qint32 port = 8000;
+    QString host = "188.127.254.3";
+    qint32 port = 8002;
 
     client->connectToServer(host, port);
 
@@ -103,6 +103,7 @@ int main(int argc, char *argv[]) {
             }
         }
         fileManager->updateDownloadProgress();
+        // FileManager::instance()->loadFilesFromDatabase();
     });
     QObject::connect(client, &NetworkManager::loginSuccess, [statusTimer]() {
         qDebug() << "[Main->StatusTimer] запускаем таймер статусов";
