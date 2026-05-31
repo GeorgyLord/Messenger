@@ -87,23 +87,27 @@ int main(int argc, char *argv[]) {
     client->connectToServer(host, port);
 
     QTimer *statusTimer = new QTimer(&app);
-    statusTimer->setInterval(5000);
+    statusTimer->setInterval(3000);
+    QStringList *partnersList = new QStringList();
 
-    QObject::connect(statusTimer, &QTimer::timeout,
-                     [client, databaseManager, fileManager]() {
-        if (!SessionManager::instance()->username().isEmpty()) {
-            QStringList partners = databaseManager->getChatPartnersList();
-            for (const QString &partner : partners) {
-                int partnerId = databaseManager->getUserIdByUsername(partner);
-                if (partnerId != -1) {
-                    qDebug() << "[Main->StatusTimer] Запрос статуса для:"
-                             << partner << "ID:" << partnerId;
-                    client->sendStatusUser(partnerId);
-                }
+    QObject::connect(statusTimer, &QTimer::timeout, [client, databaseManager, fileManager, partnersList]() {
+        fileManager->updateDownloadProgress();
+        if (SessionManager::instance()->username().isEmpty()) {
+            partnersList->clear();
+            return;
+        }
+        if (partnersList->isEmpty()) {
+            *partnersList = databaseManager->getChatPartnersList();
+        }
+        if (!partnersList->isEmpty()) {
+            QString partner = partnersList->takeFirst();
+            int partnerId = databaseManager->getUserIdByUsername(partner);
+
+            if (partnerId != -1) {
+                qDebug() << "[Main->StatusTimer] Поочередный запрос статуса для:" << partner << "ID:" << partnerId;
+                client->sendStatusUser(partnerId);
             }
         }
-        fileManager->updateDownloadProgress();
-        // FileManager::instance()->loadFilesFromDatabase();
     });
     QObject::connect(client, &NetworkManager::loginSuccess, [statusTimer]() {
         qDebug() << "[Main->StatusTimer] запускаем таймер статусов";
