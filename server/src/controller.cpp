@@ -495,7 +495,8 @@ string Controller::handle_mess(vector<string>& args, int client_sd)
         status = STATUS_AWAITING;
         response = MESSAGE_AWAITING;
     }
-    mess_id = db->NewMessage(username, stoi(args[1]), args[2], string(), status);
+    string empty_file;
+    mess_id = db->NewMessage(username, stoi(args[1]), args[2], empty_file, status);
     
     
     if (receiver_sd != -1)

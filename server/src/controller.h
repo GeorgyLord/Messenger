@@ -14,7 +14,7 @@
 
 
 #define PARAM_SEPARATOR '\t'
-#define TEMP_DIR_NAME   "/home/site2/app/TEMP"
+#define TEMP_DIR_NAME   "/home/Alexx/P2P_Messenger/server/build"
 #define PACKET_SIZE_DATA (1024 * 1024)
 
 #define CMD_REGISTER            "register"    
