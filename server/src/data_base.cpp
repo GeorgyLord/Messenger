@@ -193,9 +193,10 @@ int DataBase::GetUserID(string& name)
     return userID; // if not found return 0
 }
 
-int DataBase::NewSharedFile(string& desc, string& name, uintmax_t size, uintmax_t crc32, int userID)
+pair<int,int> DataBase::NewSharedFile(string& name, string& desc, uintmax_t size, uintmax_t crc32, int userID)
 {
     stringstream query;
+    int status = 0; //0 - New file, 1 - duplicated file
 
     sanitize(desc);
     sanitize(name);
@@ -204,8 +205,8 @@ int DataBase::NewSharedFile(string& desc, string& name, uintmax_t size, uintmax_
     if (fileID > 0)
     {
         
-        if (AddFileBinding(fileID, userID, name)) return -1;
-        return fileID;
+        if (AddFileBinding(fileID, userID, name)) return {-1,-1};
+        return {fileID, status};
     }
 
     query << "INSERT INTO Files (Description, File_size, Hash_sum) VALUES(";
@@ -213,13 +214,13 @@ int DataBase::NewSharedFile(string& desc, string& name, uintmax_t size, uintmax_
     query << size << ", ";
     query << crc32 << ")";
 
-    if (mysql_query(conn, query.str().c_str())) return -1;
+    if (mysql_query(conn, query.str().c_str())) return {-1,-1};
 
     fileID = (int)mysql_insert_id(conn); 
 
     
-    if (AddFileBinding(fileID, userID, name)) return -1;
-    return fileID;
+    if (AddFileBinding(fileID, userID, name)) return {-1,-1};
+    return {fileID, status+1};
 
 }
 

@@ -14,7 +14,7 @@
 
 
 #define PARAM_SEPARATOR '\t'
-#define TEMP_DIR_NAME   "/home/Alexx/P2P_Messenger/server/build"
+#define TEMP_DIR_NAME   "/home/sasha/Continue_p2p/server/build"
 #define PACKET_SIZE_DATA (1024 * 1024)
 
 #define CMD_REGISTER            "register"    
@@ -61,6 +61,9 @@
 #define MESSAGE_DELIVERED            "202: delivered messID="
 #define MESSAGE_AWAITING 	     "301: awaiting messID="
 #define DOWNLOAD_AWAITING            "302: awaiting fileID="
+#define SUCCESFULL_SHARE             "201: shared fileID="
+#define SUCCESFULL_DUPLICATE         "201: duplicated fileID="
+#define SUCCESFULL_REMOVE            "204: removed fileID="
 
 #define NEED_FOR_ACCOUNT             "332: Need account for login\n"
 #define INVALID_USERNAME             "430: Invalid username\n"
@@ -111,6 +114,8 @@ private:
         string handle_mess(vector<string>& args, int client_sd);
         string handle_status_mess(string& mess_id, int client_sd);
         string handle_mess_file(vector<string>& args, int client_sd);
+        string handle_file_share(vector<string>& args, int client_sd);
+        string handle_file_del(string& fileID, int client_sd);
 
 
         string handle_help();

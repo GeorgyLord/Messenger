@@ -202,6 +202,16 @@ string Controller::handle_command(char* command, int client_sd)
     {
         return handle_download(splitted_cmd, client_sd);
     }
+    
+    if (splitted_cmd[0] == CMD_FILE_SHARE && splitted_cmd.size() == 5)
+    {
+        return handle_file_share(splitted_cmd, client_sd);
+    }
+    
+    if (splitted_cmd[0] == CMD_FILE_DEL && splitted_cmd.size() == 2)
+    {
+        return handle_file_del(splitted_cmd[1], client_sd);
+    }
   
     if (splitted_cmd[0] == HELP_COMMAND)
         return handle_help();
@@ -852,3 +862,42 @@ string Controller::handle_data(vector<string>& args, int client_sd)
     return "";
 }
 */
+
+
+string Controller::handle_file_share(vector<string>& args, int client_sd) 
+{
+    CHECK_SESSION(); 
+    
+    pair<int,int> file = db->NewSharedFile(args[1], args[2], stoi(args[3]), stoi(args[4]), online_users[client_sd]->user_id);
+    
+    if (file.first <= 0)
+    {
+        return INTERNAL_SERVER_ERROR;
+    }
+
+    if(file.second == 0) return SUCCESFULL_SHARE + to_string(file.first);
+
+    return SUCCESFULL_DUPLICATE + to_string(file.first);
+
+}
+
+
+string Controller::handle_file_del(string& fileID, int client_sd) 
+{
+    CHECK_SESSION(); 
+    
+    int value = db->DelSharedFile(stoi(fileID), online_users[client_sd]->user_id);
+    
+    if(value) return INTERNAL_SERVER_ERROR;
+    
+    return SUCCESFULL_REMOVE + fileID;
+
+}
+
+
+
+
+
+
+
+

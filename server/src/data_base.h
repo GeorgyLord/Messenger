@@ -84,7 +84,7 @@ public:
     int GetUserID(string& name);
     bool CheckUserID(const string& id);
 
-    int NewSharedFile(string& desc,string& name, uintmax_t size, uintmax_t crc32, int userID);
+    pair<int,int> NewSharedFile(string& name,string& desc, uintmax_t size, uintmax_t crc32, int userID);
     int DelSharedFile(int fileID, int UserID);
     int FindSharedFile(string& desc, vector<FileResult>* pRes);
     bool CheckFileID(int FileID, int UserID);
