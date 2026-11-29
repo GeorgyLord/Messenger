@@ -1,4 +1,8 @@
 # Игнорировать папки сборки
+.vscode/
+*.db
+*.sqlite
+
 build/
 */build/
 */*/build/
