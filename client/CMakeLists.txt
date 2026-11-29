@@ -7,7 +7,7 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 set(CMAKE_AUTOUIC ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Core Quick Sql Network QuickControls2)
+find_package(Qt6 REQUIRED COMPONENTS Core Quick Sql Network QuickControls2 Widgets )
 
 qt_standard_project_setup(REQUIRES 6.8)
 
@@ -30,6 +30,9 @@ qt_add_executable(appApp
     src/filemanager.h
     src/filerepository.cpp
     src/filerepository.h
+    ui/mainwindow.ui
+    ui/mainwindow.cpp
+    ui/mainwindow.h
 )
 
 add_custom_command(TARGET appApp POST_BUILD
@@ -71,6 +74,7 @@ target_link_libraries(appApp
         Qt6::Sql
         Qt6::Network
         Qt6::QuickControls2
+        Qt6::Widgets
 )
 
 include(GNUInstallDirs)

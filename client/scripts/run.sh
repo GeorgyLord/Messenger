@@ -9,7 +9,7 @@ export PATH="/c/msys64/ucrt64/bin:$PATH"
 # export PATH="/ucrt64/bin:$PATH"
 
 # Когда нужно создать или обновить build
-# cmake -B build -G "MinGW Makefiles" -DBUILD_TESTING=OFF
+cmake -B build -G "MinGW Makefiles" -DBUILD_TESTING=OFF
 
 # Если нужно собрать exe
 cmake --build build -j4
