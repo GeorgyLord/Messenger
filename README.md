@@ -1,8 +1,7 @@
-![pipeline status](https://gitlab.informatics.ru/2025-2026/hse/s105d/final-project-team-2/badges/main/pipeline.svg)
-
 # P2P Мессенджер с файлообменником
 Кроссплатформенный мессенджер с текстовыми сообщениями и передачей файлов.
 Сервер на чистом C, клиент на Qt/QML. Поддержка Windows и Linux.
+
 ## 👥 Команда
 
 |             Роль             |        Имя        |
