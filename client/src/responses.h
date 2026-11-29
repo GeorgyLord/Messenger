@@ -3,7 +3,7 @@
 #ifndef CLIENT_APP_APP_RESPONSES_H_
 #define CLIENT_APP_APP_RESPONSES_H_
 
-#include <messagemodel.h>
+#include "messagemodel.h"
 
 #include <QString>
 

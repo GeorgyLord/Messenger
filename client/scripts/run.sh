@@ -8,10 +8,11 @@ export PATH="/c/msys64/ucrt64/bin:$PATH"
 # или:
 # export PATH="/ucrt64/bin:$PATH"
 
+# Когда нужно создать или обновить build
 # cmake -B build -G "MinGW Makefiles" -DBUILD_TESTING=OFF
 
 # Если нужно собрать exe
-# cmake --build build -j4
+cmake --build build -j4
 
 # Посик .exe
 # find build -maxdepth 2 -name "*.exe"
@@ -21,3 +22,10 @@ export PATH="/c/msys64/ucrt64/bin:$PATH"
 "$SCRIPT_DIR/../build/appApp.exe" "$@"
 
 # ./../build/appApp.exe
+
+
+
+
+
+
+

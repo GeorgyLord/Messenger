@@ -5,7 +5,7 @@
 #include <QDebug>
 #include <QSqlQuery>
 
-#include <networkmanager.h> // NOLINT
+#include "networkmanager.h" // NOLINT
 #include "databasemanager.h" // NOLINT
 
 MessageModel::MessageModel(DatabaseManager* db, QObject* parent)

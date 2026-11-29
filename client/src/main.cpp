@@ -17,20 +17,13 @@
 #include "networkmanager.h" // NOLINT
 #include "sessionmanager.h" // NOLINT
 #include "hashcrc.h" // NOLINT
-
+// #include "core/AppController.h"
 
 int main(int argc, char *argv[]) {
     QGuiApplication app(argc, argv);
     QSettings settings;
-    /*
-        СТИЛИ
-          Basic
-          Fusion
-          Material
-          Universal
-     */
-    settings.setValue("QtQuickControls/Style", "Universal");
-    qputenv("QT_QUICK_CONTROLS_STYLE", "Universal");
+
+    QQuickStyle::setStyle("Universal");
 
     qRegisterMetaType<Message>();
     qRegisterMetaType<QSharedPointer<Message>>();

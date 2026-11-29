@@ -7,52 +7,53 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 set(CMAKE_AUTOUIC ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Core Quick Sql Network)
+find_package(Qt6 REQUIRED COMPONENTS Core Quick Sql Network QuickControls2)
 
 qt_standard_project_setup(REQUIRES 6.8)
 
 qt_add_executable(appApp
-    main.cpp
-    coreconnector.cpp
-    coreconnector.h
-    messagemodel.cpp
-    messagemodel.h
-    databasemanager.cpp
-    databasemanager.h
-    networkmanager.cpp
-    networkmanager.h
-    packetparser.cpp
-    packetparser.h
-    responses.h
-    sessionmanager.cpp
-    sessionmanager.h
-    filemanager.cpp
-    filemanager.h
-    filerepository.cpp
-    filerepository.h
+    src/main.cpp
+    src/coreconnector.cpp
+    src/coreconnector.h
+    src/messagemodel.cpp
+    src/messagemodel.h
+    src/databasemanager.cpp
+    src/databasemanager.h
+    src/networkmanager.cpp
+    src/networkmanager.h
+    src/packetparser.cpp
+    src/packetparser.h
+    src/responses.h
+    src/sessionmanager.cpp
+    src/sessionmanager.h
+    src/filemanager.cpp
+    src/filemanager.h
+    src/filerepository.cpp
+    src/filerepository.h
 )
 
 add_custom_command(TARGET appApp POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory
-        ${CMAKE_CURRENT_SOURCE_DIR}/images
+        ${CMAKE_CURRENT_SOURCE_DIR}/assets/images
         $<TARGET_FILE_DIR:appApp>/images
     COMMENT "Copying images from source to build directory"
 )
 
 qt_add_qml_module(appApp
     URI App
+    VERSION 1.0
     QML_FILES
-        Main.qml
-        Login.qml
-        Filesharer.qml
-        Settings.qml
-        Dialog.qml
-        Authorization.qml
+        qml/Main.qml
+        qml/Login.qml
+        qml/Filesharer.qml
+        qml/Settings.qml
+        qml/Dialog.qml
+        qml/Authorization.qml
     SOURCES
-        filemanager.h
-        filemanager.cpp
-        SOURCES hashcrc.h hashcrc.cpp
-        SOURCES filerepository.h filerepository.cpp
+        src/filemanager.h
+        src/filemanager.cpp
+        SOURCES src/hashcrc.h src/hashcrc.cpp
+        SOURCES src/filerepository.h src/filerepository.cpp
 )
 
 set_target_properties(appApp PROPERTIES
@@ -69,6 +70,7 @@ target_link_libraries(appApp
         Qt6::Quick
         Qt6::Sql
         Qt6::Network
+        Qt6::QuickControls2
 )
 
 include(GNUInstallDirs)
