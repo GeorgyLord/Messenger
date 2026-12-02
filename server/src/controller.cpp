@@ -895,7 +895,7 @@ string Controller::handle_data(vector<string>& args, int client_sd)
                  online_users[client_sd]->has_data = pair.first;
              
                  // Инкремент счетчика скачиваний с помощью db->UpdateFileCounter(), хотя пока это поле в таблице файлов никак не используется.
-                 db->UpdateFileCounter(args[2]);
+                 db->UpdateFileCounter(stoi(args[2]));
              
                  //TODO
                  // Число скачиваний файла можно посмотреть вручную через утилиту mysql, введя запрос. Можно для этого на сервере сделать скрипт.
