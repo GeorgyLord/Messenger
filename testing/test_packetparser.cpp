@@ -1,10 +1,14 @@
+// Copyright 2026 BlueBird Team
+
 #include <gtest/gtest.h>
-#include "packetparser.h"
+#include <tuple>
+
+#include "PacketParser.h"  // NOLINT(build/include_subdir)
 
 class PacketParserTest : public ::testing::Test {
-protected:
-    void SetUp() override {}
-    void TearDown() override {}
+ protected:
+  void SetUp() override {}
+  void TearDown() override {}
 };
 
 // ============================================
@@ -12,11 +16,11 @@ protected:
 // ============================================
 
 TEST_F(PacketParserTest, IsResponseDetection) {
-    QByteArray responseData = "200:online userID=123\n";
-    EXPECT_TRUE(PacketParser::isResponse(responseData));
-    
-    QByteArray commandData = "MESS\t123\tAlice\t456\tHello World\n";
-    EXPECT_FALSE(PacketParser::isResponse(commandData));
+  QByteArray responseData = "200:online userID=123\n";
+  EXPECT_TRUE(PacketParser::isResponse(responseData));
+
+  QByteArray commandData = "MESS\t123\tAlice\t456\tHello World\n";
+  EXPECT_FALSE(PacketParser::isResponse(commandData));
 }
 
 // ============================================
@@ -25,23 +29,23 @@ TEST_F(PacketParserTest, IsResponseDetection) {
 // ============================================
 
 TEST_F(PacketParserTest, ParseLoginResponse) {
-    QByteArray data = "230: userID=123 logged in\n";
-    auto response = PacketParser::parseCode(data);
-    
-    EXPECT_FALSE(response->isError);
-    EXPECT_EQ(response->code, 230);
-    EXPECT_EQ(response->message, "logged in");
-    
-    auto loginResp = response.staticCast<LoginResponse>();
-    EXPECT_EQ(loginResp->userID, 123);
+  QByteArray data = "230: userID=123 logged in\n";
+  auto response = PacketParser::parseCode(data);
+
+  EXPECT_FALSE(response->isError);
+  EXPECT_EQ(response->code, 230);
+  EXPECT_EQ(response->message, "logged in");
+
+  auto loginResp = response.staticCast<LoginResponse>();
+  EXPECT_EQ(loginResp->userID, 123);
 }
 
 TEST_F(PacketParserTest, ParseLoginResponseWithDifferentUserId) {
-    QByteArray data = "230: userID=456 logged in\n";
-    auto response = PacketParser::parseCode(data);
-    
-    auto loginResp = response.staticCast<LoginResponse>();
-    EXPECT_EQ(loginResp->userID, 456);
+  QByteArray data = "230: userID=456 logged in\n";
+  auto response = PacketParser::parseCode(data);
+
+  auto loginResp = response.staticCast<LoginResponse>();
+  EXPECT_EQ(loginResp->userID, 456);
 }
 
 // ============================================
@@ -50,25 +54,25 @@ TEST_F(PacketParserTest, ParseLoginResponseWithDifferentUserId) {
 // ============================================
 
 TEST_F(PacketParserTest, ParseStatusUserOnline) {
-    QByteArray data = "200:online userID=123\n";
-    auto response = PacketParser::parseCode(data);
-    
-    EXPECT_FALSE(response->isError);
-    EXPECT_EQ(response->code, 200);
-    EXPECT_EQ(response->message, "online");
-    
-    auto statusResp = response.staticCast<StatusUserResponse>();
-    EXPECT_EQ(statusResp->userID, 123);
-    EXPECT_TRUE(statusResp->isOnline);
+  QByteArray data = "200:online userID=123\n";
+  auto response = PacketParser::parseCode(data);
+
+  EXPECT_FALSE(response->isError);
+  EXPECT_EQ(response->code, 200);
+  EXPECT_EQ(response->message, "online");
+
+  auto statusResp = response.staticCast<StatusUserResponse>();
+  EXPECT_EQ(statusResp->userID, 123);
+  EXPECT_TRUE(statusResp->isOnline);
 }
 
 TEST_F(PacketParserTest, ParseStatusUserOffline) {
-    QByteArray data = "200:offline userID=456\n";
-    auto response = PacketParser::parseCode(data);
-    
-    auto statusResp = response.staticCast<StatusUserResponse>();
-    EXPECT_EQ(statusResp->userID, 456);
-    EXPECT_FALSE(statusResp->isOnline);
+  QByteArray data = "200:offline userID=456\n";
+  auto response = PacketParser::parseCode(data);
+
+  auto statusResp = response.staticCast<StatusUserResponse>();
+  EXPECT_EQ(statusResp->userID, 456);
+  EXPECT_FALSE(statusResp->isOnline);
 }
 
 // ============================================
@@ -77,15 +81,15 @@ TEST_F(PacketParserTest, ParseStatusUserOffline) {
 // ============================================
 
 TEST_F(PacketParserTest, ParseStatusMess) {
-    QByteArray data = "200:delivered messID=789\n";
-    auto response = PacketParser::parseCode(data);
-    
-    EXPECT_FALSE(response->isError);
-    EXPECT_EQ(response->code, 200);
-    EXPECT_EQ(response->message, "delivered");
-    
-    auto statusResp = response.staticCast<StatusIdMessResponse>();
-    EXPECT_EQ(statusResp->messID, 789);
+  QByteArray data = "200:delivered messID=789\n";
+  auto response = PacketParser::parseCode(data);
+
+  EXPECT_FALSE(response->isError);
+  EXPECT_EQ(response->code, 200);
+  EXPECT_EQ(response->message, "delivered");
+
+  auto statusResp = response.staticCast<StatusIdMessResponse>();
+  EXPECT_EQ(statusResp->messID, 789);
 }
 
 // ============================================
@@ -93,12 +97,12 @@ TEST_F(PacketParserTest, ParseStatusMess) {
 // ============================================
 
 TEST_F(PacketParserTest, ParseRegisterResponse) {
-    QByteArray data = "201:Created\n";
-    auto response = PacketParser::parseCode(data);
-    
-    EXPECT_FALSE(response->isError);
-    EXPECT_EQ(response->code, 201);
-    EXPECT_EQ(response->message, "Created");
+  QByteArray data = "201:Created\n";
+  auto response = PacketParser::parseCode(data);
+
+  EXPECT_FALSE(response->isError);
+  EXPECT_EQ(response->code, 201);
+  EXPECT_EQ(response->message, "Created");
 }
 
 // ============================================
@@ -107,15 +111,15 @@ TEST_F(PacketParserTest, ParseRegisterResponse) {
 // ============================================
 
 TEST_F(PacketParserTest, ParseFileShare) {
-    QByteArray data = "201:shared fileID=999\n";
-    auto response = PacketParser::parseCode(data);
-    
-    EXPECT_FALSE(response->isError);
-    EXPECT_EQ(response->code, 201);
-    EXPECT_EQ(response->message, "shared");
-    
-    auto fileResp = response.staticCast<FileShareResponse>();
-    EXPECT_EQ(fileResp->fileID, 999);
+  QByteArray data = "201:shared fileID=999\n";
+  auto response = PacketParser::parseCode(data);
+
+  EXPECT_FALSE(response->isError);
+  EXPECT_EQ(response->code, 201);
+  EXPECT_EQ(response->message, "shared");
+
+  auto fileResp = response.staticCast<FileShareResponse>();
+  EXPECT_EQ(fileResp->fileID, 999);
 }
 
 // ============================================
@@ -123,12 +127,12 @@ TEST_F(PacketParserTest, ParseFileShare) {
 // ============================================
 
 TEST_F(PacketParserTest, ParseUnregResponse) {
-    QByteArray data = "204:No content\n";
-    auto response = PacketParser::parseCode(data);
-    
-    EXPECT_FALSE(response->isError);
-    EXPECT_EQ(response->code, 204);
-    EXPECT_EQ(response->message, "No content");
+  QByteArray data = "204:No content\n";
+  auto response = PacketParser::parseCode(data);
+
+  EXPECT_FALSE(response->isError);
+  EXPECT_EQ(response->code, 204);
+  EXPECT_EQ(response->message, "No content");
 }
 
 // ============================================
@@ -137,15 +141,15 @@ TEST_F(PacketParserTest, ParseUnregResponse) {
 // ============================================
 
 TEST_F(PacketParserTest, ParseFileDel) {
-    QByteArray data = "204:removed fileID=888\n";
-    auto response = PacketParser::parseCode(data);
-    
-    EXPECT_FALSE(response->isError);
-    EXPECT_EQ(response->code, 204);
-    EXPECT_EQ(response->message, "removed");
-    
-    auto fileResp = response.staticCast<FileDelResponse>();
-    EXPECT_EQ(fileResp->fileID, 888);
+  QByteArray data = "204:removed fileID=888\n";
+  auto response = PacketParser::parseCode(data);
+
+  EXPECT_FALSE(response->isError);
+  EXPECT_EQ(response->code, 204);
+  EXPECT_EQ(response->message, "removed");
+
+  auto fileResp = response.staticCast<FileDelResponse>();
+  EXPECT_EQ(fileResp->fileID, 888);
 }
 
 // ============================================
@@ -153,12 +157,12 @@ TEST_F(PacketParserTest, ParseFileDel) {
 // ============================================
 
 TEST_F(PacketParserTest, ParseExitResponse) {
-    QByteArray data = "221:Successful exit\n";
-    auto response = PacketParser::parseCode(data);
-    
-    EXPECT_FALSE(response->isError);
-    EXPECT_EQ(response->code, 221);
-    EXPECT_EQ(response->message, "Successful exit");
+  QByteArray data = "221:Successful exit\n";
+  auto response = PacketParser::parseCode(data);
+
+  EXPECT_FALSE(response->isError);
+  EXPECT_EQ(response->code, 221);
+  EXPECT_EQ(response->message, "Successful exit");
 }
 
 // ============================================
@@ -167,21 +171,21 @@ TEST_F(PacketParserTest, ParseExitResponse) {
 // ============================================
 
 TEST_F(PacketParserTest, ParseReceivedCommand_ValidMessage) {
-    QByteArray data = "MESS\t123\tAlice\t456\tHello World\n";
-    QVariant result = PacketParser::parseReceivedCommand(data);
-    
-    EXPECT_TRUE(result.canConvert<QSharedPointer<Message>>());
-    
-    auto msg = result.value<QSharedPointer<Message>>();
-    EXPECT_EQ(msg->sender, "Alice");
-    EXPECT_EQ(msg->text, "Hello World");
+  QByteArray data = "MESS\t123\tAlice\t456\tHello World\n";
+  QVariant result = PacketParser::parseReceivedCommand(data);
+
+  EXPECT_TRUE(result.canConvert<QSharedPointer<Message>>());
+
+  auto msg = result.value<QSharedPointer<Message>>();
+  EXPECT_EQ(msg->sender, "Alice");
+  EXPECT_EQ(msg->text, "Hello World");
 }
 
 TEST_F(PacketParserTest, ParseReceivedCommand_NotAMessage) {
-    QByteArray data = "NOT_MESS\tsome data\n";
-    QVariant result = PacketParser::parseReceivedCommand(data);
-    
-    EXPECT_FALSE(result.isValid());
+  QByteArray data = "NOT_MESS\tsome data\n";
+  QVariant result = PacketParser::parseReceivedCommand(data);
+
+  EXPECT_FALSE(result.isValid());
 }
 
 // ============================================
@@ -189,18 +193,19 @@ TEST_F(PacketParserTest, ParseReceivedCommand_NotAMessage) {
 // ============================================
 
 class ErrorCodeParamTest : public PacketParserTest,
-                           public ::testing::WithParamInterface<std::tuple<int, QString>> {};
+                           public ::testing::WithParamInterface<
+                               std::tuple<int, QString>> {};
 
 TEST_P(ErrorCodeParamTest, ParseVariousErrorCodes) {
-    int code = std::get<0>(GetParam());
-    QString message = std::get<1>(GetParam());
-    
-    QByteArray data = QString("%1:%2\n").arg(code).arg(message).toUtf8();
-    auto response = PacketParser::parseCode(data);
-    
-    EXPECT_TRUE(response->isError);
-    EXPECT_EQ(response->code, code);
-    EXPECT_EQ(response->message, "unknown response.");
+  int code = std::get<0>(GetParam());
+  QString message = std::get<1>(GetParam());
+
+  QByteArray data = QString("%1:%2\n").arg(code).arg(message).toUtf8();
+  auto response = PacketParser::parseCode(data);
+
+  EXPECT_TRUE(response->isError);
+  EXPECT_EQ(response->code, code);
+  EXPECT_EQ(response->message, "unknown response.");
 }
 
 INSTANTIATE_TEST_SUITE_P(
@@ -212,11 +217,9 @@ INSTANTIATE_TEST_SUITE_P(
         std::make_tuple(403, "Forbidden"),
         std::make_tuple(404, "Not Found"),
         std::make_tuple(500, "Internal Server Error"),
-        std::make_tuple(503, "Service Unavailable")
-    )
-);
+        std::make_tuple(503, "Service Unavailable")));
 
 int main(int argc, char **argv) {
-    ::testing::InitGoogleTest(&argc, argv);
-    return RUN_ALL_TESTS();
+  ::testing::InitGoogleTest(&argc, argv);
+  return RUN_ALL_TESTS();
 }

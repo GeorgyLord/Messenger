@@ -1,0 +1,431 @@
+\doxysection{Message\+Model Class Reference}
+\hypertarget{class_message_model}{}\label{class_message_model}\index{MessageModel@{MessageModel}}
+
+
+{\ttfamily \+\#include $<$messagemodel.\+h$>$}
+
+
+
+Inheritance diagram for Message\+Model:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=182pt]{class_message_model__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Message\+Model:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_message_model__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+enum \doxymbox{\hyperlink{class_message_model_aee1c5dbf0ac8afd213e5d0c715111e9a}{Roles}} \{ \newline
+\doxymbox{\hyperlink{class_message_model_aee1c5dbf0ac8afd213e5d0c715111e9aa00de6d5ea3fdee3de88931ca74b7d598}{Text\+Role}} = Qt::\+User\+Role + 1
+, \doxymbox{\hyperlink{class_message_model_aee1c5dbf0ac8afd213e5d0c715111e9aaec1b5a8070fa3fd9779849264ffd75fb}{Sender\+Role}}
+, \doxymbox{\hyperlink{class_message_model_aee1c5dbf0ac8afd213e5d0c715111e9aa857320f559ffb56a93ec76b058864732}{Timestamp\+Role}}
+, \doxymbox{\hyperlink{class_message_model_aee1c5dbf0ac8afd213e5d0c715111e9aa05ed57896306b46c32d297044bfbc289}{Time\+String\+Role}}
+, \newline
+\doxymbox{\hyperlink{class_message_model_aee1c5dbf0ac8afd213e5d0c715111e9aadab400762f2b435677e69abb417d6f32}{Is\+Outgoing\+Role}}
+, \doxymbox{\hyperlink{class_message_model_aee1c5dbf0ac8afd213e5d0c715111e9aadb0c929be0ecaba17f37a86df9d63d96}{Status\+Role}}
+, \doxymbox{\hyperlink{class_message_model_aee1c5dbf0ac8afd213e5d0c715111e9aafb2343a547cd975a94a68a1ac63714d5}{Is\+File\+Role}}
+, \doxymbox{\hyperlink{class_message_model_aee1c5dbf0ac8afd213e5d0c715111e9aa4e5d9184f4fa391b20ce7abb9228dd58}{File\+Path\+Role}}
+ \}
+\item 
+enum \doxymbox{\hyperlink{class_message_model_a801cf6ba90b73a2a34083a938ac4791c}{Message\+Status}} \{ \doxymbox{\hyperlink{class_message_model_a801cf6ba90b73a2a34083a938ac4791ca075e4a87e48f612b7b738b463c6b3fae}{Status\+Sending}} = 0
+, \doxymbox{\hyperlink{class_message_model_a801cf6ba90b73a2a34083a938ac4791ca075e05fd11e98a6813640417e65adef1}{Status\+Read}} = 1
+ \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Signals}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{class_message_model_aba8b6eab28f404b987d0a9a4ee607456}{count\+Changed}} ()
+\item 
+void \doxymbox{\hyperlink{class_message_model_ac1710838a12a0466daeb990162f1915a}{new\+Message\+Added}} (int index)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_message_model_a47af5dd90ba7e5268ffcd97dd17f1e83}{Message\+Model}} (\doxymbox{\hyperlink{class_database_manager}{Database\+Manager}} \texorpdfstring{$\ast$}{*}db, QObject \texorpdfstring{$\ast$}{*}parent=nullptr)
+\item 
+int \doxymbox{\hyperlink{class_message_model_aecc76740f3d54c882e55a1e493f78bee}{row\+Count}} (const QModel\+Index \&parent=QModel\+Index()) const override
+\item 
+QVariant \doxymbox{\hyperlink{class_message_model_a8b260e0896da2f648c199429092cc5e9}{data}} (const QModel\+Index \&index, int role=Qt::\+\+Display\+Role) const override
+\item 
+QHash$<$ int, QByte\+Array $>$ \doxymbox{\hyperlink{class_message_model_a84949cc353b5c4c813b51ab3575245b5}{role\+Names}} () const override
+\item 
+Q\+\_\+\+INVOKABLE void \doxymbox{\hyperlink{class_message_model_af2ae93a60e23d5339223ae4aeb57b554}{add\+Message}} (const QString \&text, const int id\+\_\+sender, const int \&id\+\_\+recipient)
+\item 
+Q\+\_\+\+INVOKABLE void \doxymbox{\hyperlink{class_message_model_a1a27fe80f19078e9bb6ee11cd909b680}{add\+Received\+Message}} (const QString \&text, const int \&id\+\_\+sender)
+\item 
+Q\+\_\+\+INVOKABLE void \doxymbox{\hyperlink{class_message_model_a8a6c5fd31a4841eef7d33b3d9e5c505a}{add\+Sent\+Message}} (const QString \&text, const int \&id\+\_\+recipient)
+\item 
+Q\+\_\+\+INVOKABLE void \doxymbox{\hyperlink{class_message_model_a9e1fb8f89a7ad134db5bab609e4d9c19}{clear}} ()
+\item 
+Q\+\_\+\+INVOKABLE void \doxymbox{\hyperlink{class_message_model_a63063c1e97d698b25ee4fe0f06613216}{load\+History}} ()
+\item 
+Q\+\_\+\+INVOKABLE void \doxymbox{\hyperlink{class_message_model_a1ca2187fdca6da78e6cdd0bd2930cc1b}{set\+Status}} (int index, int status)
+\item 
+Q\+\_\+\+INVOKABLE void \doxymbox{\hyperlink{class_message_model_a420f4db19684eed02f3a92418a7e6cf0}{load\+Messages\+For\+Contact}} (const QString \&contact\+Name)
+\item 
+void \doxymbox{\hyperlink{class_message_model_a9f8fa14c648de38dcda71869b3c62f72}{set\+\_\+network\+Manager}} (\doxymbox{\hyperlink{class_network_manager}{Network\+Manager}} \texorpdfstring{$\ast$}{*}nm)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Properties}
+\begin{DoxyCompactItemize}
+\item 
+int \doxymbox{\hyperlink{class_message_model_ab904e840406d2828d93bcc81674e2c23}{count}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+QString \doxymbox{\hyperlink{class_message_model_aa5a2ee554886bfde14898baf8243690c}{format\+Time}} (const QDate\+Time \&time) const
+\item 
+void \doxymbox{\hyperlink{class_message_model_a49aa3593b3f24afc6cdb4433a070d6c2}{append\+Message}} (\doxymbox{\hyperlink{struct_message}{Message}} \&message)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_database_manager}{Database\+Manager}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_message_model_a1114d33308089307b3adb744a08c41f1}{m\+\_\+db}}
+\item 
+QList$<$ \doxymbox{\hyperlink{struct_message}{Message}} $>$ \doxymbox{\hyperlink{class_message_model_ae3d49da255cbb4aca9538b3b4d7a4e22}{m\+\_\+messages}}
+\item 
+\doxymbox{\hyperlink{class_network_manager}{Network\+Manager}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_message_model_aad4001ced81e20935daf298695b6b94e}{m\+\_\+network\+Manager}}
+\item 
+QString \doxymbox{\hyperlink{class_message_model_af5772e4b1c6ba6f71884cedb4b3ed0aa}{m\+\_\+active\+Contact}}
+\end{DoxyCompactItemize}
+
+
+\label{doc-enum-members}
+\Hypertarget{class_message_model_doc-enum-members}
+\doxysubsection{Member Enumeration Documentation}
+\Hypertarget{class_message_model_a801cf6ba90b73a2a34083a938ac4791c}\index{MessageModel@{MessageModel}!MessageStatus@{MessageStatus}}
+\index{MessageStatus@{MessageStatus}!MessageModel@{MessageModel}}
+\doxysubsubsection{\texorpdfstring{MessageStatus}{MessageStatus}}
+{\footnotesize\ttfamily \label{class_message_model_a801cf6ba90b73a2a34083a938ac4791c} 
+enum \doxymbox{\hyperlink{class_message_model_a801cf6ba90b73a2a34083a938ac4791c}{Message\+Model::\+\+Message\+Status}}}
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{StatusSending@{StatusSending}!MessageModel@{MessageModel}}
+\index{MessageModel@{MessageModel}!StatusSending@{StatusSending}}
+}\Hypertarget{class_message_model_a801cf6ba90b73a2a34083a938ac4791ca075e4a87e48f612b7b738b463c6b3fae}\label{class_message_model_a801cf6ba90b73a2a34083a938ac4791ca075e4a87e48f612b7b738b463c6b3fae} 
+Status\+Sending&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{StatusRead@{StatusRead}!MessageModel@{MessageModel}}
+\index{MessageModel@{MessageModel}!StatusRead@{StatusRead}}
+}\Hypertarget{class_message_model_a801cf6ba90b73a2a34083a938ac4791ca075e05fd11e98a6813640417e65adef1}\label{class_message_model_a801cf6ba90b73a2a34083a938ac4791ca075e05fd11e98a6813640417e65adef1} 
+Status\+Read&\\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{class_message_model_aee1c5dbf0ac8afd213e5d0c715111e9a}\index{MessageModel@{MessageModel}!Roles@{Roles}}
+\index{Roles@{Roles}!MessageModel@{MessageModel}}
+\doxysubsubsection{\texorpdfstring{Roles}{Roles}}
+{\footnotesize\ttfamily \label{class_message_model_aee1c5dbf0ac8afd213e5d0c715111e9a} 
+enum \doxymbox{\hyperlink{class_message_model_aee1c5dbf0ac8afd213e5d0c715111e9a}{Message\+Model::\+\+Roles}}}
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{TextRole@{TextRole}!MessageModel@{MessageModel}}
+\index{MessageModel@{MessageModel}!TextRole@{TextRole}}
+}\Hypertarget{class_message_model_aee1c5dbf0ac8afd213e5d0c715111e9aa00de6d5ea3fdee3de88931ca74b7d598}\label{class_message_model_aee1c5dbf0ac8afd213e5d0c715111e9aa00de6d5ea3fdee3de88931ca74b7d598} 
+Text\+Role&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SenderRole@{SenderRole}!MessageModel@{MessageModel}}
+\index{MessageModel@{MessageModel}!SenderRole@{SenderRole}}
+}\Hypertarget{class_message_model_aee1c5dbf0ac8afd213e5d0c715111e9aaec1b5a8070fa3fd9779849264ffd75fb}\label{class_message_model_aee1c5dbf0ac8afd213e5d0c715111e9aaec1b5a8070fa3fd9779849264ffd75fb} 
+Sender\+Role&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{TimestampRole@{TimestampRole}!MessageModel@{MessageModel}}
+\index{MessageModel@{MessageModel}!TimestampRole@{TimestampRole}}
+}\Hypertarget{class_message_model_aee1c5dbf0ac8afd213e5d0c715111e9aa857320f559ffb56a93ec76b058864732}\label{class_message_model_aee1c5dbf0ac8afd213e5d0c715111e9aa857320f559ffb56a93ec76b058864732} 
+Timestamp\+Role&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{TimeStringRole@{TimeStringRole}!MessageModel@{MessageModel}}
+\index{MessageModel@{MessageModel}!TimeStringRole@{TimeStringRole}}
+}\Hypertarget{class_message_model_aee1c5dbf0ac8afd213e5d0c715111e9aa05ed57896306b46c32d297044bfbc289}\label{class_message_model_aee1c5dbf0ac8afd213e5d0c715111e9aa05ed57896306b46c32d297044bfbc289} 
+Time\+String\+Role&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{IsOutgoingRole@{IsOutgoingRole}!MessageModel@{MessageModel}}
+\index{MessageModel@{MessageModel}!IsOutgoingRole@{IsOutgoingRole}}
+}\Hypertarget{class_message_model_aee1c5dbf0ac8afd213e5d0c715111e9aadab400762f2b435677e69abb417d6f32}\label{class_message_model_aee1c5dbf0ac8afd213e5d0c715111e9aadab400762f2b435677e69abb417d6f32} 
+Is\+Outgoing\+Role&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{StatusRole@{StatusRole}!MessageModel@{MessageModel}}
+\index{MessageModel@{MessageModel}!StatusRole@{StatusRole}}
+}\Hypertarget{class_message_model_aee1c5dbf0ac8afd213e5d0c715111e9aadb0c929be0ecaba17f37a86df9d63d96}\label{class_message_model_aee1c5dbf0ac8afd213e5d0c715111e9aadb0c929be0ecaba17f37a86df9d63d96} 
+Status\+Role&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{IsFileRole@{IsFileRole}!MessageModel@{MessageModel}}
+\index{MessageModel@{MessageModel}!IsFileRole@{IsFileRole}}
+}\Hypertarget{class_message_model_aee1c5dbf0ac8afd213e5d0c715111e9aafb2343a547cd975a94a68a1ac63714d5}\label{class_message_model_aee1c5dbf0ac8afd213e5d0c715111e9aafb2343a547cd975a94a68a1ac63714d5} 
+Is\+File\+Role&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{FilePathRole@{FilePathRole}!MessageModel@{MessageModel}}
+\index{MessageModel@{MessageModel}!FilePathRole@{FilePathRole}}
+}\Hypertarget{class_message_model_aee1c5dbf0ac8afd213e5d0c715111e9aa4e5d9184f4fa391b20ce7abb9228dd58}\label{class_message_model_aee1c5dbf0ac8afd213e5d0c715111e9aa4e5d9184f4fa391b20ce7abb9228dd58} 
+File\+Path\+Role&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\label{doc-constructors}
+\Hypertarget{class_message_model_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_message_model_a47af5dd90ba7e5268ffcd97dd17f1e83}\index{MessageModel@{MessageModel}!MessageModel@{MessageModel}}
+\index{MessageModel@{MessageModel}!MessageModel@{MessageModel}}
+\doxysubsubsection{\texorpdfstring{MessageModel()}{MessageModel()}}
+{\footnotesize\ttfamily \label{class_message_model_a47af5dd90ba7e5268ffcd97dd17f1e83} 
+Message\+Model::\+\+Message\+Model (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_database_manager}{Database\+Manager}} \texorpdfstring{$\ast$}{*}}]{db}{, }\item[{QObject \texorpdfstring{$\ast$}{*}}]{parent}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+
+\label{doc-func-members}
+\Hypertarget{class_message_model_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_message_model_af2ae93a60e23d5339223ae4aeb57b554}\index{MessageModel@{MessageModel}!addMessage@{addMessage}}
+\index{addMessage@{addMessage}!MessageModel@{MessageModel}}
+\doxysubsubsection{\texorpdfstring{addMessage()}{addMessage()}}
+{\footnotesize\ttfamily \label{class_message_model_af2ae93a60e23d5339223ae4aeb57b554} 
+void Message\+Model::\+add\+Message (\begin{DoxyParamCaption}\item[{const QString \&}]{text}{, }\item[{const int}]{id\+\_\+sender}{, }\item[{const int \&}]{id\+\_\+recipient}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_message_model_af2ae93a60e23d5339223ae4aeb57b554_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_message_model_a1a27fe80f19078e9bb6ee11cd909b680}\index{MessageModel@{MessageModel}!addReceivedMessage@{addReceivedMessage}}
+\index{addReceivedMessage@{addReceivedMessage}!MessageModel@{MessageModel}}
+\doxysubsubsection{\texorpdfstring{addReceivedMessage()}{addReceivedMessage()}}
+{\footnotesize\ttfamily \label{class_message_model_a1a27fe80f19078e9bb6ee11cd909b680} 
+void Message\+Model::\+add\+Received\+Message (\begin{DoxyParamCaption}\item[{const QString \&}]{text}{, }\item[{const int \&}]{id\+\_\+sender}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_message_model_a1a27fe80f19078e9bb6ee11cd909b680_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_message_model_a8a6c5fd31a4841eef7d33b3d9e5c505a}\index{MessageModel@{MessageModel}!addSentMessage@{addSentMessage}}
+\index{addSentMessage@{addSentMessage}!MessageModel@{MessageModel}}
+\doxysubsubsection{\texorpdfstring{addSentMessage()}{addSentMessage()}}
+{\footnotesize\ttfamily \label{class_message_model_a8a6c5fd31a4841eef7d33b3d9e5c505a} 
+void Message\+Model::\+add\+Sent\+Message (\begin{DoxyParamCaption}\item[{const QString \&}]{text}{, }\item[{const int \&}]{id\+\_\+recipient}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_message_model_a8a6c5fd31a4841eef7d33b3d9e5c505a_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_message_model_a49aa3593b3f24afc6cdb4433a070d6c2}\index{MessageModel@{MessageModel}!appendMessage@{appendMessage}}
+\index{appendMessage@{appendMessage}!MessageModel@{MessageModel}}
+\doxysubsubsection{\texorpdfstring{appendMessage()}{appendMessage()}}
+{\footnotesize\ttfamily \label{class_message_model_a49aa3593b3f24afc6cdb4433a070d6c2} 
+void Message\+Model::\+append\+Message (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{struct_message}{Message}} \&}]{message}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_message_model_a49aa3593b3f24afc6cdb4433a070d6c2_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_message_model_a9e1fb8f89a7ad134db5bab609e4d9c19}\index{MessageModel@{MessageModel}!clear@{clear}}
+\index{clear@{clear}!MessageModel@{MessageModel}}
+\doxysubsubsection{\texorpdfstring{clear()}{clear()}}
+{\footnotesize\ttfamily \label{class_message_model_a9e1fb8f89a7ad134db5bab609e4d9c19} 
+void Message\+Model::\+clear (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_message_model_a9e1fb8f89a7ad134db5bab609e4d9c19_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_message_model_aba8b6eab28f404b987d0a9a4ee607456}\index{MessageModel@{MessageModel}!countChanged@{countChanged}}
+\index{countChanged@{countChanged}!MessageModel@{MessageModel}}
+\doxysubsubsection{\texorpdfstring{countChanged}{countChanged}}
+{\footnotesize\ttfamily \label{class_message_model_aba8b6eab28f404b987d0a9a4ee607456} 
+void Message\+Model::\+count\+Changed (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_message_model_aba8b6eab28f404b987d0a9a4ee607456_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_message_model_a8b260e0896da2f648c199429092cc5e9}\index{MessageModel@{MessageModel}!data@{data}}
+\index{data@{data}!MessageModel@{MessageModel}}
+\doxysubsubsection{\texorpdfstring{data()}{data()}}
+{\footnotesize\ttfamily \label{class_message_model_a8b260e0896da2f648c199429092cc5e9} 
+QVariant Message\+Model::\+data (\begin{DoxyParamCaption}\item[{const QModel\+Index \&}]{index}{, }\item[{int}]{role}{ = {\ttfamily Qt:\+:\+DisplayRole}}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_message_model_a8b260e0896da2f648c199429092cc5e9_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_message_model_aa5a2ee554886bfde14898baf8243690c}\index{MessageModel@{MessageModel}!formatTime@{formatTime}}
+\index{formatTime@{formatTime}!MessageModel@{MessageModel}}
+\doxysubsubsection{\texorpdfstring{formatTime()}{formatTime()}}
+{\footnotesize\ttfamily \label{class_message_model_aa5a2ee554886bfde14898baf8243690c} 
+QString Message\+Model::\+format\+Time (\begin{DoxyParamCaption}\item[{const QDate\+Time \&}]{time}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_message_model_aa5a2ee554886bfde14898baf8243690c_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_message_model_a63063c1e97d698b25ee4fe0f06613216}\index{MessageModel@{MessageModel}!loadHistory@{loadHistory}}
+\index{loadHistory@{loadHistory}!MessageModel@{MessageModel}}
+\doxysubsubsection{\texorpdfstring{loadHistory()}{loadHistory()}}
+{\footnotesize\ttfamily \label{class_message_model_a63063c1e97d698b25ee4fe0f06613216} 
+void Message\+Model::\+load\+History (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_message_model_a63063c1e97d698b25ee4fe0f06613216_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_message_model_a420f4db19684eed02f3a92418a7e6cf0}\index{MessageModel@{MessageModel}!loadMessagesForContact@{loadMessagesForContact}}
+\index{loadMessagesForContact@{loadMessagesForContact}!MessageModel@{MessageModel}}
+\doxysubsubsection{\texorpdfstring{loadMessagesForContact()}{loadMessagesForContact()}}
+{\footnotesize\ttfamily \label{class_message_model_a420f4db19684eed02f3a92418a7e6cf0} 
+void Message\+Model::\+load\+Messages\+For\+Contact (\begin{DoxyParamCaption}\item[{const QString \&}]{contact\+Name}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_message_model_a420f4db19684eed02f3a92418a7e6cf0_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_message_model_ac1710838a12a0466daeb990162f1915a}\index{MessageModel@{MessageModel}!newMessageAdded@{newMessageAdded}}
+\index{newMessageAdded@{newMessageAdded}!MessageModel@{MessageModel}}
+\doxysubsubsection{\texorpdfstring{newMessageAdded}{newMessageAdded}}
+{\footnotesize\ttfamily \label{class_message_model_ac1710838a12a0466daeb990162f1915a} 
+void Message\+Model::\+new\+Message\+Added (\begin{DoxyParamCaption}\item[{int}]{index}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_message_model_ac1710838a12a0466daeb990162f1915a_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_message_model_a84949cc353b5c4c813b51ab3575245b5}\index{MessageModel@{MessageModel}!roleNames@{roleNames}}
+\index{roleNames@{roleNames}!MessageModel@{MessageModel}}
+\doxysubsubsection{\texorpdfstring{roleNames()}{roleNames()}}
+{\footnotesize\ttfamily \label{class_message_model_a84949cc353b5c4c813b51ab3575245b5} 
+QHash$<$ int, QByte\+Array $>$ Message\+Model::\+role\+Names (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}}
+
+\Hypertarget{class_message_model_aecc76740f3d54c882e55a1e493f78bee}\index{MessageModel@{MessageModel}!rowCount@{rowCount}}
+\index{rowCount@{rowCount}!MessageModel@{MessageModel}}
+\doxysubsubsection{\texorpdfstring{rowCount()}{rowCount()}}
+{\footnotesize\ttfamily \label{class_message_model_aecc76740f3d54c882e55a1e493f78bee} 
+int Message\+Model::\+row\+Count (\begin{DoxyParamCaption}\item[{const QModel\+Index \&}]{parent}{ = {\ttfamily QModelIndex()}}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}}
+
+\Hypertarget{class_message_model_a9f8fa14c648de38dcda71869b3c62f72}\index{MessageModel@{MessageModel}!set\_networkManager@{set\_networkManager}}
+\index{set\_networkManager@{set\_networkManager}!MessageModel@{MessageModel}}
+\doxysubsubsection{\texorpdfstring{set\_networkManager()}{set\_networkManager()}}
+{\footnotesize\ttfamily \label{class_message_model_a9f8fa14c648de38dcda71869b3c62f72} 
+void Message\+Model::\+set\+\_\+network\+Manager (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_network_manager}{Network\+Manager}} \texorpdfstring{$\ast$}{*}}]{nm}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=294pt]{class_message_model_a9f8fa14c648de38dcda71869b3c62f72_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_message_model_a1ca2187fdca6da78e6cdd0bd2930cc1b}\index{MessageModel@{MessageModel}!setStatus@{setStatus}}
+\index{setStatus@{setStatus}!MessageModel@{MessageModel}}
+\doxysubsubsection{\texorpdfstring{setStatus()}{setStatus()}}
+{\footnotesize\ttfamily \label{class_message_model_a1ca2187fdca6da78e6cdd0bd2930cc1b} 
+void Message\+Model::\+set\+Status (\begin{DoxyParamCaption}\item[{int}]{index}{, }\item[{int}]{status}{}\end{DoxyParamCaption})}
+
+
+
+\label{doc-variable-members}
+\Hypertarget{class_message_model_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_message_model_af5772e4b1c6ba6f71884cedb4b3ed0aa}\index{MessageModel@{MessageModel}!m\_activeContact@{m\_activeContact}}
+\index{m\_activeContact@{m\_activeContact}!MessageModel@{MessageModel}}
+\doxysubsubsection{\texorpdfstring{m\_activeContact}{m\_activeContact}}
+{\footnotesize\ttfamily \label{class_message_model_af5772e4b1c6ba6f71884cedb4b3ed0aa} 
+QString Message\+Model::\+m\+\_\+active\+Contact\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_message_model_a1114d33308089307b3adb744a08c41f1}\index{MessageModel@{MessageModel}!m\_db@{m\_db}}
+\index{m\_db@{m\_db}!MessageModel@{MessageModel}}
+\doxysubsubsection{\texorpdfstring{m\_db}{m\_db}}
+{\footnotesize\ttfamily \label{class_message_model_a1114d33308089307b3adb744a08c41f1} 
+\doxymbox{\hyperlink{class_database_manager}{Database\+Manager}}\texorpdfstring{$\ast$}{*} Message\+Model::\+m\+\_\+db\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_message_model_ae3d49da255cbb4aca9538b3b4d7a4e22}\index{MessageModel@{MessageModel}!m\_messages@{m\_messages}}
+\index{m\_messages@{m\_messages}!MessageModel@{MessageModel}}
+\doxysubsubsection{\texorpdfstring{m\_messages}{m\_messages}}
+{\footnotesize\ttfamily \label{class_message_model_ae3d49da255cbb4aca9538b3b4d7a4e22} 
+QList$<$\doxymbox{\hyperlink{struct_message}{Message}}$>$ Message\+Model::\+m\+\_\+messages\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_message_model_aad4001ced81e20935daf298695b6b94e}\index{MessageModel@{MessageModel}!m\_networkManager@{m\_networkManager}}
+\index{m\_networkManager@{m\_networkManager}!MessageModel@{MessageModel}}
+\doxysubsubsection{\texorpdfstring{m\_networkManager}{m\_networkManager}}
+{\footnotesize\ttfamily \label{class_message_model_aad4001ced81e20935daf298695b6b94e} 
+\doxymbox{\hyperlink{class_network_manager}{Network\+Manager}}\texorpdfstring{$\ast$}{*} Message\+Model::\+m\+\_\+network\+Manager\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\label{doc-property-members}
+\Hypertarget{class_message_model_doc-property-members}
+\doxysubsection{Property Documentation}
+\Hypertarget{class_message_model_ab904e840406d2828d93bcc81674e2c23}\index{MessageModel@{MessageModel}!count@{count}}
+\index{count@{count}!MessageModel@{MessageModel}}
+\doxysubsubsection{\texorpdfstring{count}{count}}
+{\footnotesize\ttfamily \label{class_message_model_ab904e840406d2828d93bcc81674e2c23} 
+int Message\+Model::\+count\hspace{0.3cm}{\ttfamily [read]}}
+
+
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+client/\+app/\+\+App/\+\doxymbox{\hyperlink{messagemodel_8h}{messagemodel.\+h}}\item 
+client/\+app/\+\+App/\+\doxymbox{\hyperlink{messagemodel_8cpp}{messagemodel.\+cpp}}\end{DoxyCompactItemize}

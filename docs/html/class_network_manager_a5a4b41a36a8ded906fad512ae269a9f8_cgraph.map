@@ -1,0 +1,12 @@
+<map id="NetworkManager::onSecondReadyRead" name="NetworkManager::onSecondReadyRead">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,64,192,107"/>
+<area shape="rect" id="Node000002" href="$class_network_manager.html#ab46146a94b533e0a143e31bd2d87453c" title=" " alt="" coords="240,5,453,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="191,61,241,52,236,53,192,66"/>
+<area shape="rect" id="Node000005" href="$class_network_manager.html#a724a6926da4bcd957ba6d43971ddc645" title=" " alt="" coords="253,72,440,99"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="192,83,240,85,235,86,192,88"/>
+<area shape="rect" id="Node000003" href="$class_network_manager.html#a6553517587af5d703d0cffb6845b5ddb" title=" " alt="" coords="501,68,713,95"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="452,46,528,64,522,64,451,51"/>
+<area shape="poly" id="edge4_Node000003_Node000001" title=" " alt="" coords="550,95,453,113,346,120,239,113,207,109,207,104,240,108,346,115,453,108,544,95"/>
+<area shape="rect" id="Node000004" href="$class_network_manager.html#ab634dc77e80a8ee366c4060346b23da6" title=" " alt="" coords="761,60,966,103"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="714,79,748,81,743,81,714,84"/>
+</map>

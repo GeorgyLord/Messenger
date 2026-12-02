@@ -1,4 +1,8 @@
 # Игнорировать папки сборки
+.vscode/
+*.db
+*.sqlite
+
 build/
 */build/
 */*/build/
@@ -24,6 +28,7 @@ builds/
 *.o
 *.so
 *.dylib
+*.exe
 
 # Игнорировать артефакты тестов
 *.xml

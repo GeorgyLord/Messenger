@@ -1,0 +1,574 @@
+\doxysection{Database\+Manager Class Reference}
+\hypertarget{class_database_manager}{}\label{class_database_manager}\index{DatabaseManager@{DatabaseManager}}
+
+
+{\ttfamily \+\#include $<$databasemanager.\+h$>$}
+
+
+
+Inheritance diagram for Database\+Manager:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=176pt]{class_database_manager__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Database\+Manager:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_database_manager__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Signals}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{class_database_manager_a8a96039eaa2010b5d1487cd7d6f41847}{chat\+Partners\+Changed}} ()
+\item 
+void \doxymbox{\hyperlink{class_database_manager_a79c6757d12d8f618a62892e295794834}{user\+Status\+Changed}} (const QString \&username, bool is\+Online)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_database_manager_aebfb8cc7427256623ccbe059b30b6450}{Database\+Manager}} (QObject \texorpdfstring{$\ast$}{*}parent=nullptr)
+\item 
+bool \doxymbox{\hyperlink{class_database_manager_aca1b90fd7394d30f47fd763c1667a59c}{initialize}} (const QString \&db\+Path="{}client.\+db"{})
+\item 
+bool \doxymbox{\hyperlink{class_database_manager_a90600e6de3ad5fd99a81409054626dfa}{create\+Tables}} ()
+\item 
+int \doxymbox{\hyperlink{class_database_manager_ad14023f06bb7e8c042cd9ee691c60206}{save\+Message}} (int id, int id\+\_\+chat, const QString \&text, const QString \&sender, const QString \&recipient, int status, qint64 timestamp, bool is\+File=false, QString file\+Path="{}"{})
+\item 
+Q\+\_\+\+INVOKABLE int \doxymbox{\hyperlink{class_database_manager_ac8a7cd2bfc55fa78ed31f5d2e8d23287}{qsave\+Message}} (int id, int id\+\_\+chat, const QString \&text, const QString \&sender, const QString \&recipient, int status, qint64 timestamp, bool is\+File=false, QString file\+Path="{}"{})
+\item 
+QList$<$ \doxymbox{\hyperlink{struct_d_b_message}{DBMessage}} $>$ \doxymbox{\hyperlink{class_database_manager_ad7cdb5a1aab973c1c3ad20cace49f2da}{get\+History}} ()
+\item 
+bool \doxymbox{\hyperlink{class_database_manager_ab93e957253e6d0d9ebc14a051ed96dbb}{update\+Message\+Status}} (int msg\+Id, int new\+Status)
+\item 
+QString\+List \doxymbox{\hyperlink{class_database_manager_a8b709ac883f709f99fb702ced058193b}{get\+Chat\+Partners\+List}} ()
+\item 
+Q\+\_\+\+INVOKABLE void \doxymbox{\hyperlink{class_database_manager_a73e2ed45d69b715644be1db4ca167aee}{update\+Partners}} ()
+\item 
+QList$<$ \doxymbox{\hyperlink{struct_d_b_message}{DBMessage}} $>$ \doxymbox{\hyperlink{class_database_manager_ae8f0952686fc0698af2f8b2003f4f3c7}{get\+Messages\+For\+Contact}} (const QString \&username)
+\item 
+QList$<$ \doxymbox{\hyperlink{struct_d_b_message}{DBMessage}} $>$ \doxymbox{\hyperlink{class_database_manager_a452bac30aa93d47257136a271661dc9a}{get\+History\+For\+Contact}} (const QString \&contact\+Name)
+\item 
+int \doxymbox{\hyperlink{class_database_manager_a573733b454953f2a398aa4c2dcd3cfad}{create\+Chat}} (const QString \&partner)
+\item 
+Q\+\_\+\+INVOKABLE int \doxymbox{\hyperlink{class_database_manager_a412f18e40bf7c0bf6bf1b026069e8f7e}{qcreate\+Chat}} (const QString \&partner)
+\item 
+int \doxymbox{\hyperlink{class_database_manager_a9232b0ac9c82209773b2fd17e415efa2}{get\+Chat\+Id\+By\+Partner}} (int \&id\+\_\+partner\+Name)
+\item 
+int \doxymbox{\hyperlink{class_database_manager_a45cfb2f749895fd6ae250ca383639b29}{get\+Chat\+Id\+By\+Partners}} (int user\+Id1, int user\+Id2)
+\item 
+Q\+\_\+\+INVOKABLE bool \doxymbox{\hyperlink{class_database_manager_ac2d300d2315694e6950f7927eb7f1d1e}{delete\+Chat}} (const QString \&partner\+Name)
+\item 
+Q\+\_\+\+INVOKABLE QString \doxymbox{\hyperlink{class_database_manager_a4f56e6c7b0b44b4278e713a9069fe5f5}{get\+Username\+By\+Id}} (int user\+Id)
+\item 
+Q\+\_\+\+INVOKABLE int \doxymbox{\hyperlink{class_database_manager_ac45214435c332ea0a75cda9df2134280}{get\+User\+Id\+By\+Username}} (const QString \&username)
+\item 
+Q\+\_\+\+INVOKABLE bool \doxymbox{\hyperlink{class_database_manager_a5cc28c2d4fb0c353fccd85593266461e}{qadd\+User}} (int user\+Id, const QString \&username, const QString description, int is\+Online, int last\+\_\+seen)
+\item 
+void \doxymbox{\hyperlink{class_database_manager_a15d47d9626f35da527b4d6b214ccd8dd}{set\+\_\+network\+Manager}} (\doxymbox{\hyperlink{class_network_manager}{Network\+Manager}} \texorpdfstring{$\ast$}{*}nm)
+\item 
+QList$<$ \doxymbox{\hyperlink{struct_d_b_message}{DBMessage}} $>$ \doxymbox{\hyperlink{class_database_manager_a89bf40fc7b914a57418f6c98fb823971}{get\+Messages\+By\+Chat\+Id}} (int chat\+Id)
+\item 
+bool \doxymbox{\hyperlink{class_database_manager_a1eb2c65bc79c1b45cdf89d733c05f7b7}{user\+Exists}} (const QString \&username)
+\item 
+bool \doxymbox{\hyperlink{class_database_manager_aeb9351e19eac0c79a1b912f2429a91ac}{user\+Exists}} (int user\+Id)
+\item 
+int \doxymbox{\hyperlink{class_database_manager_a81ffc4941b580b3e7fd93516adefcacd}{get\+Chat\+Id\+By\+Usernames}} (const QString \&user1, const QString \&user2)
+\item 
+Q\+\_\+\+INVOKABLE int \doxymbox{\hyperlink{class_database_manager_ac68153adbf2f38899aa86e537468d87e}{get\+Chat\+Id}} (const QString \&u1, const QString \&u2)
+\item 
+bool \doxymbox{\hyperlink{class_database_manager_ad79b6644fb7309d52ffe55e8aeab3318}{assign\+Server\+Id}} (int server\+Id, int new\+Status)
+\item 
+Q\+\_\+\+INVOKABLE bool \doxymbox{\hyperlink{class_database_manager_ad6912e8a95831cb62eb49598c32e7177}{get\+User\+Online\+Status}} (const QString \&username)
+\item 
+Q\+\_\+\+INVOKABLE bool \doxymbox{\hyperlink{class_database_manager_a22486adba1611200e2fba7e9b4f386e4}{open\+Folder\+And\+Select\+File}} (const QString \&local\+Path)
+\item 
+bool \doxymbox{\hyperlink{class_database_manager_a6eeede274a3227ce85a21f0b9ed528cc}{save\+File\+Record}} (const QString \&filename, const QString \&path, qint64 size, double progress, const QString \&status, bool is\+Download)
+\item 
+bool \doxymbox{\hyperlink{class_database_manager_adf02db0bc26c0ec2216a68c919337771}{update\+File\+Progress}} (const QString \&path, double progress, const QString \&status)
+\item 
+QList$<$ QVariant\+Map $>$ \doxymbox{\hyperlink{class_database_manager_a7db56fc4ddd766a8bdb25e775301a30a}{get\+All\+Files}} ()
+\item 
+bool \doxymbox{\hyperlink{class_database_manager_aa66d0f837b96e97b7997898d9f00fb45}{delete\+File\+Record}} (const QString \&path)
+\item 
+bool \doxymbox{\hyperlink{class_database_manager_a07d7afcc7ff03555aee6192516df96c5}{clear\+Shared\+Files}} (const QString \&path)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static \doxymbox{\hyperlink{class_database_manager}{Database\+Manager}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_database_manager_a4bf189ab951f386629341dc3f6935934}{instance}} ()
+\item 
+static Q\+\_\+\+INVOKABLE bool \doxymbox{\hyperlink{class_database_manager_a0d21fb3772521b27ca36d7bb329ae976}{delete\+Messages\+By\+Sender}} (const QString \&sender\+Name)
+\item 
+static bool \doxymbox{\hyperlink{class_database_manager_a46898390918b6de1fe7289473de04a75}{add\+User}} (int user\+Id, const QString \&username, const QString description, int is\+Online, int last\+\_\+seen)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Properties}
+\begin{DoxyCompactItemize}
+\item 
+QString\+List \doxymbox{\hyperlink{class_database_manager_acc7a914d998f42d97fbfd484d75a404e}{chat\+Partners}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+QString\+List \doxymbox{\hyperlink{class_database_manager_a4f0e4446078bb9ab286fc12ceadfc3da}{m\+\_\+chat\+Partners}}
+\item 
+\doxymbox{\hyperlink{class_network_manager}{Network\+Manager}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_database_manager_a3f67e568e025073f2791d4d48231b816}{m\+\_\+network\+Manager}} = nullptr
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static \doxymbox{\hyperlink{class_database_manager}{Database\+Manager}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_database_manager_ab51bd7673df3cda3c9d4b28603ac4f0e}{m\+\_\+instance}} = nullptr
+\end{DoxyCompactItemize}
+
+
+\label{doc-constructors}
+\Hypertarget{class_database_manager_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_database_manager_aebfb8cc7427256623ccbe059b30b6450}\index{DatabaseManager@{DatabaseManager}!DatabaseManager@{DatabaseManager}}
+\index{DatabaseManager@{DatabaseManager}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{DatabaseManager()}{DatabaseManager()}}
+{\footnotesize\ttfamily \label{class_database_manager_aebfb8cc7427256623ccbe059b30b6450} 
+Database\+Manager::\+\+Database\+Manager (\begin{DoxyParamCaption}\item[{QObject \texorpdfstring{$\ast$}{*}}]{parent}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_database_manager_aebfb8cc7427256623ccbe059b30b6450_icgraph}
+\end{center}
+\end{figure}
+
+
+\label{doc-func-members}
+\Hypertarget{class_database_manager_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_database_manager_a46898390918b6de1fe7289473de04a75}\index{DatabaseManager@{DatabaseManager}!addUser@{addUser}}
+\index{addUser@{addUser}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{addUser()}{addUser()}}
+{\footnotesize\ttfamily \label{class_database_manager_a46898390918b6de1fe7289473de04a75} 
+bool Database\+Manager::\+add\+User (\begin{DoxyParamCaption}\item[{int}]{user\+Id}{, }\item[{const QString \&}]{username}{, }\item[{const QString}]{description}{, }\item[{int}]{is\+Online}{, }\item[{int}]{last\+\_\+seen}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_database_manager_a46898390918b6de1fe7289473de04a75_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_database_manager_ad79b6644fb7309d52ffe55e8aeab3318}\index{DatabaseManager@{DatabaseManager}!assignServerId@{assignServerId}}
+\index{assignServerId@{assignServerId}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{assignServerId()}{assignServerId()}}
+{\footnotesize\ttfamily \label{class_database_manager_ad79b6644fb7309d52ffe55e8aeab3318} 
+bool Database\+Manager::\+assign\+Server\+Id (\begin{DoxyParamCaption}\item[{int}]{server\+Id}{, }\item[{int}]{new\+Status}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_database_manager_ad79b6644fb7309d52ffe55e8aeab3318_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_database_manager_a8a96039eaa2010b5d1487cd7d6f41847}\index{DatabaseManager@{DatabaseManager}!chatPartnersChanged@{chatPartnersChanged}}
+\index{chatPartnersChanged@{chatPartnersChanged}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{chatPartnersChanged}{chatPartnersChanged}}
+{\footnotesize\ttfamily \label{class_database_manager_a8a96039eaa2010b5d1487cd7d6f41847} 
+void Database\+Manager::\+chat\+Partners\+Changed (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+\Hypertarget{class_database_manager_a07d7afcc7ff03555aee6192516df96c5}\index{DatabaseManager@{DatabaseManager}!clearSharedFiles@{clearSharedFiles}}
+\index{clearSharedFiles@{clearSharedFiles}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{clearSharedFiles()}{clearSharedFiles()}}
+{\footnotesize\ttfamily \label{class_database_manager_a07d7afcc7ff03555aee6192516df96c5} 
+bool Database\+Manager::\+clear\+Shared\+Files (\begin{DoxyParamCaption}\item[{const QString \&}]{path}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_database_manager_a573733b454953f2a398aa4c2dcd3cfad}\index{DatabaseManager@{DatabaseManager}!createChat@{createChat}}
+\index{createChat@{createChat}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{createChat()}{createChat()}}
+{\footnotesize\ttfamily \label{class_database_manager_a573733b454953f2a398aa4c2dcd3cfad} 
+int Database\+Manager::\+create\+Chat (\begin{DoxyParamCaption}\item[{const QString \&}]{partner}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_database_manager_a573733b454953f2a398aa4c2dcd3cfad_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_database_manager_a90600e6de3ad5fd99a81409054626dfa}\index{DatabaseManager@{DatabaseManager}!createTables@{createTables}}
+\index{createTables@{createTables}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{createTables()}{createTables()}}
+{\footnotesize\ttfamily \label{class_database_manager_a90600e6de3ad5fd99a81409054626dfa} 
+bool Database\+Manager::\+create\+Tables (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_database_manager_a90600e6de3ad5fd99a81409054626dfa_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_database_manager_ac2d300d2315694e6950f7927eb7f1d1e}\index{DatabaseManager@{DatabaseManager}!deleteChat@{deleteChat}}
+\index{deleteChat@{deleteChat}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{deleteChat()}{deleteChat()}}
+{\footnotesize\ttfamily \label{class_database_manager_ac2d300d2315694e6950f7927eb7f1d1e} 
+bool Database\+Manager::\+delete\+Chat (\begin{DoxyParamCaption}\item[{const QString \&}]{partner\+Name}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_database_manager_aa66d0f837b96e97b7997898d9f00fb45}\index{DatabaseManager@{DatabaseManager}!deleteFileRecord@{deleteFileRecord}}
+\index{deleteFileRecord@{deleteFileRecord}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{deleteFileRecord()}{deleteFileRecord()}}
+{\footnotesize\ttfamily \label{class_database_manager_aa66d0f837b96e97b7997898d9f00fb45} 
+bool Database\+Manager::\+delete\+File\+Record (\begin{DoxyParamCaption}\item[{const QString \&}]{path}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_database_manager_aa66d0f837b96e97b7997898d9f00fb45_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_database_manager_a0d21fb3772521b27ca36d7bb329ae976}\index{DatabaseManager@{DatabaseManager}!deleteMessagesBySender@{deleteMessagesBySender}}
+\index{deleteMessagesBySender@{deleteMessagesBySender}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{deleteMessagesBySender()}{deleteMessagesBySender()}}
+{\footnotesize\ttfamily \label{class_database_manager_a0d21fb3772521b27ca36d7bb329ae976} 
+bool Database\+Manager::\+delete\+Messages\+By\+Sender (\begin{DoxyParamCaption}\item[{const QString \&}]{sender\+Name}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_database_manager_a7db56fc4ddd766a8bdb25e775301a30a}\index{DatabaseManager@{DatabaseManager}!getAllFiles@{getAllFiles}}
+\index{getAllFiles@{getAllFiles}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{getAllFiles()}{getAllFiles()}}
+{\footnotesize\ttfamily \label{class_database_manager_a7db56fc4ddd766a8bdb25e775301a30a} 
+QList$<$ QVariant\+Map $>$ Database\+Manager::\+get\+All\+Files (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_database_manager_a7db56fc4ddd766a8bdb25e775301a30a_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_database_manager_ac68153adbf2f38899aa86e537468d87e}\index{DatabaseManager@{DatabaseManager}!getChatId@{getChatId}}
+\index{getChatId@{getChatId}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{getChatId()}{getChatId()}}
+{\footnotesize\ttfamily \label{class_database_manager_ac68153adbf2f38899aa86e537468d87e} 
+Q\+\_\+\+INVOKABLE int Database\+Manager::\+get\+Chat\+Id (\begin{DoxyParamCaption}\item[{const QString \&}]{u1}{, }\item[{const QString \&}]{u2}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_database_manager_a9232b0ac9c82209773b2fd17e415efa2}\index{DatabaseManager@{DatabaseManager}!getChatIdByPartner@{getChatIdByPartner}}
+\index{getChatIdByPartner@{getChatIdByPartner}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{getChatIdByPartner()}{getChatIdByPartner()}}
+{\footnotesize\ttfamily \label{class_database_manager_a9232b0ac9c82209773b2fd17e415efa2} 
+int Database\+Manager::\+get\+Chat\+Id\+By\+Partner (\begin{DoxyParamCaption}\item[{int \&}]{id\+\_\+partner\+Name}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_database_manager_a45cfb2f749895fd6ae250ca383639b29}\index{DatabaseManager@{DatabaseManager}!getChatIdByPartners@{getChatIdByPartners}}
+\index{getChatIdByPartners@{getChatIdByPartners}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{getChatIdByPartners()}{getChatIdByPartners()}}
+{\footnotesize\ttfamily \label{class_database_manager_a45cfb2f749895fd6ae250ca383639b29} 
+int Database\+Manager::\+get\+Chat\+Id\+By\+Partners (\begin{DoxyParamCaption}\item[{int}]{user\+Id1}{, }\item[{int}]{user\+Id2}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_database_manager_a81ffc4941b580b3e7fd93516adefcacd}\index{DatabaseManager@{DatabaseManager}!getChatIdByUsernames@{getChatIdByUsernames}}
+\index{getChatIdByUsernames@{getChatIdByUsernames}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{getChatIdByUsernames()}{getChatIdByUsernames()}}
+{\footnotesize\ttfamily \label{class_database_manager_a81ffc4941b580b3e7fd93516adefcacd} 
+int Database\+Manager::\+get\+Chat\+Id\+By\+Usernames (\begin{DoxyParamCaption}\item[{const QString \&}]{user1}{, }\item[{const QString \&}]{user2}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_database_manager_a81ffc4941b580b3e7fd93516adefcacd_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_database_manager_a8b709ac883f709f99fb702ced058193b}\index{DatabaseManager@{DatabaseManager}!getChatPartnersList@{getChatPartnersList}}
+\index{getChatPartnersList@{getChatPartnersList}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{getChatPartnersList()}{getChatPartnersList()}}
+{\footnotesize\ttfamily \label{class_database_manager_a8b709ac883f709f99fb702ced058193b} 
+QString\+List Database\+Manager::\+get\+Chat\+Partners\+List (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=289pt]{class_database_manager_a8b709ac883f709f99fb702ced058193b_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_database_manager_ad7cdb5a1aab973c1c3ad20cace49f2da}\index{DatabaseManager@{DatabaseManager}!getHistory@{getHistory}}
+\index{getHistory@{getHistory}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{getHistory()}{getHistory()}}
+{\footnotesize\ttfamily \label{class_database_manager_ad7cdb5a1aab973c1c3ad20cace49f2da} 
+QList$<$ \doxymbox{\hyperlink{struct_d_b_message}{DBMessage}} $>$ Database\+Manager::\+get\+History (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_database_manager_a452bac30aa93d47257136a271661dc9a}\index{DatabaseManager@{DatabaseManager}!getHistoryForContact@{getHistoryForContact}}
+\index{getHistoryForContact@{getHistoryForContact}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{getHistoryForContact()}{getHistoryForContact()}}
+{\footnotesize\ttfamily \label{class_database_manager_a452bac30aa93d47257136a271661dc9a} 
+QList$<$ \doxymbox{\hyperlink{struct_d_b_message}{DBMessage}} $>$ Database\+Manager::\+get\+History\+For\+Contact (\begin{DoxyParamCaption}\item[{const QString \&}]{contact\+Name}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_database_manager_a89bf40fc7b914a57418f6c98fb823971}\index{DatabaseManager@{DatabaseManager}!getMessagesByChatId@{getMessagesByChatId}}
+\index{getMessagesByChatId@{getMessagesByChatId}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{getMessagesByChatId()}{getMessagesByChatId()}}
+{\footnotesize\ttfamily \label{class_database_manager_a89bf40fc7b914a57418f6c98fb823971} 
+QList$<$ \doxymbox{\hyperlink{struct_d_b_message}{DBMessage}} $>$ Database\+Manager::\+get\+Messages\+By\+Chat\+Id (\begin{DoxyParamCaption}\item[{int}]{chat\+Id}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_database_manager_ae8f0952686fc0698af2f8b2003f4f3c7}\index{DatabaseManager@{DatabaseManager}!getMessagesForContact@{getMessagesForContact}}
+\index{getMessagesForContact@{getMessagesForContact}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{getMessagesForContact()}{getMessagesForContact()}}
+{\footnotesize\ttfamily \label{class_database_manager_ae8f0952686fc0698af2f8b2003f4f3c7} 
+QList$<$ \doxymbox{\hyperlink{struct_d_b_message}{DBMessage}} $>$ Database\+Manager::\+get\+Messages\+For\+Contact (\begin{DoxyParamCaption}\item[{const QString \&}]{username}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_database_manager_ac45214435c332ea0a75cda9df2134280}\index{DatabaseManager@{DatabaseManager}!getUserIdByUsername@{getUserIdByUsername}}
+\index{getUserIdByUsername@{getUserIdByUsername}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{getUserIdByUsername()}{getUserIdByUsername()}}
+{\footnotesize\ttfamily \label{class_database_manager_ac45214435c332ea0a75cda9df2134280} 
+int Database\+Manager::\+get\+User\+Id\+By\+Username (\begin{DoxyParamCaption}\item[{const QString \&}]{username}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=289pt]{class_database_manager_ac45214435c332ea0a75cda9df2134280_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_database_manager_a4f56e6c7b0b44b4278e713a9069fe5f5}\index{DatabaseManager@{DatabaseManager}!getUsernameById@{getUsernameById}}
+\index{getUsernameById@{getUsernameById}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{getUsernameById()}{getUsernameById()}}
+{\footnotesize\ttfamily \label{class_database_manager_a4f56e6c7b0b44b4278e713a9069fe5f5} 
+QString Database\+Manager::\+get\+Username\+By\+Id (\begin{DoxyParamCaption}\item[{int}]{user\+Id}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_database_manager_a4f56e6c7b0b44b4278e713a9069fe5f5_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_database_manager_ad6912e8a95831cb62eb49598c32e7177}\index{DatabaseManager@{DatabaseManager}!getUserOnlineStatus@{getUserOnlineStatus}}
+\index{getUserOnlineStatus@{getUserOnlineStatus}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{getUserOnlineStatus()}{getUserOnlineStatus()}}
+{\footnotesize\ttfamily \label{class_database_manager_ad6912e8a95831cb62eb49598c32e7177} 
+bool Database\+Manager::\+get\+User\+Online\+Status (\begin{DoxyParamCaption}\item[{const QString \&}]{username}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_database_manager_aca1b90fd7394d30f47fd763c1667a59c}\index{DatabaseManager@{DatabaseManager}!initialize@{initialize}}
+\index{initialize@{initialize}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{initialize()}{initialize()}}
+{\footnotesize\ttfamily \label{class_database_manager_aca1b90fd7394d30f47fd763c1667a59c} 
+bool Database\+Manager::\+initialize (\begin{DoxyParamCaption}\item[{const QString \&}]{db\+Path}{ = {\ttfamily "{}client.db"{}}}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_database_manager_aca1b90fd7394d30f47fd763c1667a59c_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=290pt]{class_database_manager_aca1b90fd7394d30f47fd763c1667a59c_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_database_manager_a4bf189ab951f386629341dc3f6935934}\index{DatabaseManager@{DatabaseManager}!instance@{instance}}
+\index{instance@{instance}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{instance()}{instance()}}
+{\footnotesize\ttfamily \label{class_database_manager_a4bf189ab951f386629341dc3f6935934} 
+\doxymbox{\hyperlink{class_database_manager}{Database\+Manager}} \texorpdfstring{$\ast$}{*} Database\+Manager::\+instance (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_database_manager_a4bf189ab951f386629341dc3f6935934_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_database_manager_a4bf189ab951f386629341dc3f6935934_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_database_manager_a22486adba1611200e2fba7e9b4f386e4}\index{DatabaseManager@{DatabaseManager}!openFolderAndSelectFile@{openFolderAndSelectFile}}
+\index{openFolderAndSelectFile@{openFolderAndSelectFile}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{openFolderAndSelectFile()}{openFolderAndSelectFile()}}
+{\footnotesize\ttfamily \label{class_database_manager_a22486adba1611200e2fba7e9b4f386e4} 
+bool Database\+Manager::\+open\+Folder\+And\+Select\+File (\begin{DoxyParamCaption}\item[{const QString \&}]{local\+Path}{}\end{DoxyParamCaption})}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_database_manager_a22486adba1611200e2fba7e9b4f386e4_cgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_database_manager_a5cc28c2d4fb0c353fccd85593266461e}\index{DatabaseManager@{DatabaseManager}!qaddUser@{qaddUser}}
+\index{qaddUser@{qaddUser}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{qaddUser()}{qaddUser()}}
+{\footnotesize\ttfamily \label{class_database_manager_a5cc28c2d4fb0c353fccd85593266461e} 
+Q\+\_\+\+INVOKABLE bool Database\+Manager::\+qadd\+User (\begin{DoxyParamCaption}\item[{int}]{user\+Id}{, }\item[{const QString \&}]{username}{, }\item[{const QString}]{description}{, }\item[{int}]{is\+Online}{, }\item[{int}]{last\+\_\+seen}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_database_manager_a412f18e40bf7c0bf6bf1b026069e8f7e}\index{DatabaseManager@{DatabaseManager}!qcreateChat@{qcreateChat}}
+\index{qcreateChat@{qcreateChat}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{qcreateChat()}{qcreateChat()}}
+{\footnotesize\ttfamily \label{class_database_manager_a412f18e40bf7c0bf6bf1b026069e8f7e} 
+Q\+\_\+\+INVOKABLE int Database\+Manager::\+qcreate\+Chat (\begin{DoxyParamCaption}\item[{const QString \&}]{partner}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_database_manager_ac8a7cd2bfc55fa78ed31f5d2e8d23287}\index{DatabaseManager@{DatabaseManager}!qsaveMessage@{qsaveMessage}}
+\index{qsaveMessage@{qsaveMessage}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{qsaveMessage()}{qsaveMessage()}}
+{\footnotesize\ttfamily \label{class_database_manager_ac8a7cd2bfc55fa78ed31f5d2e8d23287} 
+Q\+\_\+\+INVOKABLE int Database\+Manager::\+qsave\+Message (\begin{DoxyParamCaption}\item[{int}]{id}{, }\item[{int}]{id\+\_\+chat}{, }\item[{const QString \&}]{text}{, }\item[{const QString \&}]{sender}{, }\item[{const QString \&}]{recipient}{, }\item[{int}]{status}{, }\item[{qint64}]{timestamp}{, }\item[{bool}]{is\+File}{ = {\ttfamily false}, }\item[{QString}]{file\+Path}{ = {\ttfamily "{}"{}}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_database_manager_a6eeede274a3227ce85a21f0b9ed528cc}\index{DatabaseManager@{DatabaseManager}!saveFileRecord@{saveFileRecord}}
+\index{saveFileRecord@{saveFileRecord}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{saveFileRecord()}{saveFileRecord()}}
+{\footnotesize\ttfamily \label{class_database_manager_a6eeede274a3227ce85a21f0b9ed528cc} 
+bool Database\+Manager::\+save\+File\+Record (\begin{DoxyParamCaption}\item[{const QString \&}]{filename}{, }\item[{const QString \&}]{path}{, }\item[{qint64}]{size}{, }\item[{double}]{progress}{, }\item[{const QString \&}]{status}{, }\item[{bool}]{is\+Download}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_database_manager_a6eeede274a3227ce85a21f0b9ed528cc_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_database_manager_ad14023f06bb7e8c042cd9ee691c60206}\index{DatabaseManager@{DatabaseManager}!saveMessage@{saveMessage}}
+\index{saveMessage@{saveMessage}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{saveMessage()}{saveMessage()}}
+{\footnotesize\ttfamily \label{class_database_manager_ad14023f06bb7e8c042cd9ee691c60206} 
+int Database\+Manager::\+save\+Message (\begin{DoxyParamCaption}\item[{int}]{id}{, }\item[{int}]{id\+\_\+chat}{, }\item[{const QString \&}]{text}{, }\item[{const QString \&}]{sender}{, }\item[{const QString \&}]{recipient}{, }\item[{int}]{status}{, }\item[{qint64}]{timestamp}{, }\item[{bool}]{is\+File}{ = {\ttfamily false}, }\item[{QString}]{file\+Path}{ = {\ttfamily "{}"{}}}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_database_manager_ad14023f06bb7e8c042cd9ee691c60206_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_database_manager_a15d47d9626f35da527b4d6b214ccd8dd}\index{DatabaseManager@{DatabaseManager}!set\_networkManager@{set\_networkManager}}
+\index{set\_networkManager@{set\_networkManager}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{set\_networkManager()}{set\_networkManager()}}
+{\footnotesize\ttfamily \label{class_database_manager_a15d47d9626f35da527b4d6b214ccd8dd} 
+void Database\+Manager::\+set\+\_\+network\+Manager (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_network_manager}{Network\+Manager}} \texorpdfstring{$\ast$}{*}}]{nm}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=268pt]{class_database_manager_a15d47d9626f35da527b4d6b214ccd8dd_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_database_manager_adf02db0bc26c0ec2216a68c919337771}\index{DatabaseManager@{DatabaseManager}!updateFileProgress@{updateFileProgress}}
+\index{updateFileProgress@{updateFileProgress}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{updateFileProgress()}{updateFileProgress()}}
+{\footnotesize\ttfamily \label{class_database_manager_adf02db0bc26c0ec2216a68c919337771} 
+bool Database\+Manager::\+update\+File\+Progress (\begin{DoxyParamCaption}\item[{const QString \&}]{path}{, }\item[{double}]{progress}{, }\item[{const QString \&}]{status}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_database_manager_adf02db0bc26c0ec2216a68c919337771_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_database_manager_ab93e957253e6d0d9ebc14a051ed96dbb}\index{DatabaseManager@{DatabaseManager}!updateMessageStatus@{updateMessageStatus}}
+\index{updateMessageStatus@{updateMessageStatus}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{updateMessageStatus()}{updateMessageStatus()}}
+{\footnotesize\ttfamily \label{class_database_manager_ab93e957253e6d0d9ebc14a051ed96dbb} 
+bool Database\+Manager::\+update\+Message\+Status (\begin{DoxyParamCaption}\item[{int}]{msg\+Id}{, }\item[{int}]{new\+Status}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_database_manager_a73e2ed45d69b715644be1db4ca167aee}\index{DatabaseManager@{DatabaseManager}!updatePartners@{updatePartners}}
+\index{updatePartners@{updatePartners}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{updatePartners()}{updatePartners()}}
+{\footnotesize\ttfamily \label{class_database_manager_a73e2ed45d69b715644be1db4ca167aee} 
+void Database\+Manager::\+update\+Partners (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_database_manager_a73e2ed45d69b715644be1db4ca167aee_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_database_manager_a1eb2c65bc79c1b45cdf89d733c05f7b7}\index{DatabaseManager@{DatabaseManager}!userExists@{userExists}}
+\index{userExists@{userExists}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{userExists()}{userExists()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{class_database_manager_a1eb2c65bc79c1b45cdf89d733c05f7b7} 
+bool Database\+Manager::\+user\+Exists (\begin{DoxyParamCaption}\item[{const QString \&}]{username}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_database_manager_aeb9351e19eac0c79a1b912f2429a91ac}\index{DatabaseManager@{DatabaseManager}!userExists@{userExists}}
+\index{userExists@{userExists}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{userExists()}{userExists()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{class_database_manager_aeb9351e19eac0c79a1b912f2429a91ac} 
+bool Database\+Manager::\+user\+Exists (\begin{DoxyParamCaption}\item[{int}]{user\+Id}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_database_manager_a79c6757d12d8f618a62892e295794834}\index{DatabaseManager@{DatabaseManager}!userStatusChanged@{userStatusChanged}}
+\index{userStatusChanged@{userStatusChanged}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{userStatusChanged}{userStatusChanged}}
+{\footnotesize\ttfamily \label{class_database_manager_a79c6757d12d8f618a62892e295794834} 
+void Database\+Manager::\+user\+Status\+Changed (\begin{DoxyParamCaption}\item[{const QString \&}]{username}{, }\item[{bool}]{is\+Online}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+
+
+\label{doc-variable-members}
+\Hypertarget{class_database_manager_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_database_manager_a4f0e4446078bb9ab286fc12ceadfc3da}\index{DatabaseManager@{DatabaseManager}!m\_chatPartners@{m\_chatPartners}}
+\index{m\_chatPartners@{m\_chatPartners}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{m\_chatPartners}{m\_chatPartners}}
+{\footnotesize\ttfamily \label{class_database_manager_a4f0e4446078bb9ab286fc12ceadfc3da} 
+QString\+List Database\+Manager::\+m\+\_\+chat\+Partners\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_database_manager_ab51bd7673df3cda3c9d4b28603ac4f0e}\index{DatabaseManager@{DatabaseManager}!m\_instance@{m\_instance}}
+\index{m\_instance@{m\_instance}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{m\_instance}{m\_instance}}
+{\footnotesize\ttfamily \label{class_database_manager_ab51bd7673df3cda3c9d4b28603ac4f0e} 
+\doxymbox{\hyperlink{class_database_manager}{Database\+Manager}} \texorpdfstring{$\ast$}{*} Database\+Manager::\+m\+\_\+instance = nullptr\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_database_manager_a3f67e568e025073f2791d4d48231b816}\index{DatabaseManager@{DatabaseManager}!m\_networkManager@{m\_networkManager}}
+\index{m\_networkManager@{m\_networkManager}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{m\_networkManager}{m\_networkManager}}
+{\footnotesize\ttfamily \label{class_database_manager_a3f67e568e025073f2791d4d48231b816} 
+\doxymbox{\hyperlink{class_network_manager}{Network\+Manager}}\texorpdfstring{$\ast$}{*} Database\+Manager::\+m\+\_\+network\+Manager = nullptr\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\label{doc-property-members}
+\Hypertarget{class_database_manager_doc-property-members}
+\doxysubsection{Property Documentation}
+\Hypertarget{class_database_manager_acc7a914d998f42d97fbfd484d75a404e}\index{DatabaseManager@{DatabaseManager}!chatPartners@{chatPartners}}
+\index{chatPartners@{chatPartners}!DatabaseManager@{DatabaseManager}}
+\doxysubsubsection{\texorpdfstring{chatPartners}{chatPartners}}
+{\footnotesize\ttfamily \label{class_database_manager_acc7a914d998f42d97fbfd484d75a404e} 
+QString\+List Database\+Manager::\+chat\+Partners\hspace{0.3cm}{\ttfamily [read]}}
+
+
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+client/\+app/\+\+App/\+\doxymbox{\hyperlink{databasemanager_8h}{databasemanager.\+h}}\item 
+client/\+app/\+\+App/\+\doxymbox{\hyperlink{databasemanager_8cpp}{databasemanager.\+cpp}}\end{DoxyCompactItemize}

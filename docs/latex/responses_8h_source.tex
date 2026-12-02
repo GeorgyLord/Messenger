@@ -1,0 +1,109 @@
+\doxysection{responses.\+h}
+\hypertarget{responses_8h_source}{}\label{responses_8h_source}\index{client/app/App/responses.h@{client/app/App/responses.h}}
+\doxymbox{\hyperlink{responses_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Copyright\ 2024\ BlueBird\ Team}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#ifndef\ CLIENT\_APP\_APP\_RESPONSES\_H\_}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#define\ CLIENT\_APP\_APP\_RESPONSES\_H\_}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{messagemodel_8h}{messagemodel.h}}>}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <QString>}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct_user_a4dd5fde1b81bb132994a67f27bc203d1}{User}}\ \{}
+\DoxyCodeLine{00011\ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{struct_user_a812728992207c1fd8961c582c30a8a3f}{uid}};}
+\DoxyCodeLine{00012\ \ \ QString\ \doxymbox{\hyperlink{struct_user_ae4202de2b7974e92a55b913d20b03833}{username}};}
+\DoxyCodeLine{00013\ \ \ QString\ \doxymbox{\hyperlink{struct_user_a3f16ae436ed9f9b08d791ea8899d246d}{description}};}
+\DoxyCodeLine{00014\ \ \ \doxymbox{\hyperlink{struct_user_a4dd5fde1b81bb132994a67f27bc203d1}{User}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00015\ \ \ \doxymbox{\hyperlink{struct_user_a310cb8ab5731441a45df6cc21b8b2cfa}{User}}(\textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{struct_user_a812728992207c1fd8961c582c30a8a3f}{uid}},\ QString\ \doxymbox{\hyperlink{struct_user_ae4202de2b7974e92a55b913d20b03833}{username}},\ QString\ \doxymbox{\hyperlink{struct_user_a3f16ae436ed9f9b08d791ea8899d246d}{description}})}
+\DoxyCodeLine{00016\ \ \ \ \ \ \ :\ \doxymbox{\hyperlink{struct_user_a812728992207c1fd8961c582c30a8a3f}{uid}}(\doxymbox{\hyperlink{struct_user_a812728992207c1fd8961c582c30a8a3f}{uid}}),\ \doxymbox{\hyperlink{struct_user_ae4202de2b7974e92a55b913d20b03833}{username}}(\doxymbox{\hyperlink{struct_user_ae4202de2b7974e92a55b913d20b03833}{username}}),\ \doxymbox{\hyperlink{struct_user_a3f16ae436ed9f9b08d791ea8899d246d}{description}}(\doxymbox{\hyperlink{struct_user_a3f16ae436ed9f9b08d791ea8899d246d}{description}})\ \{\}}
+\DoxyCodeLine{00017\ \};}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct_file_info_a9363d5b316e7d3778ea11693e26ecb83}{FileInfo}}\ \{}
+\DoxyCodeLine{00020\ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{struct_file_info_a3ac9d4b4d36dccedd2ff4e035b2e63b6}{messId}};}
+\DoxyCodeLine{00021\ \ \ QString\ \doxymbox{\hyperlink{struct_file_info_a60fdeb74e38af7909f760baa5f7bffa8}{fileName}};}
+\DoxyCodeLine{00022\ \ \ qint64\ \doxymbox{\hyperlink{struct_file_info_a13baee16cccff1c6ccaa3bc9d104a846}{size}};}
+\DoxyCodeLine{00023\ \ \ \doxymbox{\hyperlink{struct_file_info_a9363d5b316e7d3778ea11693e26ecb83}{FileInfo}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00024\ \ \ \doxymbox{\hyperlink{struct_file_info_ab166935c02760c5e0aa6fa3a8b71f228}{FileInfo}}(\textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{struct_file_info_a3ac9d4b4d36dccedd2ff4e035b2e63b6}{messId}},\ QString\ \doxymbox{\hyperlink{struct_file_info_a60fdeb74e38af7909f760baa5f7bffa8}{fileName}},\ qint64\ \doxymbox{\hyperlink{struct_file_info_a13baee16cccff1c6ccaa3bc9d104a846}{size}})}
+\DoxyCodeLine{00025\ \ \ \ \ \ \ :\ \doxymbox{\hyperlink{struct_file_info_a3ac9d4b4d36dccedd2ff4e035b2e63b6}{messId}}(\doxymbox{\hyperlink{struct_file_info_a3ac9d4b4d36dccedd2ff4e035b2e63b6}{messId}}),\ \doxymbox{\hyperlink{struct_file_info_a60fdeb74e38af7909f760baa5f7bffa8}{fileName}}(\doxymbox{\hyperlink{struct_file_info_a60fdeb74e38af7909f760baa5f7bffa8}{fileName}}),\ \doxymbox{\hyperlink{struct_file_info_a13baee16cccff1c6ccaa3bc9d104a846}{size}}(\doxymbox{\hyperlink{struct_file_info_a13baee16cccff1c6ccaa3bc9d104a846}{size}})\ \{\}}
+\DoxyCodeLine{00026\ \};}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct_response_a252624122c9ac4691d7299c387288a31}{Response}}\ \{}
+\DoxyCodeLine{00029\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00030\ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{struct_response_a89ee10e233ca66794b8d8e24465829e9}{isError}};}
+\DoxyCodeLine{00031\ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{struct_response_ac5735ee80a09411fa59bd67bfd8ac6f5}{code}};}
+\DoxyCodeLine{00032\ \ \ QString\ \doxymbox{\hyperlink{struct_response_a4cf52671b98bd6276f04c0c82813135b}{message}};}
+\DoxyCodeLine{00033\ \ \ \doxymbox{\hyperlink{struct_response_a252624122c9ac4691d7299c387288a31}{Response}}(\textcolor{keywordtype}{bool}\ isErr,\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{struct_response_ac5735ee80a09411fa59bd67bfd8ac6f5}{code}},\ \textcolor{keyword}{const}\ QString\&\ \doxymbox{\hyperlink{struct_response_a4cf52671b98bd6276f04c0c82813135b}{message}})}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ :\ \doxymbox{\hyperlink{struct_response_a89ee10e233ca66794b8d8e24465829e9}{isError}}(isErr),\ \doxymbox{\hyperlink{struct_response_ac5735ee80a09411fa59bd67bfd8ac6f5}{code}}(\doxymbox{\hyperlink{struct_response_ac5735ee80a09411fa59bd67bfd8ac6f5}{code}}),\ \doxymbox{\hyperlink{struct_response_a4cf52671b98bd6276f04c0c82813135b}{message}}(\doxymbox{\hyperlink{struct_response_a4cf52671b98bd6276f04c0c82813135b}{message}})\ \{\}}
+\DoxyCodeLine{00035\ \ \ \textcolor{keyword}{virtual}\ \doxymbox{\hyperlink{struct_response_a8137375d6253e10851d461b82331a4d1}{\string~Response}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00036\ \};}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct_login_response_ac5eae51472513b35db33a1d688f52d1d}{LoginResponse}}\ :\ \textcolor{keyword}{public}\ \doxymbox{\hyperlink{struct_response_a252624122c9ac4691d7299c387288a31}{Response}}\ \{}
+\DoxyCodeLine{00039\ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{struct_login_response_a489b2f3c68e624b8ef117a44c2888ff2}{userID}};}
+\DoxyCodeLine{00040\ \ \ \textcolor{keyword}{explicit}\ \doxymbox{\hyperlink{struct_login_response_ac5eae51472513b35db33a1d688f52d1d}{LoginResponse}}(\textcolor{keywordtype}{int}\ uid)}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ :\ \doxymbox{\hyperlink{struct_response_a252624122c9ac4691d7299c387288a31}{Response}}(false,\ 230,\ \textcolor{stringliteral}{"{}logged\ in"{}}),\ \doxymbox{\hyperlink{struct_login_response_a489b2f3c68e624b8ef117a44c2888ff2}{userID}}(uid)\ \{\}}
+\DoxyCodeLine{00042\ \};}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct_register_response_a97b405db9bae833326790549bc2d9633}{RegisterResponse}}\ :\ \textcolor{keyword}{public}\ \doxymbox{\hyperlink{struct_response_a252624122c9ac4691d7299c387288a31}{Response}}\ \{}
+\DoxyCodeLine{00045\ \ \ \doxymbox{\hyperlink{struct_register_response_a97b405db9bae833326790549bc2d9633}{RegisterResponse}}()\ :\ \doxymbox{\hyperlink{struct_response_a252624122c9ac4691d7299c387288a31}{Response}}(false,\ 201,\ \textcolor{stringliteral}{"{}Created"{}})\ \{\}}
+\DoxyCodeLine{00046\ \};}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct_unreg_response_a533bbbfb856f8ab83b1d449a7db3b844}{UnregResponse}}\ :\ \textcolor{keyword}{public}\ \doxymbox{\hyperlink{struct_response_a252624122c9ac4691d7299c387288a31}{Response}}\ \{}
+\DoxyCodeLine{00049\ \ \ \doxymbox{\hyperlink{struct_unreg_response_a533bbbfb856f8ab83b1d449a7db3b844}{UnregResponse}}()\ :\ \doxymbox{\hyperlink{struct_response_a252624122c9ac4691d7299c387288a31}{Response}}(false,\ 204,\ \textcolor{stringliteral}{"{}No\ content"{}})\ \{\}}
+\DoxyCodeLine{00050\ \};}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct_exit_response_a3fb6398b87952d38c5d7a98378718336}{ExitResponse}}\ :\ \textcolor{keyword}{public}\ \doxymbox{\hyperlink{struct_response_a252624122c9ac4691d7299c387288a31}{Response}}\ \{}
+\DoxyCodeLine{00053\ \ \ \doxymbox{\hyperlink{struct_exit_response_a3fb6398b87952d38c5d7a98378718336}{ExitResponse}}()\ :\ \doxymbox{\hyperlink{struct_response_a252624122c9ac4691d7299c387288a31}{Response}}(false,\ 221,\ \textcolor{stringliteral}{"{}Successful\ exit"{}})\ \{\}}
+\DoxyCodeLine{00054\ \};}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct_status_user_response_ada3d7989fe56a88a00ce32f2414c06ef}{StatusUserResponse}}\ :\ \textcolor{keyword}{public}\ \doxymbox{\hyperlink{struct_response_a252624122c9ac4691d7299c387288a31}{Response}}\ \{}
+\DoxyCodeLine{00057\ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{struct_status_user_response_a78f24c491fccdecb86ea8d751dd87a30}{userID}};}
+\DoxyCodeLine{00058\ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{struct_status_user_response_ab71269b36135618f1add11911f15f926}{isOnline}};}
+\DoxyCodeLine{00059\ \ \ \doxymbox{\hyperlink{struct_status_user_response_ada3d7989fe56a88a00ce32f2414c06ef}{StatusUserResponse}}(\textcolor{keywordtype}{int}\ uid,\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{struct_status_user_response_ab71269b36135618f1add11911f15f926}{isOnline}})}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ :\ \doxymbox{\hyperlink{struct_response_a252624122c9ac4691d7299c387288a31}{Response}}(false,\ 200,\ \doxymbox{\hyperlink{struct_status_user_response_ab71269b36135618f1add11911f15f926}{isOnline}}\ ?\ \textcolor{stringliteral}{"{}online"{}}\ :\ \textcolor{stringliteral}{"{}offline"{}}),}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{struct_status_user_response_a78f24c491fccdecb86ea8d751dd87a30}{userID}}(uid),}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{struct_status_user_response_ab71269b36135618f1add11911f15f926}{isOnline}}(\doxymbox{\hyperlink{struct_status_user_response_ab71269b36135618f1add11911f15f926}{isOnline}})\ \{\}}
+\DoxyCodeLine{00063\ \};}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct_file_share_response_ac5582e60e6d94958680a59d8d4be17de}{FileShareResponse}}\ :\ \textcolor{keyword}{public}\ \doxymbox{\hyperlink{struct_response_a252624122c9ac4691d7299c387288a31}{Response}}\ \{}
+\DoxyCodeLine{00066\ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{struct_file_share_response_ab35371e85f128ca011c8582acb7b1b7d}{fileID}};}
+\DoxyCodeLine{00067\ \ \ \textcolor{keyword}{explicit}\ \doxymbox{\hyperlink{struct_file_share_response_ac5582e60e6d94958680a59d8d4be17de}{FileShareResponse}}(\textcolor{keywordtype}{int}\ fid)}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ :\ \doxymbox{\hyperlink{struct_response_a252624122c9ac4691d7299c387288a31}{Response}}(false,\ 201,\ \textcolor{stringliteral}{"{}shared"{}}),\ \doxymbox{\hyperlink{struct_file_share_response_ab35371e85f128ca011c8582acb7b1b7d}{fileID}}(fid)\ \{\}}
+\DoxyCodeLine{00069\ \};}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00071\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct_file_del_response_a92328a42af75d415b14c241c007500fe}{FileDelResponse}}\ :\ \textcolor{keyword}{public}\ \doxymbox{\hyperlink{struct_response_a252624122c9ac4691d7299c387288a31}{Response}}\ \{}
+\DoxyCodeLine{00072\ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{struct_file_del_response_a3ca9d6b568a79788be54217ce58e8971}{fileID}};}
+\DoxyCodeLine{00073\ \ \ \textcolor{keyword}{explicit}\ \doxymbox{\hyperlink{struct_file_del_response_a92328a42af75d415b14c241c007500fe}{FileDelResponse}}(\textcolor{keywordtype}{int}\ fid)}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ :\ \doxymbox{\hyperlink{struct_response_a252624122c9ac4691d7299c387288a31}{Response}}(false,\ 204,\ \textcolor{stringliteral}{"{}removed"{}}),\ \doxymbox{\hyperlink{struct_file_del_response_a3ca9d6b568a79788be54217ce58e8971}{fileID}}(fid)\ \{\}}
+\DoxyCodeLine{00075\ \};}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00077\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct_history_response_a776f04d9f4020f1a97bcb12e694b03a8}{HistoryResponse}}\ :\ \textcolor{keyword}{public}\ \doxymbox{\hyperlink{struct_response_a252624122c9ac4691d7299c387288a31}{Response}}\ \{}
+\DoxyCodeLine{00078\ \ \ QList<Message>\ \doxymbox{\hyperlink{struct_history_response_a20c65e00a0343ab86dc8a6c8c1d8b105}{messages}};}
+\DoxyCodeLine{00079\ \ \ \doxymbox{\hyperlink{struct_history_response_a776f04d9f4020f1a97bcb12e694b03a8}{HistoryResponse}}()}
+\DoxyCodeLine{00080\ \ \ \ \ \ \ :\ \doxymbox{\hyperlink{struct_response_a252624122c9ac4691d7299c387288a31}{Response}}(false,\ 226,\ \textcolor{stringliteral}{"{}List\ of\ messages\ has\ been\ received"{}})\ \{\}}
+\DoxyCodeLine{00081\ \};}
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00083\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct_find_user_response_a4792325699648a1fb828ceca7d98fece}{FindUserResponse}}\ :\ \textcolor{keyword}{public}\ \doxymbox{\hyperlink{struct_response_a252624122c9ac4691d7299c387288a31}{Response}}\ \{}
+\DoxyCodeLine{00084\ \ \ QList<User>\ \doxymbox{\hyperlink{struct_find_user_response_ada825607681373bd4f28456f2eea5f96}{users}};}
+\DoxyCodeLine{00085\ \ \ \doxymbox{\hyperlink{struct_find_user_response_a4792325699648a1fb828ceca7d98fece}{FindUserResponse}}()}
+\DoxyCodeLine{00086\ \ \ \ \ \ \ :\ \doxymbox{\hyperlink{struct_response_a252624122c9ac4691d7299c387288a31}{Response}}(false,\ 226,\ \textcolor{stringliteral}{"{}List\ of\ users\ has\ been\ received"{}})\ \{\}}
+\DoxyCodeLine{00087\ \};}
+\DoxyCodeLine{00088\ }
+\DoxyCodeLine{00089\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct_error_response_a24d0565cbe0c12692ea1baa57a5bc7da}{ErrorResponse}}\ :\ \textcolor{keyword}{public}\ \doxymbox{\hyperlink{struct_response_a252624122c9ac4691d7299c387288a31}{Response}}\ \{}
+\DoxyCodeLine{00090\ \ \ \doxymbox{\hyperlink{struct_error_response_a24d0565cbe0c12692ea1baa57a5bc7da}{ErrorResponse}}(\textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{struct_response_ac5735ee80a09411fa59bd67bfd8ac6f5}{code}},\ \textcolor{keyword}{const}\ QString\&\ err)\ :\ \doxymbox{\hyperlink{struct_response_a252624122c9ac4691d7299c387288a31}{Response}}(true,\ \doxymbox{\hyperlink{struct_response_ac5735ee80a09411fa59bd67bfd8ac6f5}{code}},\ err)\ \{\}}
+\DoxyCodeLine{00091\ \};}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00093\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct_status_id_mess_response_a156c33fcd8ea5319bb3c7d0760907c47}{StatusIdMessResponse}}\ :\ \textcolor{keyword}{public}\ \doxymbox{\hyperlink{struct_response_a252624122c9ac4691d7299c387288a31}{Response}}\ \{}
+\DoxyCodeLine{00094\ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{struct_status_id_mess_response_aae4d5b5df88c8ca15f68512866f9fde8}{messID}};}
+\DoxyCodeLine{00095\ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{struct_status_id_mess_response_a10eb3f5722ccd842ef7bab22a4d928c2}{status}};}
+\DoxyCodeLine{00096\ \ \ \doxymbox{\hyperlink{struct_status_id_mess_response_a156c33fcd8ea5319bb3c7d0760907c47}{StatusIdMessResponse}}(\textcolor{keyword}{const}\ QString\&\ statusText,\ \textcolor{keywordtype}{int}\ mid,\ \textcolor{keywordtype}{int}\ statusVal)}
+\DoxyCodeLine{00097\ \ \ \ \ \ \ :\ \doxymbox{\hyperlink{struct_response_a252624122c9ac4691d7299c387288a31}{Response}}(false,\ 200,\ statusText),\ \doxymbox{\hyperlink{struct_status_id_mess_response_aae4d5b5df88c8ca15f68512866f9fde8}{messID}}(mid),\ \doxymbox{\hyperlink{struct_status_id_mess_response_a10eb3f5722ccd842ef7bab22a4d928c2}{status}}(statusVal)\ \{\}}
+\DoxyCodeLine{00098\ \ \ \doxymbox{\hyperlink{struct_status_id_mess_response_ad73308b7fee92cab678fea88b2eb74a9}{StatusIdMessResponse}}(\textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{struct_response_ac5735ee80a09411fa59bd67bfd8ac6f5}{code}},\ \textcolor{keyword}{const}\ QString\&\ statusText,\ \textcolor{keywordtype}{int}\ mid,}
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ statusVal)}
+\DoxyCodeLine{00100\ \ \ \ \ \ \ :\ \doxymbox{\hyperlink{struct_response_a252624122c9ac4691d7299c387288a31}{Response}}(false,\ \doxymbox{\hyperlink{struct_response_ac5735ee80a09411fa59bd67bfd8ac6f5}{code}},\ statusText),\ \doxymbox{\hyperlink{struct_status_id_mess_response_aae4d5b5df88c8ca15f68512866f9fde8}{messID}}(mid),\ \doxymbox{\hyperlink{struct_status_id_mess_response_a10eb3f5722ccd842ef7bab22a4d928c2}{status}}(statusVal)\ \{\}}
+\DoxyCodeLine{00101\ \};}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00103\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ CLIENT\_APP\_APP\_RESPONSES\_H\_}}
+
+\end{DoxyCode}

@@ -1,0 +1,115 @@
+\doxysection{messagemodel.\+h}
+\hypertarget{messagemodel_8h_source}{}\label{messagemodel_8h_source}\index{client/app/App/messagemodel.h@{client/app/App/messagemodel.h}}
+\doxymbox{\hyperlink{messagemodel_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Copyright\ 2024\ BlueBird\ Team}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#ifndef\ CLIENT\_APP\_APP\_MESSAGEMODEL\_H\_}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#define\ CLIENT\_APP\_APP\_MESSAGEMODEL\_H\_}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <QAbstractListModel>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <QDateTime>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <QList>}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{databasemanager_8h}{databasemanager.h}}"{}}\ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{sessionmanager_8h}{sessionmanager.h}}"{}}\ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00012\ \textcolor{comment}{//\ \#include\ "{}networkmanager.h"{}}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct_message_a4e0c3e0a2be25186519ba075d7851b71}{Message}}\ \{}
+\DoxyCodeLine{00015\ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{struct_message_ab1d21c0ed16844f0d643acf6e85cdae3}{id}};}
+\DoxyCodeLine{00016\ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{struct_message_aca460a33f1629f770c6ab5f1edc5f462}{id\_chat}};}
+\DoxyCodeLine{00017\ \ \ QString\ \doxymbox{\hyperlink{struct_message_abc0b0b578b1ab445e61ef32593a73f3d}{text}};}
+\DoxyCodeLine{00018\ \ \ QString\ \doxymbox{\hyperlink{struct_message_a1c70bcc643f6698d8875476d91e8008e}{sender}};}
+\DoxyCodeLine{00019\ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{struct_message_adb5c3b5a1149d8a70fdf9e2c8ad6276e}{id\_sender}};}
+\DoxyCodeLine{00020\ \ \ QString\ \doxymbox{\hyperlink{struct_message_ac70fc43526604cb84c825abaeb233759}{recipient}};}
+\DoxyCodeLine{00021\ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{struct_message_a88cc49f957bc24c988893fcac99681f2}{id\_recipient}};}
+\DoxyCodeLine{00022\ \ \ QDateTime\ \doxymbox{\hyperlink{struct_message_a404a35c5ab63d17c5f83e40487751fe2}{timestamp}};}
+\DoxyCodeLine{00023\ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{struct_message_a5e421011b0c51bc322c168d810e675bf}{status}};\ \ \textcolor{comment}{//\ 0=Sending,\ 1=Read}}
+\DoxyCodeLine{00024\ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{struct_message_a7706c2811b4941517b5b52338bce4dac}{is\_file}};}
+\DoxyCodeLine{00025\ \ \ QString\ \doxymbox{\hyperlink{struct_message_a9126948378a3aa5c1993bea98e532049}{file\_path}};}
+\DoxyCodeLine{00026\ \ \ \doxymbox{\hyperlink{struct_message_a4e0c3e0a2be25186519ba075d7851b71}{Message}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00027\ \ \ \doxymbox{\hyperlink{struct_message_a37df5136f9c21e161de0b11fd1f8a999}{Message}}(\textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id},\ QString\ \doxymbox{\hyperlink{struct_message_a1c70bcc643f6698d8875476d91e8008e}{sender}},\ \textcolor{keywordtype}{int}\ user\_id\_sender,\ QString\ \doxymbox{\hyperlink{struct_message_ac70fc43526604cb84c825abaeb233759}{recipient}},}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ \ \ QString\ \doxymbox{\hyperlink{struct_message_abc0b0b578b1ab445e61ef32593a73f3d}{text}},\ QDateTime\ time,\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{struct_message_a5e421011b0c51bc322c168d810e675bf}{status}},\ \textcolor{keywordtype}{bool}\ \_is\_file\ =\ 0,}
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ \ \ QString\ \_file\_path\ =\ \textcolor{stringliteral}{"{}"{}})}
+\DoxyCodeLine{00030\ \ \ \ \ \ \ :\ \doxymbox{\hyperlink{struct_message_ab1d21c0ed16844f0d643acf6e85cdae3}{id}}(\doxymbox{\hyperlink{struct_message_ab1d21c0ed16844f0d643acf6e85cdae3}{id}}),}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{struct_message_abc0b0b578b1ab445e61ef32593a73f3d}{text}}(\doxymbox{\hyperlink{struct_message_abc0b0b578b1ab445e61ef32593a73f3d}{text}}),}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{struct_message_a1c70bcc643f6698d8875476d91e8008e}{sender}}(\doxymbox{\hyperlink{struct_message_a1c70bcc643f6698d8875476d91e8008e}{sender}}),}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{struct_message_ac70fc43526604cb84c825abaeb233759}{recipient}}(\doxymbox{\hyperlink{struct_message_ac70fc43526604cb84c825abaeb233759}{recipient}}),}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{struct_message_adb5c3b5a1149d8a70fdf9e2c8ad6276e}{id\_sender}}(user\_id\_sender),}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{struct_message_a404a35c5ab63d17c5f83e40487751fe2}{timestamp}}(time),}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{struct_message_a5e421011b0c51bc322c168d810e675bf}{status}}(\doxymbox{\hyperlink{struct_message_a5e421011b0c51bc322c168d810e675bf}{status}}),}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{struct_message_a7706c2811b4941517b5b52338bce4dac}{is\_file}}(\_is\_file),}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{struct_message_a9126948378a3aa5c1993bea98e532049}{file\_path}}(\_file\_path)\ \{}
+\DoxyCodeLine{00039\ \ \ \ \ \doxymbox{\hyperlink{struct_message_aca460a33f1629f770c6ab5f1edc5f462}{id\_chat}}\ =\ -\/1;}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{comment}{//\ id\_sender\ =\ -\/1;}}
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{comment}{//\ id\_recipient\ =\ -\/1;}}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{comment}{//\ recipient\ =\ "{}"{};}}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{struct_message_ac70fc43526604cb84c825abaeb233759}{recipient}}\ ==\ \textcolor{stringliteral}{"{}"{}})\ \{}
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \doxymbox{\hyperlink{struct_message_ac70fc43526604cb84c825abaeb233759}{recipient}}\ =\ \doxymbox{\hyperlink{class_session_manager_af5afcf4eae3e0938d80bd2a7f12da529}{SessionManager::instance}}()-\/>\doxymbox{\hyperlink{class_session_manager_ac138258ad7b288f1ad37a622203a91bf}{username}}();}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \textcolor{comment}{//\ recipient\ =\ NetworkManager::getCurrentUsername();}}
+\DoxyCodeLine{00046\ \ \ \ \ \}}
+\DoxyCodeLine{00047\ \ \ \}}
+\DoxyCodeLine{00048\ \};}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_message_model_a47af5dd90ba7e5268ffcd97dd17f1e83}{MessageModel}}\ :\ \textcolor{keyword}{public}\ QAbstractListModel\ \{}
+\DoxyCodeLine{00051\ \ \ Q\_OBJECT}
+\DoxyCodeLine{00052\ \ \ Q\_PROPERTY(\textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_message_model_ab904e840406d2828d93bcc81674e2c23}{count}}\ READ\ \doxymbox{\hyperlink{class_message_model_aecc76740f3d54c882e55a1e493f78bee}{rowCount}}\ NOTIFY\ \doxymbox{\hyperlink{class_message_model_aba8b6eab28f404b987d0a9a4ee607456}{countChanged}})}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00055\ \ \ \textcolor{keyword}{enum}\ \doxymbox{\hyperlink{class_message_model_aee1c5dbf0ac8afd213e5d0c715111e9a}{Roles}}\ \{}
+\DoxyCodeLine{00056\ \ \ \ \ \doxymbox{\hyperlink{class_message_model_aee1c5dbf0ac8afd213e5d0c715111e9aa00de6d5ea3fdee3de88931ca74b7d598}{TextRole}}\ =\ Qt::UserRole\ +\ 1,}
+\DoxyCodeLine{00057\ \ \ \ \ \doxymbox{\hyperlink{class_message_model_aee1c5dbf0ac8afd213e5d0c715111e9aaec1b5a8070fa3fd9779849264ffd75fb}{SenderRole}},}
+\DoxyCodeLine{00058\ \ \ \ \ \doxymbox{\hyperlink{class_message_model_aee1c5dbf0ac8afd213e5d0c715111e9aa857320f559ffb56a93ec76b058864732}{TimestampRole}},}
+\DoxyCodeLine{00059\ \ \ \ \ \doxymbox{\hyperlink{class_message_model_aee1c5dbf0ac8afd213e5d0c715111e9aa05ed57896306b46c32d297044bfbc289}{TimeStringRole}},}
+\DoxyCodeLine{00060\ \ \ \ \ \doxymbox{\hyperlink{class_message_model_aee1c5dbf0ac8afd213e5d0c715111e9aadab400762f2b435677e69abb417d6f32}{IsOutgoingRole}},}
+\DoxyCodeLine{00061\ \ \ \ \ \doxymbox{\hyperlink{class_message_model_aee1c5dbf0ac8afd213e5d0c715111e9aadb0c929be0ecaba17f37a86df9d63d96}{StatusRole}},}
+\DoxyCodeLine{00062\ \ \ \ \ \doxymbox{\hyperlink{class_message_model_aee1c5dbf0ac8afd213e5d0c715111e9aafb2343a547cd975a94a68a1ac63714d5}{IsFileRole}},}
+\DoxyCodeLine{00063\ \ \ \ \ \doxymbox{\hyperlink{class_message_model_aee1c5dbf0ac8afd213e5d0c715111e9aa4e5d9184f4fa391b20ce7abb9228dd58}{FilePathRole}}}
+\DoxyCodeLine{00064\ \ \ \};}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ \ \ \textcolor{keyword}{enum}\ \doxymbox{\hyperlink{class_message_model_a801cf6ba90b73a2a34083a938ac4791c}{MessageStatus}}\ \{\ \doxymbox{\hyperlink{class_message_model_a801cf6ba90b73a2a34083a938ac4791ca075e4a87e48f612b7b738b463c6b3fae}{StatusSending}}\ =\ 0,\ \doxymbox{\hyperlink{class_message_model_a801cf6ba90b73a2a34083a938ac4791ca075e05fd11e98a6813640417e65adef1}{StatusRead}}\ =\ 1\ \};}
+\DoxyCodeLine{00067\ \ \ Q\_ENUM(\doxymbox{\hyperlink{class_message_model_a801cf6ba90b73a2a34083a938ac4791c}{MessageStatus}})}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \ \ \textcolor{keyword}{explicit}\ \doxymbox{\hyperlink{class_message_model_a47af5dd90ba7e5268ffcd97dd17f1e83}{MessageModel}}(\doxymbox{\hyperlink{class_database_manager}{DatabaseManager}}*\ db,\ QObject*\ parent\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00071\ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_message_model_aecc76740f3d54c882e55a1e493f78bee}{rowCount}}(\textcolor{keyword}{const}\ QModelIndex\&\ parent\ =\ QModelIndex())\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00072\ \ \ QVariant\ \doxymbox{\hyperlink{class_message_model_a8b260e0896da2f648c199429092cc5e9}{data}}(\textcolor{keyword}{const}\ QModelIndex\&\ index,}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ role\ =\ Qt::DisplayRole)\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00074\ \ \ QHash<int,\ QByteArray>\ \doxymbox{\hyperlink{class_message_model_a84949cc353b5c4c813b51ab3575245b5}{roleNames}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00076\ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_message_model_af2ae93a60e23d5339223ae4aeb57b554}{addMessage}}(\textcolor{keyword}{const}\ QString\&\ text,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ id\_sender,}
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\&\ id\_recipient);}
+\DoxyCodeLine{00078\ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_message_model_a1a27fe80f19078e9bb6ee11cd909b680}{addReceivedMessage}}(\textcolor{keyword}{const}\ QString\&\ text,}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\&\ id\_sender);}
+\DoxyCodeLine{00080\ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_message_model_a8a6c5fd31a4841eef7d33b3d9e5c505a}{addSentMessage}}(\textcolor{keyword}{const}\ QString\&\ text,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\&\ id\_recipient);}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00082\ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_message_model_a9e1fb8f89a7ad134db5bab609e4d9c19}{clear}}();}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00084\ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_message_model_a63063c1e97d698b25ee4fe0f06613216}{loadHistory}}();}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00086\ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_message_model_a1ca2187fdca6da78e6cdd0bd2930cc1b}{setStatus}}(\textcolor{keywordtype}{int}\ index,\ \textcolor{keywordtype}{int}\ status);}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ \ \ Q\_INVOKABLE\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_message_model_a420f4db19684eed02f3a92418a7e6cf0}{loadMessagesForContact}}(\textcolor{keyword}{const}\ QString\&\ contactName);}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_message_model_a9f8fa14c648de38dcda71869b3c62f72}{set\_networkManager}}(\doxymbox{\hyperlink{class_network_manager}{NetworkManager}}*\ nm);}
+\DoxyCodeLine{00091\ \ signals:}
+\DoxyCodeLine{00092\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_message_model_aba8b6eab28f404b987d0a9a4ee607456}{countChanged}}();}
+\DoxyCodeLine{00093\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_message_model_ac1710838a12a0466daeb990162f1915a}{newMessageAdded}}(\textcolor{keywordtype}{int}\ index);}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00095\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00096\ \ \ \doxymbox{\hyperlink{class_database_manager}{DatabaseManager}}*\ \doxymbox{\hyperlink{class_message_model_a1114d33308089307b3adb744a08c41f1}{m\_db}};}
+\DoxyCodeLine{00097\ \ \ QList<Message>\ \doxymbox{\hyperlink{class_message_model_ae3d49da255cbb4aca9538b3b4d7a4e22}{m\_messages}};}
+\DoxyCodeLine{00098\ \ \ \doxymbox{\hyperlink{class_network_manager}{NetworkManager}}*\ \doxymbox{\hyperlink{class_message_model_aad4001ced81e20935daf298695b6b94e}{m\_networkManager}};}
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00100\ \ \ QString\ \doxymbox{\hyperlink{class_message_model_aa5a2ee554886bfde14898baf8243690c}{formatTime}}(\textcolor{keyword}{const}\ QDateTime\&\ time)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00101\ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_message_model_a49aa3593b3f24afc6cdb4433a070d6c2}{appendMessage}}(\doxymbox{\hyperlink{struct_message}{Message}}\&\ message);}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00103\ \ \ QString\ \doxymbox{\hyperlink{class_message_model_af5772e4b1c6ba6f71884cedb4b3ed0aa}{m\_activeContact}};}
+\DoxyCodeLine{00104\ \};}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00106\ Q\_DECLARE\_METATYPE(\doxymbox{\hyperlink{struct_message}{Message}})}
+\DoxyCodeLine{00107\ Q\_DECLARE\_METATYPE(QSharedPointer<Message>)}
+\DoxyCodeLine{00108\ }
+\DoxyCodeLine{00109\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ CLIENT\_APP\_APP\_MESSAGEMODEL\_H\_}}
+
+\end{DoxyCode}

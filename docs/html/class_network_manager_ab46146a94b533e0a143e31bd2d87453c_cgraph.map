@@ -1,0 +1,12 @@
+<map id="NetworkManager::checkAwaitingFiles" name="NetworkManager::checkAwaitingFiles">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,47,219,89"/>
+<area shape="rect" id="Node000002" href="$class_network_manager.html#a6553517587af5d703d0cffb6845b5ddb" title=" " alt="" coords="267,29,479,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="219,55,254,54,249,55,220,60"/>
+<area shape="rect" id="Node000003" href="$class_network_manager.html#ab634dc77e80a8ee366c4060346b23da6" title=" " alt="" coords="527,5,731,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="479,33,514,34,509,34,480,39"/>
+<area shape="rect" id="Node000004" href="$class_network_manager.html#a5a4b41a36a8ded906fad512ae269a9f8" title=" " alt="" coords="536,72,722,115"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="444,54,524,72,518,72,444,59"/>
+<area shape="poly" id="edge4_Node000004_Node000001" title=" " alt="" coords="534,91,234,77,234,71,536,86"/>
+<area shape="rect" id="Node000005" href="$class_network_manager.html#a724a6926da4bcd957ba6d43971ddc645" title=" " alt="" coords="779,80,967,107"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="723,91,766,93,761,93,723,96"/>
+</map>

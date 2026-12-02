@@ -1,0 +1,19 @@
+var searchData=
+[
+  ['data_0',['data',['../class_message_model.html#a8b260e0896da2f648c199429092cc5e9',1,'MessageModel']]],
+  ['databasemanager_1',['DatabaseManager',['../class_database_manager.html',1,'DatabaseManager'],['../class_database_manager.html#aebfb8cc7427256623ccbe059b30b6450',1,'DatabaseManager::DatabaseManager()']]],
+  ['databasemanager_2ecpp_2',['databasemanager.cpp',['../databasemanager_8cpp.html',1,'']]],
+  ['databasemanager_2eh_3',['databasemanager.h',['../databasemanager_8h.html',1,'']]],
+  ['dbmessage_4',['DBMessage',['../struct_d_b_message.html',1,'']]],
+  ['deletechat_5',['deleteChat',['../class_database_manager.html#ac2d300d2315694e6950f7927eb7f1d1e',1,'DatabaseManager']]],
+  ['deletefilerecord_6',['deleteFileRecord',['../class_database_manager.html#aa66d0f837b96e97b7997898d9f00fb45',1,'DatabaseManager']]],
+  ['deletemessagesbysender_7',['deleteMessagesBySender',['../class_database_manager.html#a0d21fb3772521b27ca36d7bb329ae976',1,'DatabaseManager']]],
+  ['description_8',['description',['../struct_user_info.html#a5a2b4164832f7fb0985541074eee2866',1,'UserInfo::description'],['../class_network_manager.html#ac6d09f1f2ea93b45de01d2f9a140b18b',1,'NetworkManager::description'],['../struct_user.html#a3f16ae436ed9f9b08d791ea8899d246d',1,'User::description']]],
+  ['disconnected_9',['Disconnected',['../class_network_manager.html#a7cd16668b1f9457857bee0f88ab4750caf7f705bdd8a8791e4c344543df0de273',1,'NetworkManager']]],
+  ['disconnected_10',['disconnected',['../class_network_manager.html#a6bf42f8865719cec4edf5b3b71ad59cb',1,'NetworkManager']]],
+  ['disconnectfromserver_11',['disconnectFromServer',['../class_network_manager.html#aec34fd66a60f50291c88c0b3fe901539',1,'NetworkManager']]],
+  ['disconnecting_12',['Disconnecting',['../class_network_manager.html#a7cd16668b1f9457857bee0f88ab4750ca71dfbf9688faceed1d3de79d61e822e3',1,'NetworkManager']]],
+  ['disconnecting_13',['disconnecting',['../class_network_manager.html#a4185c2a53cf3d7d1258a0198e6d9eeb2',1,'NetworkManager']]],
+  ['download_14',['download',['../class_network_manager.html#a22ac3062ca5b2ec24da499f631f0b59f',1,'NetworkManager']]],
+  ['downloadwatcher_15',['downloadWatcher',['../class_network_manager.html#a7c7295a60eaaf26437cc81ce9fc9b12f',1,'NetworkManager']]]
+];

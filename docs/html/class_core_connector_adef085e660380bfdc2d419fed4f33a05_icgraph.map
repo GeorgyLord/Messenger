@@ -1,0 +1,7 @@
+<map id="CoreConnector::onLoginResponse" name="CoreConnector::onLoginResponse">
+<area shape="rect" id="Node000001" title=" " alt="" coords="335,13,556,40"/>
+<area shape="rect" id="Node000002" href="$class_core_connector.html#a9b4e506900a7d057d74b731cecf99f59" title=" " alt="" coords="103,5,287,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="317,27,288,29,287,24,322,27"/>
+<area shape="rect" id="Node000003" href="$main_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,13,55,40"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="85,28,55,29,55,24,90,26"/>
+</map>

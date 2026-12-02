@@ -1,0 +1,10 @@
+<map id="NetworkManager::sendFileInfo" name="NetworkManager::sendFileInfo">
+<area shape="rect" id="Node000001" title=" " alt="" coords="722,37,922,64"/>
+<area shape="rect" id="Node000002" href="$class_network_manager.html#a8674ed1f076dc11a900fb453bef490fc" title=" " alt="" coords="488,29,674,72"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="704,51,675,53,675,48,709,51"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="617,13,604,10,581,8,559,10,546,15,541,21,542,30,538,27,536,19,543,10,558,5,581,3,606,5,622,14"/>
+<area shape="rect" id="Node000003" href="$class_network_manager.html#a299bb42009a992897b33e93097e5d01a" title=" " alt="" coords="263,37,440,64"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="470,51,441,53,441,48,475,51"/>
+<area shape="rect" id="Node000004" href="$class_network_manager.html#a3e19d0354ffcb4781e8cefb6959fe385" title=" " alt="" coords="5,37,215,64"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="244,51,215,53,215,48,250,51"/>
+</map>

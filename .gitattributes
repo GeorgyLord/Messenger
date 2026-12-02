@@ -1,0 +1,16 @@
+# Игнорировать проблемные сгенерированные файлы при checkout
+docs/html/*_cgraph.* binary -text -diff -merge -crlf -working-tree-encoding=
+docs/latex/*_cgraph.* binary -text -diff -merge -crlf -working-tree-encoding=
+docs/html/*.map binary -text -diff -merge -crlf -working-tree-encoding=
+docs/html/*.md5 binary -text -diff -merge -crlf -working-tree-encoding=
+docs/latex/*.md5 binary -text -diff -merge -crlf -working-tree-encoding=
+
+# Все файлы в docs - binary (не создавать при checkout)
+docs/** binary -text -diff -merge
+
+# Для Windows: обрабатывать длинные пути
+* text=auto eol=lf
+
+# Включить поддержку длинных путей для Windows
+[core]
+    longpaths = true

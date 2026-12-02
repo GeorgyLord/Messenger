@@ -1,0 +1,29 @@
+\doxysection{hashcrc.\+h}
+\hypertarget{hashcrc_8h_source}{}\label{hashcrc_8h_source}\index{client/app/App/hashcrc.h@{client/app/App/hashcrc.h}}
+\doxymbox{\hyperlink{hashcrc_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Copyright\ 2024\ BlueBird\ Team}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#ifndef\ CLIENT\_APP\_APP\_HASHCRC\_H\_}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#define\ CLIENT\_APP\_APP\_HASHCRC\_H\_}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <QObject>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <array>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <cstdint>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_hash_c_r_c_a62f5b7c0c687c3acaa47f72a638eb870}{HashCRC}}\ :\ \textcolor{keyword}{public}\ QObject\ \{}
+\DoxyCodeLine{00012\ \ \ Q\_OBJECT}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00015\ \ \ \textcolor{keyword}{explicit}\ \doxymbox{\hyperlink{class_hash_c_r_c_a62f5b7c0c687c3acaa47f72a638eb870}{HashCRC}}(QObject*\ parent\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \ \ Q\_INVOKABLE\ uint32\_t\ \doxymbox{\hyperlink{class_hash_c_r_c_ae19575cb6183dfd4fb82896f5aecf9d7}{calculate\_crc32}}(\textcolor{keyword}{const}\ QString\&\ data);}
+\DoxyCodeLine{00018\ \ \ Q\_INVOKABLE\ uint32\_t\ \doxymbox{\hyperlink{class_hash_c_r_c_ac74d07a7375157c3ec76cbaa80c833da}{calculate\_crc32\_incremental}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ data,}
+\DoxyCodeLine{00019\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ length,}
+\DoxyCodeLine{00020\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ previous\_crc\ =\ 0);}
+\DoxyCodeLine{00021\ \};}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ CLIENT\_APP\_APP\_HASHCRC\_H\_}}
+
+\end{DoxyCode}

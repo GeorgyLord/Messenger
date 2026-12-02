@@ -1,0 +1,21 @@
+var searchData=
+[
+  ['generate_5fcrc32_5ftable_0',['generate_crc32_table',['../hashcrc_8cpp.html#a6d953557b1808775fdf75cd078cea04c',1,'hashcrc.cpp']]],
+  ['getallfiles_1',['getAllFiles',['../class_database_manager.html#a7db56fc4ddd766a8bdb25e775301a30a',1,'DatabaseManager']]],
+  ['getchatid_2',['getChatId',['../class_database_manager.html#ac68153adbf2f38899aa86e537468d87e',1,'DatabaseManager']]],
+  ['getchatidbypartner_3',['getChatIdByPartner',['../class_database_manager.html#a9232b0ac9c82209773b2fd17e415efa2',1,'DatabaseManager']]],
+  ['getchatidbypartners_4',['getChatIdByPartners',['../class_database_manager.html#a45cfb2f749895fd6ae250ca383639b29',1,'DatabaseManager']]],
+  ['getchatidbyusernames_5',['getChatIdByUsernames',['../class_database_manager.html#a81ffc4941b580b3e7fd93516adefcacd',1,'DatabaseManager']]],
+  ['getchatpartnerslist_6',['getChatPartnersList',['../class_database_manager.html#a8b709ac883f709f99fb702ced058193b',1,'DatabaseManager']]],
+  ['getcurrentuserid_7',['getCurrentUserId',['../class_network_manager.html#a5508d2441dd4edaf31838da065f61759',1,'NetworkManager']]],
+  ['getcurrentusername_8',['getCurrentUsername',['../class_network_manager.html#ad23dc2147854d2ff19ea7e5ed2ec80f2',1,'NetworkManager']]],
+  ['getdownloadfolder_9',['getDownloadFolder',['../class_network_manager.html#ab634dc77e80a8ee366c4060346b23da6',1,'NetworkManager']]],
+  ['gethistory_10',['getHistory',['../class_database_manager.html#ad7cdb5a1aab973c1c3ad20cace49f2da',1,'DatabaseManager']]],
+  ['gethistoryforcontact_11',['getHistoryForContact',['../class_database_manager.html#a452bac30aa93d47257136a271661dc9a',1,'DatabaseManager']]],
+  ['getmessagesbychatid_12',['getMessagesByChatId',['../class_database_manager.html#a89bf40fc7b914a57418f6c98fb823971',1,'DatabaseManager']]],
+  ['getmessagesforcontact_13',['getMessagesForContact',['../class_database_manager.html#ae8f0952686fc0698af2f8b2003f4f3c7',1,'DatabaseManager']]],
+  ['getstate_14',['getState',['../class_network_manager.html#a01b9f060405d0eb695e022ee0922127f',1,'NetworkManager']]],
+  ['getuseridbyusername_15',['getUserIdByUsername',['../class_database_manager.html#ac45214435c332ea0a75cda9df2134280',1,'DatabaseManager']]],
+  ['getusernamebyid_16',['getUsernameById',['../class_database_manager.html#a4f56e6c7b0b44b4278e713a9069fe5f5',1,'DatabaseManager']]],
+  ['getuseronlinestatus_17',['getUserOnlineStatus',['../class_database_manager.html#ad6912e8a95831cb62eb49598c32e7177',1,'DatabaseManager']]]
+];

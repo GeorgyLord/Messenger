@@ -1,0 +1,377 @@
+\doxysection{Packet\+Parser Class Reference}
+\hypertarget{class_packet_parser}{}\label{class_packet_parser}\index{PacketParser@{PacketParser}}
+
+
+{\ttfamily \+\#include $<$packetparser.\+h$>$}
+
+
+
+Collaboration diagram for Packet\+Parser:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_packet_parser__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{class_packet_parser_ab54f160e41ca0d41ca48e59a16cf3ae5}{set\+\_\+network\+Manager}} (\doxymbox{\hyperlink{class_network_manager}{Network\+Manager}} \texorpdfstring{$\ast$}{*}nm)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static bool \doxymbox{\hyperlink{class_packet_parser_a59ef047f6dec9f58b8c6088077f4ad71}{is\+Response}} (const QByte\+Array \&data)
+\item 
+static QShared\+Pointer$<$ \doxymbox{\hyperlink{struct_response}{Response}} $>$ \doxymbox{\hyperlink{class_packet_parser_a18601c69f2568834fc734c6bee50d15e}{parse\+Code}} (const QByte\+Array \&data)
+\item 
+static QShared\+Pointer$<$ \doxymbox{\hyperlink{struct_error_response}{Error\+Response}} $>$ \doxymbox{\hyperlink{class_packet_parser_a7acc4d000d924b10eb2815e675ea1ce2}{parse\+Errors}} (int code, const QString \&description)
+\item 
+static QShared\+Pointer$<$ \doxymbox{\hyperlink{struct_login_response}{Login\+Response}} $>$ \doxymbox{\hyperlink{class_packet_parser_a4655c53bb7b23648b578febbec441fbb}{parse\+Login}} (const QString \&message)
+\item 
+static QShared\+Pointer$<$ \doxymbox{\hyperlink{struct_register_response}{Register\+Response}} $>$ \doxymbox{\hyperlink{class_packet_parser_add63a2f0943546bb6b8d289ed3888065}{parse\+Register}} ()
+\item 
+static QShared\+Pointer$<$ \doxymbox{\hyperlink{struct_unreg_response}{Unreg\+Response}} $>$ \doxymbox{\hyperlink{class_packet_parser_a2fb61771ffbbad7104d9c0e464c7c13a}{parse\+Unreg}} ()
+\item 
+static QShared\+Pointer$<$ \doxymbox{\hyperlink{struct_exit_response}{Exit\+Response}} $>$ \doxymbox{\hyperlink{class_packet_parser_aaa149b48a7b6d276fc70ed9fffa18eef}{parse\+Exit}} ()
+\item 
+static QShared\+Pointer$<$ \doxymbox{\hyperlink{struct_status_user_response}{Status\+User\+Response}} $>$ \doxymbox{\hyperlink{class_packet_parser_ab967c8b714df57fe0f56cbe43d69115a}{parse\+Status\+User}} (const QString \&message)
+\item 
+static QShared\+Pointer$<$ \doxymbox{\hyperlink{struct_status_id_mess_response}{Status\+Id\+Mess\+Response}} $>$ \doxymbox{\hyperlink{class_packet_parser_adbf014f664ab700dbd05ee7c32cf1af4}{parse\+Status\+Mess}} (const QString \&message, bool is\+Delivered)
+\item 
+static QShared\+Pointer$<$ \doxymbox{\hyperlink{struct_file_share_response}{File\+Share\+Response}} $>$ \doxymbox{\hyperlink{class_packet_parser_a6891b411839392fcef61856500754064}{parse\+File\+Share}} (const QString \&message)
+\item 
+static QShared\+Pointer$<$ \doxymbox{\hyperlink{struct_file_del_response}{File\+Del\+Response}} $>$ \doxymbox{\hyperlink{class_packet_parser_a8b6a48722db3bff80c5ca080fe4ba898}{parse\+File\+Del}} (const QString \&message)
+\item 
+static QShared\+Pointer$<$ \doxymbox{\hyperlink{struct_history_response}{History\+Response}} $>$ \doxymbox{\hyperlink{class_packet_parser_a0fac719173184350862ea8f63d29afff}{parse\+History}} (const QString\+List \&data)
+\item 
+static QShared\+Pointer$<$ \doxymbox{\hyperlink{struct_find_user_response}{Find\+User\+Response}} $>$ \doxymbox{\hyperlink{class_packet_parser_acc0b25aa63b31b43f05c2a64a22b3471}{parse\+Find\+User}} (const QString\+List \&data)
+\item 
+static QVariant \doxymbox{\hyperlink{class_packet_parser_a7ab267229a85499c97d1cd409f91ad60}{parse\+Received\+Command}} (const QByte\+Array \&data)
+\item 
+static QShared\+Pointer$<$ \doxymbox{\hyperlink{struct_message}{Message}} $>$ \doxymbox{\hyperlink{class_packet_parser_a17e73d140e1143d9abdae487261656c2}{parse\+Received\+Message}} (const QString \&data)
+\item 
+static QShared\+Pointer$<$ \doxymbox{\hyperlink{struct_mess_file}{Mess\+File}} $>$ \doxymbox{\hyperlink{class_packet_parser_afe4d7710fd80eff12218d1f4c4df6e5f}{parse\+Received\+File}} (const QString \&data)
+\item 
+static int \doxymbox{\hyperlink{class_packet_parser_aa5fed8c508a8d224ba3edbe9631d382a}{parse\+Id\+From\+Message}} (const QString \&message)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_network_manager}{Network\+Manager}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_packet_parser_ad4a87f91fffe7f6d5f2a99eb9af7aa92}{m\+\_\+network\+Manager}} = nullptr
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{class_packet_parser_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_packet_parser_a59ef047f6dec9f58b8c6088077f4ad71}\index{PacketParser@{PacketParser}!isResponse@{isResponse}}
+\index{isResponse@{isResponse}!PacketParser@{PacketParser}}
+\doxysubsubsection{\texorpdfstring{isResponse()}{isResponse()}}
+{\footnotesize\ttfamily \label{class_packet_parser_a59ef047f6dec9f58b8c6088077f4ad71} 
+bool Packet\+Parser::\+is\+Response (\begin{DoxyParamCaption}\item[{const QByte\+Array \&}]{data}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=213pt]{class_packet_parser_a59ef047f6dec9f58b8c6088077f4ad71_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_packet_parser_a59ef047f6dec9f58b8c6088077f4ad71_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_packet_parser_a18601c69f2568834fc734c6bee50d15e}\index{PacketParser@{PacketParser}!parseCode@{parseCode}}
+\index{parseCode@{parseCode}!PacketParser@{PacketParser}}
+\doxysubsubsection{\texorpdfstring{parseCode()}{parseCode()}}
+{\footnotesize\ttfamily \label{class_packet_parser_a18601c69f2568834fc734c6bee50d15e} 
+QShared\+Pointer$<$ \doxymbox{\hyperlink{struct_response}{Response}} $>$ Packet\+Parser::\+parse\+Code (\begin{DoxyParamCaption}\item[{const QByte\+Array \&}]{data}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_packet_parser_a18601c69f2568834fc734c6bee50d15e_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_packet_parser_a18601c69f2568834fc734c6bee50d15e_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_packet_parser_a7acc4d000d924b10eb2815e675ea1ce2}\index{PacketParser@{PacketParser}!parseErrors@{parseErrors}}
+\index{parseErrors@{parseErrors}!PacketParser@{PacketParser}}
+\doxysubsubsection{\texorpdfstring{parseErrors()}{parseErrors()}}
+{\footnotesize\ttfamily \label{class_packet_parser_a7acc4d000d924b10eb2815e675ea1ce2} 
+QShared\+Pointer$<$ \doxymbox{\hyperlink{struct_error_response}{Error\+Response}} $>$ Packet\+Parser::\+parse\+Errors (\begin{DoxyParamCaption}\item[{int}]{code}{, }\item[{const QString \&}]{description}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_packet_parser_a7acc4d000d924b10eb2815e675ea1ce2_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_packet_parser_aaa149b48a7b6d276fc70ed9fffa18eef}\index{PacketParser@{PacketParser}!parseExit@{parseExit}}
+\index{parseExit@{parseExit}!PacketParser@{PacketParser}}
+\doxysubsubsection{\texorpdfstring{parseExit()}{parseExit()}}
+{\footnotesize\ttfamily \label{class_packet_parser_aaa149b48a7b6d276fc70ed9fffa18eef} 
+QShared\+Pointer$<$ \doxymbox{\hyperlink{struct_exit_response}{Exit\+Response}} $>$ Packet\+Parser::\+parse\+Exit (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_packet_parser_aaa149b48a7b6d276fc70ed9fffa18eef_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_packet_parser_a8b6a48722db3bff80c5ca080fe4ba898}\index{PacketParser@{PacketParser}!parseFileDel@{parseFileDel}}
+\index{parseFileDel@{parseFileDel}!PacketParser@{PacketParser}}
+\doxysubsubsection{\texorpdfstring{parseFileDel()}{parseFileDel()}}
+{\footnotesize\ttfamily \label{class_packet_parser_a8b6a48722db3bff80c5ca080fe4ba898} 
+QShared\+Pointer$<$ \doxymbox{\hyperlink{struct_file_del_response}{File\+Del\+Response}} $>$ Packet\+Parser::\+parse\+File\+Del (\begin{DoxyParamCaption}\item[{const QString \&}]{message}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_packet_parser_a8b6a48722db3bff80c5ca080fe4ba898_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_packet_parser_a6891b411839392fcef61856500754064}\index{PacketParser@{PacketParser}!parseFileShare@{parseFileShare}}
+\index{parseFileShare@{parseFileShare}!PacketParser@{PacketParser}}
+\doxysubsubsection{\texorpdfstring{parseFileShare()}{parseFileShare()}}
+{\footnotesize\ttfamily \label{class_packet_parser_a6891b411839392fcef61856500754064} 
+QShared\+Pointer$<$ \doxymbox{\hyperlink{struct_file_share_response}{File\+Share\+Response}} $>$ Packet\+Parser::\+parse\+File\+Share (\begin{DoxyParamCaption}\item[{const QString \&}]{message}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_packet_parser_a6891b411839392fcef61856500754064_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_packet_parser_acc0b25aa63b31b43f05c2a64a22b3471}\index{PacketParser@{PacketParser}!parseFindUser@{parseFindUser}}
+\index{parseFindUser@{parseFindUser}!PacketParser@{PacketParser}}
+\doxysubsubsection{\texorpdfstring{parseFindUser()}{parseFindUser()}}
+{\footnotesize\ttfamily \label{class_packet_parser_acc0b25aa63b31b43f05c2a64a22b3471} 
+QShared\+Pointer$<$ \doxymbox{\hyperlink{struct_find_user_response}{Find\+User\+Response}} $>$ Packet\+Parser::\+parse\+Find\+User (\begin{DoxyParamCaption}\item[{const QString\+List \&}]{data}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_packet_parser_acc0b25aa63b31b43f05c2a64a22b3471_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_packet_parser_a0fac719173184350862ea8f63d29afff}\index{PacketParser@{PacketParser}!parseHistory@{parseHistory}}
+\index{parseHistory@{parseHistory}!PacketParser@{PacketParser}}
+\doxysubsubsection{\texorpdfstring{parseHistory()}{parseHistory()}}
+{\footnotesize\ttfamily \label{class_packet_parser_a0fac719173184350862ea8f63d29afff} 
+QShared\+Pointer$<$ \doxymbox{\hyperlink{struct_history_response}{History\+Response}} $>$ Packet\+Parser::\+parse\+History (\begin{DoxyParamCaption}\item[{const QString\+List \&}]{data}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_packet_parser_a0fac719173184350862ea8f63d29afff_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_packet_parser_aa5fed8c508a8d224ba3edbe9631d382a}\index{PacketParser@{PacketParser}!parseIdFromMessage@{parseIdFromMessage}}
+\index{parseIdFromMessage@{parseIdFromMessage}!PacketParser@{PacketParser}}
+\doxysubsubsection{\texorpdfstring{parseIdFromMessage()}{parseIdFromMessage()}}
+{\footnotesize\ttfamily \label{class_packet_parser_aa5fed8c508a8d224ba3edbe9631d382a} 
+int Packet\+Parser::\+parse\+Id\+From\+Message (\begin{DoxyParamCaption}\item[{const QString \&}]{message}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_packet_parser_aa5fed8c508a8d224ba3edbe9631d382a_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_packet_parser_a4655c53bb7b23648b578febbec441fbb}\index{PacketParser@{PacketParser}!parseLogin@{parseLogin}}
+\index{parseLogin@{parseLogin}!PacketParser@{PacketParser}}
+\doxysubsubsection{\texorpdfstring{parseLogin()}{parseLogin()}}
+{\footnotesize\ttfamily \label{class_packet_parser_a4655c53bb7b23648b578febbec441fbb} 
+QShared\+Pointer$<$ \doxymbox{\hyperlink{struct_login_response}{Login\+Response}} $>$ Packet\+Parser::\+parse\+Login (\begin{DoxyParamCaption}\item[{const QString \&}]{message}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_packet_parser_a4655c53bb7b23648b578febbec441fbb_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_packet_parser_a7ab267229a85499c97d1cd409f91ad60}\index{PacketParser@{PacketParser}!parseReceivedCommand@{parseReceivedCommand}}
+\index{parseReceivedCommand@{parseReceivedCommand}!PacketParser@{PacketParser}}
+\doxysubsubsection{\texorpdfstring{parseReceivedCommand()}{parseReceivedCommand()}}
+{\footnotesize\ttfamily \label{class_packet_parser_a7ab267229a85499c97d1cd409f91ad60} 
+QVariant Packet\+Parser::\+parse\+Received\+Command (\begin{DoxyParamCaption}\item[{const QByte\+Array \&}]{data}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_packet_parser_a7ab267229a85499c97d1cd409f91ad60_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_packet_parser_a7ab267229a85499c97d1cd409f91ad60_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_packet_parser_afe4d7710fd80eff12218d1f4c4df6e5f}\index{PacketParser@{PacketParser}!parseReceivedFile@{parseReceivedFile}}
+\index{parseReceivedFile@{parseReceivedFile}!PacketParser@{PacketParser}}
+\doxysubsubsection{\texorpdfstring{parseReceivedFile()}{parseReceivedFile()}}
+{\footnotesize\ttfamily \label{class_packet_parser_afe4d7710fd80eff12218d1f4c4df6e5f} 
+QShared\+Pointer$<$ \doxymbox{\hyperlink{struct_mess_file}{Mess\+File}} $>$ Packet\+Parser::\+parse\+Received\+File (\begin{DoxyParamCaption}\item[{const QString \&}]{data}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_packet_parser_afe4d7710fd80eff12218d1f4c4df6e5f_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_packet_parser_afe4d7710fd80eff12218d1f4c4df6e5f_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_packet_parser_a17e73d140e1143d9abdae487261656c2}\index{PacketParser@{PacketParser}!parseReceivedMessage@{parseReceivedMessage}}
+\index{parseReceivedMessage@{parseReceivedMessage}!PacketParser@{PacketParser}}
+\doxysubsubsection{\texorpdfstring{parseReceivedMessage()}{parseReceivedMessage()}}
+{\footnotesize\ttfamily \label{class_packet_parser_a17e73d140e1143d9abdae487261656c2} 
+QShared\+Pointer$<$ \doxymbox{\hyperlink{struct_message}{Message}} $>$ Packet\+Parser::\+parse\+Received\+Message (\begin{DoxyParamCaption}\item[{const QString \&}]{data}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_packet_parser_a17e73d140e1143d9abdae487261656c2_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_packet_parser_a17e73d140e1143d9abdae487261656c2_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_packet_parser_add63a2f0943546bb6b8d289ed3888065}\index{PacketParser@{PacketParser}!parseRegister@{parseRegister}}
+\index{parseRegister@{parseRegister}!PacketParser@{PacketParser}}
+\doxysubsubsection{\texorpdfstring{parseRegister()}{parseRegister()}}
+{\footnotesize\ttfamily \label{class_packet_parser_add63a2f0943546bb6b8d289ed3888065} 
+QShared\+Pointer$<$ \doxymbox{\hyperlink{struct_register_response}{Register\+Response}} $>$ Packet\+Parser::\+parse\+Register (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_packet_parser_add63a2f0943546bb6b8d289ed3888065_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_packet_parser_adbf014f664ab700dbd05ee7c32cf1af4}\index{PacketParser@{PacketParser}!parseStatusMess@{parseStatusMess}}
+\index{parseStatusMess@{parseStatusMess}!PacketParser@{PacketParser}}
+\doxysubsubsection{\texorpdfstring{parseStatusMess()}{parseStatusMess()}}
+{\footnotesize\ttfamily \label{class_packet_parser_adbf014f664ab700dbd05ee7c32cf1af4} 
+QShared\+Pointer$<$ \doxymbox{\hyperlink{struct_status_id_mess_response}{Status\+Id\+Mess\+Response}} $>$ Packet\+Parser::\+parse\+Status\+Mess (\begin{DoxyParamCaption}\item[{const QString \&}]{message}{, }\item[{bool}]{is\+Delivered}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the call graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_packet_parser_adbf014f664ab700dbd05ee7c32cf1af4_cgraph}
+\end{center}
+\end{figure}
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_packet_parser_adbf014f664ab700dbd05ee7c32cf1af4_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_packet_parser_ab967c8b714df57fe0f56cbe43d69115a}\index{PacketParser@{PacketParser}!parseStatusUser@{parseStatusUser}}
+\index{parseStatusUser@{parseStatusUser}!PacketParser@{PacketParser}}
+\doxysubsubsection{\texorpdfstring{parseStatusUser()}{parseStatusUser()}}
+{\footnotesize\ttfamily \label{class_packet_parser_ab967c8b714df57fe0f56cbe43d69115a} 
+QShared\+Pointer$<$ \doxymbox{\hyperlink{struct_status_user_response}{Status\+User\+Response}} $>$ Packet\+Parser::\+parse\+Status\+User (\begin{DoxyParamCaption}\item[{const QString \&}]{message}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_packet_parser_ab967c8b714df57fe0f56cbe43d69115a_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_packet_parser_a2fb61771ffbbad7104d9c0e464c7c13a}\index{PacketParser@{PacketParser}!parseUnreg@{parseUnreg}}
+\index{parseUnreg@{parseUnreg}!PacketParser@{PacketParser}}
+\doxysubsubsection{\texorpdfstring{parseUnreg()}{parseUnreg()}}
+{\footnotesize\ttfamily \label{class_packet_parser_a2fb61771ffbbad7104d9c0e464c7c13a} 
+QShared\+Pointer$<$ \doxymbox{\hyperlink{struct_unreg_response}{Unreg\+Response}} $>$ Packet\+Parser::\+parse\+Unreg (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Here is the caller graph for this function:\+
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{class_packet_parser_a2fb61771ffbbad7104d9c0e464c7c13a_icgraph}
+\end{center}
+\end{figure}
+\Hypertarget{class_packet_parser_ab54f160e41ca0d41ca48e59a16cf3ae5}\index{PacketParser@{PacketParser}!set\_networkManager@{set\_networkManager}}
+\index{set\_networkManager@{set\_networkManager}!PacketParser@{PacketParser}}
+\doxysubsubsection{\texorpdfstring{set\_networkManager()}{set\_networkManager()}}
+{\footnotesize\ttfamily \label{class_packet_parser_ab54f160e41ca0d41ca48e59a16cf3ae5} 
+void Packet\+Parser::\+set\+\_\+network\+Manager (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_network_manager}{Network\+Manager}} \texorpdfstring{$\ast$}{*}}]{nm}{}\end{DoxyParamCaption})}
+
+
+
+\label{doc-variable-members}
+\Hypertarget{class_packet_parser_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_packet_parser_ad4a87f91fffe7f6d5f2a99eb9af7aa92}\index{PacketParser@{PacketParser}!m\_networkManager@{m\_networkManager}}
+\index{m\_networkManager@{m\_networkManager}!PacketParser@{PacketParser}}
+\doxysubsubsection{\texorpdfstring{m\_networkManager}{m\_networkManager}}
+{\footnotesize\ttfamily \label{class_packet_parser_ad4a87f91fffe7f6d5f2a99eb9af7aa92} 
+\doxymbox{\hyperlink{class_network_manager}{Network\+Manager}}\texorpdfstring{$\ast$}{*} Packet\+Parser::\+m\+\_\+network\+Manager = nullptr}
+
+
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+client/\+app/\+\+App/\+\doxymbox{\hyperlink{packetparser_8h}{packetparser.\+h}}\item 
+client/\+app/\+\+App/\+\doxymbox{\hyperlink{packetparser_8cpp}{packetparser.\+cpp}}\end{DoxyCompactItemize}
