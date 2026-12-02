@@ -848,7 +848,7 @@ string Controller::handle_data(vector<string>& args, int client_sd)
     for(auto& pair : online_users)
     {
          
-        if(pair.second->user_id == args[1])
+        if(pair.second->user_id == stoi(args[1]))
          {
              
              // Когда нашли инициатора, формируем для него команду "DATA" с нужными параметрами.
@@ -856,7 +856,7 @@ string Controller::handle_data(vector<string>& args, int client_sd)
     
              cmd = CMD_DATA;
              cmd += PARAM_SEPARATOR;
-             cmd += to_string(args[2]);
+             cmd += args[2];
              cmd += PARAM_SEPARATOR;
              cmd += args[3];
              cmd += PARAM_SEPARATOR;
@@ -871,9 +871,10 @@ string Controller::handle_data(vector<string>& args, int client_sd)
              // Нулевая длина или нулевая CRC32 - признак ошибки на стороне клиента - владельца файла общего доступа.
              // В этом случае с помощью вызова функции send_message() передаем инициатору сообщение FILE_UNAVAILABLE.
              
+             int value;
              if(!online_users[client_sd]->has_input_data) return "";
              
-             if(args[5] == 0 || args[3] == 0){ 
+             if(stoi(args[5]) == 0 || stoi(args[3]) == 0){ 
                  value = send_message(pair.first, FILE_UNAVAILABLE, cmd.size() + 1);
              
                  if(!value) return "";
@@ -893,7 +894,7 @@ string Controller::handle_data(vector<string>& args, int client_sd)
                  online_users[client_sd]->has_data = pair.first;
              
                  // Инкремент счетчика скачиваний с помощью db->UpdateFileCounter(), хотя пока это поле в таблице файлов никак не используется.
-                 db->UpdateFileCounter();
+                 db->UpdateFileCounter(2);
              
                  //TODO
                  // Число скачиваний файла можно посмотреть вручную через утилиту mysql, введя запрос. Можно для этого на сервере сделать скрипт.
