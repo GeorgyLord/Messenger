@@ -212,6 +212,11 @@ string Controller::handle_command(char* command, int client_sd)
     {
         return handle_file_del(splitted_cmd[1], client_sd);
     }
+    
+    if (splitted_cmd[0] == CMD_RECV_DATA && splitted_cmd.size() == 6)
+    {
+        return handle_data(splitted_cmd, client_sd);
+    }
   
     if (splitted_cmd[0] == HELP_COMMAND)
         return handle_help();
@@ -833,35 +838,79 @@ string Controller::handle_download(vector<string>& args, int client_sd)
     return FILE_UNAVAILABLE;
 }
 
-/*
+
 string Controller::handle_data(vector<string>& args, int client_sd)
 {
-// Цикл по текущим сессиям, чтобы найти клиента (инициатора), приславшего ранее запрос "download".
-// Если он свалил, не дождавшись блока файла (прошли весь цикл и не нашли), ничего не делаем - его проблемы.
-
-// Когда нашли инициатора, формируем для него команду "DATA" с нужными параметрами.
-// Но перед тем как посылать ему команду, надо проверить:
-//    1) есть ли у нас блок файла на входе по второму сокету (online_users[client_sd]->has_input_data) ?
-//    2) не равны ли нулю параметры длины и/или CRC32 в ответнм запросе "data" от владельца файла ?
-
-// Если все ОК, передаем команду "DATA" инициатору, вызвав функцию send_message(). Проверяем ее код возврата.
-// В случае ошибки ничего не делаем, а если ОК, копируем блок файла со входа на выход и устанавливаем сокет инициатора:
-//    online_users[client_sd]->data = online_users[client_sd]->input_data;
-//    online_users[client_sd]->has_data = pair.first;
-
-// Инкремент счетчика скачиваний с помощью db->UpdateFileCounter(), хотя пока это поле в таблице файлов никак не используется.
-// Число скачиваний файла можно посмотреть вручную через утилиту mysql, введя запрос. Можно для этого на сервере сделать скрипт.
-
-// Нулевая длина или нулевая CRC32 - признак ошибки на стороне клиента - владельца файла общего доступа.
-// В этом случае с помощью вызова функции send_message() передаем инициатору сообщение FILE_UNAVAILABLE.
-
-// В конце метода очищаем флаг налачия данных на входе: online_users[client_sd]->has_input_data = false;
-
-// Так как ответ владельцу файла общего доступа не нужен, последней строкой в методе будет:
+    
+    // Цикл по текущим сессиям, чтобы найти клиента (инициатора), приславшего ранее запрос "download".
+    // Если он свалил, не дождавшись блока файла (прошли весь цикл и не нашли), ничего не делаем - его проблемы.
+        
+    for(auto& pair : online_users)
+    {
+         
+        if(pair.second->user_id == args[1])
+         {
+             
+             // Когда нашли инициатора, формируем для него команду "DATA" с нужными параметрами.
+             string cmd;
+    
+             cmd = CMD_DATA;
+             cmd += PARAM_SEPARATOR;
+             cmd += to_string(args[2]);
+             cmd += PARAM_SEPARATOR;
+             cmd += args[3];
+             cmd += PARAM_SEPARATOR;
+             cmd += args[4];
+             cmd += PARAM_SEPARATOR;
+             cmd += args[5];
+    
+             // Но перед тем как посылать ему команду, надо проверить:
+             //    1) есть ли у нас блок файла на входе по второму сокету (online_users[client_sd]->has_input_data) ?
+             //    2) не равны ли нулю параметры длины и/или CRC32 в ответнм запросе "data" от владельца файла ?
+             
+             // Нулевая длина или нулевая CRC32 - признак ошибки на стороне клиента - владельца файла общего доступа.
+             // В этом случае с помощью вызова функции send_message() передаем инициатору сообщение FILE_UNAVAILABLE.
+             
+             if(!online_users[client_sd]->has_input_data) return "";
+             
+             if(args[5] == 0 || args[3] == 0){ 
+                 value = send_message(pair.first, FILE_UNAVAILABLE, cmd.size() + 1);
+             
+                 if(!value) return "";
+             
+             }
+             
+             else{
+                 // Если все ОК, передаем команду "DATA" инициатору, вызвав функцию send_message(). Проверяем ее код возврата.
+             
+                 value = send_message(pair.first, cmd.c_str(), cmd.size() + 1);
+             
+                 if(!value) return "";
+             
+                 // В случае ошибки ничего не делаем, а если ОК, копируем блок файла со входа на выход и устанавливаем сокет инициатора:
+             
+                 online_users[client_sd]->data = online_users[client_sd]->input_data;
+                 online_users[client_sd]->has_data = pair.first;
+             
+                 // Инкремент счетчика скачиваний с помощью db->UpdateFileCounter(), хотя пока это поле в таблице файлов никак не используется.
+                 db->UpdateFileCounter();
+             
+                 //TODO
+                 // Число скачиваний файла можно посмотреть вручную через утилиту mysql, введя запрос. Можно для этого на сервере сделать скрипт.
+             
+                 // В конце метода очищаем флаг налачия данных на входе: 
+                 online_users[client_sd]->has_input_data = false;
+             }
+             
+             break;
+         }
+    }
+    	
+    // Так как ответ владельцу файла общего доступа не нужен, последней строкой в методе будет:
 
     return "";
 }
-*/
+
 
 
 string Controller::handle_file_share(vector<string>& args, int client_sd) 

@@ -35,14 +35,16 @@
 #define CMD_SEND_MESS_AND_FILE  "mess_file"   
 
 #define CMD_GET_HISTORY         "history"     
-#define CMD_DOWNLOAD            "download"    
+#define CMD_DOWNLOAD            "download"   
+#define CMD_RECV_DATA           "data"
 
 
-#define CMD_RECV_MESS          "MESS"
-#define CMD_RECV_MESS_AND_FILE "MESS_FILE"
+#define CMD_RECV_MESS           "MESS"
+#define CMD_RECV_MESS_AND_FILE  "MESS_FILE"
                                                  
 
-#define CMD_UPLOAD              "UPLOAD"         
+#define CMD_UPLOAD              "UPLOAD" 
+#define CMD_DATA                "DATA"        
                                                  
 #define HELP_COMMAND     "help"
 
@@ -116,7 +118,7 @@ private:
         string handle_mess_file(vector<string>& args, int client_sd);
         string handle_file_share(vector<string>& args, int client_sd);
         string handle_file_del(string& fileID, int client_sd);
-
+        string handle_data(vector<string>& args, int client_sd);
 
         string handle_help();
 
