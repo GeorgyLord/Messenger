@@ -15,7 +15,7 @@
 
 #define PARAM_SEPARATOR '\t'
 #define TEMP_DIR_NAME   "/home/sasha/Continue_p2p/server/build"
-#define PACKET_SIZE_DATA (1024 * 1024)
+#define FILE_BLOCK_SIZE (10 * 1024 * 1024) // 10 МБайт
 
 #define CMD_REGISTER            "register"    
 #define CMD_GOODBYE             "unreg"       
@@ -76,6 +76,9 @@
 #define SYNTAX_ERROR                 "501: Syntax error in parameters or arguments\n"
 #define FILE_UNAVAILABLE             "550: File unavailable\n"
 #define INVALID_BLOCK_NUMBER         "430: Invalid block number\n"
+#define INVALID_FILE_SIZE            "413: Invalid file size\n"
+#define INVALID_FILE_CRC32           "422: Invalid file crc32\n"
+#define INVALID_FILE_ID              "422: Invalide file ID\n"
 
 
 

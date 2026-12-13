@@ -278,26 +278,23 @@ int DataBase::FindSharedFile(string& desc, vector<FileResult>* pRes)
     
 }
 
-bool DataBase::CheckFileID(int FileID, int UserID)
+bool DataBase::CheckFileID(int fileID, int userID)
 {
-    stringstream query;
-    MYSQL_RES* res;
-    bool found = false;
+	stringstream query;
+	MYSQL_RES* res;
+	bool found = false;
 
-    query << "SELECT ID FROM Bindings WHERE User_ID = " << UserID << " AND File_ID = " << FileID; 
+	query << "SELECT 1 FROM Bindings WHERE File_ID = " << fileID << " AND User_ID = " << userID;
 
-    if (mysql_query(conn, query.str().c_str())) return false;
+	if (mysql_query(conn, query.str().c_str())) return false;
 
-    res = mysql_store_result(conn);
-    if (!res) return false;
+	res = mysql_store_result(conn);
+	if (! res) return false;
 
-    if (mysql_num_rows(res) == 1)
-    {
-        found = true;
-    }
+	if (mysql_num_rows(res) > 0) found = true;
 
-    mysql_free_result(res);
-    return found;
+	mysql_free_result(res);
+	return found;
 }
 
 int DataBase::NewMessage(string& sender_name, int receiverID, string& text,string& attach_file_name, int status)

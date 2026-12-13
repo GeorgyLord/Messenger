@@ -787,29 +787,31 @@ string Controller::handle_download(vector<string>& args, int client_sd)
 
     uintmax_t file_size = db->GetFileSize(atoi(args[1].c_str()));
     
-
-    if(atoi(args[2].c_str()) * PACKET_SIZE_DATA * 10>= file_size)  return INVALID_BLOCK_NUMBER;
+    if (file_size == 0) return INVALID_FILE_ID;
+	
+    size_t block = stoi(args[2]);
+ 
+    if ((block * FILE_BLOCK_SIZE) >= file_size) return INVALID_BLOCK_NUMBER;
+	
     
 
 
     vector<Owner> Owners;
     int ownerss = 0;
-    ownerss = db->GetFileOwners(atoi(args[1].c_str()), &Owners);
+    ownerss = db->GetFileOwners(stoi(args[1]), &Owners);
     
 
-    if(ownerss == 0) return FILE_UNAVAILABLE;
+    if(ownerss == 0) return INTERNAL_SERVER_ERROR;
     
-
-    int receiver_sd = -1, value;
     
-    for(int i = 0; i < Owners.size(); i++) 
+    for (auto const& owner : Owners)
     {
-        if(Owners[i].user_id == online_users[client_sd]->user_id) continue;
+        if(owner.user_id == online_users[client_sd]->user_id) continue;
         
         for(auto& pair : online_users)
     	{
          
-         if(pair.second->user_id == Owners[i].user_id)
+         if(pair.second->user_id == owner.user_id)
          {
              
              string cmd;
@@ -820,11 +822,11 @@ string Controller::handle_download(vector<string>& args, int client_sd)
              cmd += PARAM_SEPARATOR;
              cmd += args[1];
              cmd += PARAM_SEPARATOR;
-             cmd += Owners[i].local_file_name;
+             cmd += owner.local_file_name;
              cmd += PARAM_SEPARATOR;
              cmd += args[2];
     
-             value = send_message(pair.first, cmd.c_str(), cmd.size() + 1);
+             int value = send_message(pair.first, cmd.c_str(), cmd.size() + 1);
              
              if(!value) return DOWNLOAD_AWAITING + args[1];
              
@@ -841,9 +843,6 @@ string Controller::handle_download(vector<string>& args, int client_sd)
 
 string Controller::handle_data(vector<string>& args, int client_sd)
 {
-    
-    // Цикл по текущим сессиям, чтобы найти клиента (инициатора), приславшего ранее запрос "download".
-    // Если он свалил, не дождавшись блока файла (прошли весь цикл и не нашли), ничего не делаем - его проблемы.
         
     for(auto& pair : online_users)
     {
@@ -851,7 +850,6 @@ string Controller::handle_data(vector<string>& args, int client_sd)
         if(pair.second->user_id == stoi(args[1]))
          {
              
-             // Когда нашли инициатора, формируем для него команду "DATA" с нужными параметрами.
              string cmd;
     
              cmd = CMD_DATA;
@@ -863,30 +861,18 @@ string Controller::handle_data(vector<string>& args, int client_sd)
              cmd += args[4];
              cmd += PARAM_SEPARATOR;
              cmd += args[5];
-    
-             // Но перед тем как посылать ему команду, надо проверить:
-             //    1) есть ли у нас блок файла на входе по второму сокету (online_users[client_sd]->has_input_data) ?
-             //    2) не равны ли нулю параметры длины и/или CRC32 в ответнм запросе "data" от владельца файла ?
              
-             // Нулевая длина или нулевая CRC32 - признак ошибки на стороне клиента - владельца файла общего доступа.
-             // В этом случае с помощью вызова функции send_message() передаем инициатору сообщение FILE_UNAVAILABLE.
-             
-             int value;
-             if(!online_users[client_sd]->has_input_data) return "";
-             
-             if(stoi(args[5]) == 0 || stoi(args[3]) == 0){ 
-                 value = send_message(pair.first, FILE_UNAVAILABLE, cmd.size() + 1);
-             
-                 if(!value) return "";
+             if(! online_users[client_sd]->has_input_data || args[5] == "0" || args[3] == "0"){ 
+                 cmd = FILE_UNAVAILABLE;
+                 send_message(pair.first, cmd.c_str(), cmd.size() + 1);
              
              }
              
              else{
-                 // Если все ОК, передаем команду "DATA" инициатору, вызвав функцию send_message(). Проверяем ее код возврата.
              
-                 value = send_message(pair.first, cmd.c_str(), cmd.size() + 1);
+                 int value = send_message(pair.first, cmd.c_str(), cmd.size() + 1);
              
-                 if(!value) return "";
+                 if(!value) break;
              
                  // В случае ошибки ничего не делаем, а если ОК, копируем блок файла со входа на выход и устанавливаем сокет инициатора:
              
@@ -906,8 +892,10 @@ string Controller::handle_data(vector<string>& args, int client_sd)
              break;
          }
     }
-    	
-    // Так как ответ владельцу файла общего доступа не нужен, последней строкой в методе будет:
+    
+    // Флаг надо очищать здесь, после цикла.
+    // Он должен очищаться в любом случае (не нашли инициатора, ошибка передачи ответа)
+    online_users[client_sd]->has_input_data = false;
 
     return "";
 }
@@ -918,13 +906,23 @@ string Controller::handle_file_share(vector<string>& args, int client_sd)
 {
     CHECK_SESSION(); 
     
-    pair<int,int> file = db->NewSharedFile(args[1], args[2], stoi(args[3]), stoi(args[4]), online_users[client_sd]->user_id);
+    // Для преобразования в uintmax_t надо использовать stoull(), а не stoi().
+    uintmax_t size = stoull(args[3]);
+    uintmax_t crc32 = stoull(args[4]); 
+
+    if (size == 0) return INVALID_FILE_SIZE;
+
+    if (crc32 == 0) return INVALID_FILE_CRC32;
+    
+    pair<int, int> file = db->NewSharedFile(args[1], args[2], size, crc32, online_users[client_sd]->user_id);
     
     if (file.first <= 0)
     {
         return INTERNAL_SERVER_ERROR;
     }
 
+    db->NewLogRecord("User \"" + online_users[client_sd]->user_name + "\" shared file \"" + args[1] + "\" (" + args[2] + ")");
+    
     if(file.second == 0) return SUCCESFULL_SHARE + to_string(file.first);
 
     return SUCCESFULL_DUPLICATE + to_string(file.first);
@@ -936,6 +934,8 @@ string Controller::handle_file_del(string& fileID, int client_sd)
 {
     CHECK_SESSION(); 
     
+    if (db->CheckFileID(stoi(fileID), online_users[client_sd]->user_id) == false) return INVALID_FILE_ID;
+    
     int value = db->DelSharedFile(stoi(fileID), online_users[client_sd]->user_id);
     
     if(value) return INTERNAL_SERVER_ERROR;
@@ -943,6 +943,10 @@ string Controller::handle_file_del(string& fileID, int client_sd)
     return SUCCESFULL_REMOVE + fileID;
 
 }
+
+
+
+
 
 
 
